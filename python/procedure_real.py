@@ -763,17 +763,6 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
             dressing=Zone(None,None,None,None,None,type="dressing",mesh=cylindre)
 
             Listplanches.append(dressing)
-        elif char=="v": # v for glass shelf
-            print("v")
-            # Une étagère en verre de 6mm d'épaisseur
-            zones,planches=zone.cloisonner(dir="horizontale",mode="proportions",prop=np.array([1,1]),epaisseur=6,texture=textures["interieur"])
-            # zones[0] est la zone du bas, zones[1] est la zone du haut. 
-            # cloisonner renvoie zones (liste des sous-zones) et planches (liste des planches de séparation)
-            if planches:
-                planche=planches[0]
-                planche.bloc="verre"
-                Listplanches.append(planche)
-                zone = zones[1] # On continue avec la zone du haut
         elif char=="p": # p for pegboard
             print("p")
             # Le pegboard est une planche de fond perforée
@@ -914,13 +903,6 @@ if custom_colors:
             planche.mesh.visual = trimesh.visual.ColorVisuals(
                 mesh=planche.mesh,
                 vertex_colors=[230, 230, 235, 255]
-            )
-            continue
-        elif bloc_type == "verre":
-            # Appliquer un aspect verre (plus visible mais transparent)
-            planche.mesh.visual = trimesh.visual.ColorVisuals(
-                mesh=planche.mesh,
-                vertex_colors=[200, 230, 255, 140] # Alpha 140
             )
             continue
         elif bloc_type == "pegboard":
@@ -1271,7 +1253,7 @@ for planches_index, planches in enumerate(groupes):
     facades_types = [
         "porteg", "ported", "portec", "porte_coulissante", "porteg_push",  # Portes
         "tiroir", "tiroir_push",  # Tiroirs (normaux et push-to-open)
-        "miroir", "verre"  # Miroirs et vitres
+        "miroir" # Miroirs
     ]
     planches_normales = [p for p in planches if getattr(p, 'bloc', None) not in facades_types]
     planches_facades = [p for p in planches if getattr(p, 'bloc', None) in facades_types]
