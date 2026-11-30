@@ -15,14 +15,24 @@ final class EmailGatewayFactory
 {
     public static function create(Settings $settings, Connection $db): EmailGateway
     {
-        $simulated = $settings->mail->resendApiKey === null && !$settings->isProduction();
-        $mailer = $simulated ? new NullMailer() : new ResendMailer($settings->mail->resendApiKey, $settings->mail->fromEmail);
         return new EmailGateway(
-            new LoggingMailer($mailer, new EmailLogRepository($db), $simulated),
+            self::mailer($settings, $db),
             new ItemDisplayNameResolver(new ModelRepository($db)),
             new OrderRepository($db),
             $settings->mail,
             $settings->frontendUrl,
         );
+    }
+
+    public static function quotes(Settings $settings, Connection $db): QuoteMailer
+    {
+        return new QuoteMailer(self::mailer($settings, $db), $settings->mail, $settings->frontendUrl);
+    }
+
+    private static function mailer(Settings $settings, Connection $db): Mailer
+    {
+        $simulated = $settings->mail->resendApiKey === null && !$settings->isProduction();
+        $mailer = $simulated ? new NullMailer() : new ResendMailer($settings->mail->resendApiKey, $settings->mail->fromEmail);
+        return new LoggingMailer($mailer, new EmailLogRepository($db), $simulated);
     }
 }

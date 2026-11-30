@@ -60,6 +60,7 @@ final class PaymentLinkVerifyRoutes
         return Response::json(['success' => true, 'status' => 'succeeded', 'message' => 'Paiement confirmé et enregistré avec succès', 'already_processed' => $result->alreadyProcessed, 'order' => [
             'id' => $final['id'], 'order_number' => $final['order_number'], 'payment_status' => $final['payment_status'] ?? 'pending',
             'deposit_payment_status' => $final['deposit_payment_status'] ?? 'pending', 'balance_payment_status' => $final['balance_payment_status'] ?? 'pending', 'status' => $final['status'],
+            'quote_token' => $this->db->scalar("SELECT token FROM quotes WHERE order_id = ? AND status = 'accepted' LIMIT 1", [$final['id']]),
         ]]);
     }
 }

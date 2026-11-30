@@ -18,6 +18,12 @@ final class OrderRepository
         return $this->db->queryOne('SELECT * FROM orders WHERE id = ?', [$id]);
     }
 
+    public function trackingPath(int $orderId): string
+    {
+        $token = $this->db->scalar("SELECT token FROM quotes WHERE order_id = ? AND status = 'accepted' ORDER BY id DESC LIMIT 1", [$orderId]);
+        return is_string($token) ? '/devis/' . $token : '/order-confirmation/' . $orderId;
+    }
+
     public function findPaymentByIntentId(string $intentId): ?array
     {
         foreach (['stripe_payment_intent_id' => 'full', 'deposit_stripe_intent_id' => 'deposit', 'balance_stripe_intent_id' => 'balance'] as $column => $type) {

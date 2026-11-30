@@ -110,7 +110,7 @@ final class EmailGateway
 
     public function sendOrderStatusUpdate(string $email, string $name, string $orderNumber, string $status, int $orderId): void
     {
-        $this->mailer->send($email, OrderStatusUpdateEmail::subject($orderNumber), OrderStatusUpdateEmail::html(Html::e($name), Html::e($orderNumber), $status, Html::e(rtrim($this->frontendUrl, '/') . '/order-confirmation/' . $orderId)));
+        $this->mailer->send($email, OrderStatusUpdateEmail::subject($orderNumber), OrderStatusUpdateEmail::html(Html::e($name), Html::e($orderNumber), $status, Html::e(rtrim($this->frontendUrl, '/') . $this->orders->trackingPath($orderId))));
     }
 
     public function sendOrderConfirmation(array $order, array $customer, array $items, string $paymentType, array $attachments = []): bool
@@ -124,7 +124,7 @@ final class EmailGateway
         return $this->mailer->send(
             $customer['email'],
             OrderConfirmationEmail::subject((string) $order['order_number'], $paymentType),
-            OrderConfirmationEmail::html(Html::escapeAll($order), Html::escapeAll($customer), $itemRows, $samples, $paymentType, Html::e($this->frontendUrl)),
+            OrderConfirmationEmail::html(Html::escapeAll($order + ['tracking_path' => $this->orders->trackingPath((int) $order['id'])]), Html::escapeAll($customer), $itemRows, $samples, $paymentType, Html::e($this->frontendUrl)),
             $attachments,
         );
     }
@@ -144,7 +144,7 @@ final class EmailGateway
         $this->mailer->send(
             $customer['email'],
             PaymentFailedEmail::subject((string) $order['order_number']),
-            PaymentFailedEmail::html(Html::e($customer['first_name'] ?? ''), Html::e($order['order_number'] ?? ''), Html::e($this->mail->adminEmail), Html::e(rtrim($this->frontendUrl, '/') . '/order-confirmation/' . (int) ($order['id'] ?? 0))),
+            PaymentFailedEmail::html(Html::e($customer['first_name'] ?? ''), Html::e($order['order_number'] ?? ''), Html::e($this->mail->adminEmail), Html::e(rtrim($this->frontendUrl, '/') . $this->orders->trackingPath((int) ($order['id'] ?? 0)))),
         );
     }
 }

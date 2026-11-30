@@ -9,14 +9,14 @@ use App\Domain\Invoice\InvoiceAmounts;
 final class InvoicePdfTable
 {
     private const COLUMNS = [['Désignation', 78, 'L'], ['Qté', 12, 'C'], ['P.U. HT', 24, 'R'], ['TVA', 16, 'C'], ['Total HT', 25, 'R'], ['Total TTC', 25, 'R']];
-    private const TOTAL_LABELS = ['invoice' => 'Total', 'deposit' => 'Acompte', 'balance' => 'Solde', 'credit_note' => 'Avoir'];
+    private const TOTAL_LABELS = ['invoice' => 'Total', 'deposit' => 'Acompte', 'balance' => 'Solde', 'credit_note' => 'Avoir', 'quote' => 'Total'];
 
     public function __construct(private readonly InvoicePdf $pdf) {}
 
     public function render(array $document): void
     {
         $withVat = (float) $document['vat_rate'] > 0;
-        if ($document['kind'] !== 'invoice') {
+        if (!in_array($document['kind'], ['invoice', 'quote'], true)) {
             $this->pdf->SetFont('Helvetica', 'B', 9);
             $this->pdf->Cell(180, 6, InvoicePdf::latin($document['kind'] === 'credit_note' ? 'Rappel de la commande remboursée' : 'Détail de la commande'), 0, 1);
         }
@@ -86,7 +86,11 @@ final class InvoicePdfTable
         } else {
             $rows[] = [$prefix . ' (TVA non applicable)', InvoiceAmounts::format((float) $totals['ttc']), true];
         }
-        if ($document['kind'] !== 'credit_note') {
+        if ($document['kind'] === 'quote') {
+            foreach ($document['schedule'] as $step) {
+                $rows[] = [$step['label'], InvoiceAmounts::format((float) $step['amount']), false];
+            }
+        } elseif ($document['kind'] !== 'credit_note') {
             $rows[] = ['Montant réglé', InvoiceAmounts::format((float) $totals['ttc']), false];
             $rows[] = ['Reste à payer sur ce document', InvoiceAmounts::format(0), false];
         }

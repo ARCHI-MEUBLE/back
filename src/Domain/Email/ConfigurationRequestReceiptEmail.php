@@ -36,12 +36,12 @@ final class ConfigurationRequestReceiptEmail
                 </div>
                 <div class='content'>
                     <h2 style='margin-top: 0;'>Bonjour {$name},</h2>
-                    <p>Merci pour votre demande : un menuisier ArchiMeuble l'étudie et vous recontacte rapidement pour valider votre meuble avec vous, puis vous envoyer le lien de paiement.</p>
+                    <p>Merci pour votre demande de devis : un menuisier ArchiMeuble étudie votre meuble et vous envoie rapidement son devis par e-mail. Vous pourrez alors l'accepter et le régler en ligne, le refuser, ou nous demander une modification.</p>
                     <p>Vous pouvez retrouver ou modifier votre meuble à tout moment :</p>
                     <p style='text-align: center; margin: 30px 0;'>
                         <a href='{$link}' class='button'>Voir mon meuble</a>
                     </p>
-                    <p style='font-size: 14px; color: #706F6C;'>Le prix affiché dans le configurateur est une estimation : le prix définitif vous sera confirmé avant tout paiement.</p>
+                    <p style='font-size: 14px; color: #706F6C;'>Le prix affiché dans le configurateur est une estimation : le prix définitif figure sur le devis, avant tout paiement.</p>
                     <p style='font-size: 14px; color: #706F6C;'>Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet e-mail.</p>
                 </div>
                 <div class='footer'>
