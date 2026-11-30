@@ -8,6 +8,11 @@ use App\Config\Settings;
 use App\Db\Connection;
 use App\Domain\Cart\CartRepository;
 use App\Domain\Customer\CustomerRepository;
+use App\Domain\Invoice\AdminInvoiceRoutes;
+use App\Domain\Invoice\InvoiceIssuer;
+use App\Domain\Invoice\InvoiceLines;
+use App\Domain\Invoice\InvoiceRepository;
+use App\Domain\Invoice\InvoiceSettingsRepository;
 use App\Domain\Notification\AdminNotificationRepository;
 use App\Domain\Notification\NotificationRepository;
 use App\Domain\Order\OrderLines;
@@ -38,10 +43,11 @@ use App\Domain\Payment\StripeCreatePaymentIntentRoutes;
 use App\Domain\Payment\StripeWebhookRoutes;
 use App\Domain\Payment\SyncPaymentStatusRoutes;
 use App\Http\RouteCollection;
-use App\Infrastructure\Invoice\LegacyInvoiceGateway;
+use App\Infrastructure\Invoice\FpdfInvoiceRenderer;
 use App\Infrastructure\Mail\EmailGatewayFactory;
 use App\Infrastructure\Stripe\StripeGateway;
 use App\Lib\Logger;
+use App\Lib\SystemClock;
 
 final class PaymentRouteRegistry
 {
@@ -56,6 +62,9 @@ final class PaymentRouteRegistry
         $amounts = new PaymentAmountPolicy($links);
         $targets = new PaymentTargetResolver($db);
         $adminNotifications = new AdminNotificationRepository($db);
+        $invoices = new InvoiceRepository($db);
+        $invoiceSettings = new InvoiceSettingsRepository($db);
+        $issuer = new InvoiceIssuer($invoices, $invoiceSettings, $orders, $customers, new InvoiceLines($orders), new FpdfInvoiceRenderer(), new SystemClock());
         $confirmation = new PaymentConfirmationService(
             $db,
             $orders,
@@ -63,11 +72,12 @@ final class PaymentRouteRegistry
             new CartRepository($db),
             $adminNotifications,
             $mail,
-            new LegacyInvoiceGateway($settings->rootDir),
+            $issuer,
             $links,
             $amounts,
             $lines,
         );
+        (new AdminInvoiceRoutes($invoices, $invoiceSettings, $issuer, new SystemClock()))->register($routes);
         (new PaymentStrategyRoutes(new PaymentStrategyRepository($db)))->register($routes);
         (new PaymentAnalyticsRoutes(new PaymentAnalyticsRepository($db)))->register($routes);
         (new RecentTransactionsRoutes($db))->register($routes);
@@ -78,12 +88,12 @@ final class PaymentRouteRegistry
         (new StripeCreatePaymentIntentRoutes($stripe, $customers, $db, $targets))->register($routes);
         (new PaymentLinkPublicRoutes($links))->register($routes);
         (new PaymentLinkCreateIntentRoutes($links, $stripe, $db))->register($routes);
-        (new PaymentLinkDownloadInvoiceRoutes($orders, $customers, new LegacyInvoiceGateway($settings->rootDir), $stripe))->register($routes);
-        (new OrderInvoiceRoutes($orders, $customers, new LegacyInvoiceGateway($settings->rootDir)))->register($routes);
+        (new PaymentLinkDownloadInvoiceRoutes($orders, $invoices, $issuer, $stripe))->register($routes);
+        (new OrderInvoiceRoutes($orders, $invoices, $issuer))->register($routes);
         (new AdminGeneratePaymentLinkRoutes($links, $db, new NotificationRepository($db), $mail, $lines, $settings->frontendUrl))->register($routes);
         (new AdminPaymentLinksRoutes($links, $settings->frontendUrl))->register($routes);
         (new PaymentLinkVerifyRoutes($db, $stripe, $confirmation))->register($routes);
         $failed = new PaymentFailedHandler($db, $orders, $customers, $adminNotifications, $mail);
-        (new StripeWebhookRoutes($stripe, $logger, new PaymentSucceededHandler($confirmation), $failed, new PaymentRefundHandler($db, $adminNotifications)))->register($routes);
+        (new StripeWebhookRoutes($stripe, $logger, new PaymentSucceededHandler($confirmation), $failed, new PaymentRefundHandler($db, $adminNotifications, $issuer)))->register($routes);
     }
 }

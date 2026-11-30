@@ -43,6 +43,9 @@ final class ConfigurationRequestService
         if (!$this->mail->sendConfigurationRequest($request, $share)) {
             throw new DomainException("Votre demande n'a pas pu être envoyée. Réessayez dans un instant ou appelez-nous.", 502);
         }
+        if ($email !== '') {
+            $this->mail->sendConfigurationRequestReceipt($email, $fields['name'], $share);
+        }
     }
 
     private function estimate(array $configData): ?float

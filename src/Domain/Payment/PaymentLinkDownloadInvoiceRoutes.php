@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Domain\Payment;
 
-use App\Domain\Customer\CustomerRepository;
+use App\Domain\Invoice\AdminInvoiceRoutes;
+use App\Domain\Invoice\InvoiceIssuer;
+use App\Domain\Invoice\InvoiceRepository;
 use App\Domain\Order\OrderRepository;
 use App\Domain\Shared\DomainException;
 use App\Domain\Shared\ForbiddenException;
@@ -13,15 +15,14 @@ use App\Http\Request;
 use App\Http\Response;
 use App\Http\RouteCollection;
 use App\Http\Session;
-use App\Infrastructure\Invoice\LegacyInvoiceGateway;
 use App\Infrastructure\Stripe\StripeGateway;
 
 final class PaymentLinkDownloadInvoiceRoutes
 {
     public function __construct(
         private readonly OrderRepository $orders,
-        private readonly CustomerRepository $customers,
-        private readonly LegacyInvoiceGateway $invoices,
+        private readonly InvoiceRepository $invoices,
+        private readonly InvoiceIssuer $issuer,
         private readonly StripeGateway $stripe,
     ) {}
 
@@ -36,24 +37,17 @@ final class PaymentLinkDownloadInvoiceRoutes
         if ($intentId === null) {
             throw new DomainException('payment_intent_id requis');
         }
-        $order = $this->orders->findByStripeIntentId($intentId);
-        if ($order === null) {
+        $payment = $this->orders->findPaymentByIntentId($intentId);
+        if ($payment === null) {
             throw new NotFoundException('Commande introuvable');
         }
+        $order = $payment['order'];
         $this->assertCanDownload($r, $s, $order, $intentId);
-        if ($order['payment_status'] !== 'paid') {
+        $invoice = $this->issuer->issueForPayment((int) $order['id'], $payment['payment_type']);
+        if ($invoice === null) {
             throw new DomainException('La commande doit être payée pour télécharger la facture');
         }
-        $fullOrder = (array) $this->orders->findById((int) $order['id']);
-        $customer = (array) $this->customers->findRawById((int) $order['customer_id']);
-        $items = $this->orders->itemsFor((int) $order['id']);
-        $samples = $this->orders->samplesFor((int) $order['id']);
-        $invoice = $this->invoices->generateInvoice($fullOrder, $customer, $items, $samples);
-        $pdfPath = $invoice['filepath'];
-        if (!is_file($pdfPath) || filesize($pdfPath) <= 500) {
-            throw new NotFoundException('Facture PDF introuvable');
-        }
-        return Response::file($pdfPath, 'application/pdf')->withHeader('Content-Disposition', Response::disposition('inline', (string) $invoice['filename']));
+        return AdminInvoiceRoutes::pdf($this->invoices->findWithPdf((int) $invoice['id']));
     }
 
     private function assertCanDownload(Request $r, Session $s, array $order, string $intentId): void

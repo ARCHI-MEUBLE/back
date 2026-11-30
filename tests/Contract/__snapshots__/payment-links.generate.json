@@ -6,6 +6,8 @@
                 "object": {
                     "amount": "number",
                     "created_by": "string",
+                    "email_sent": "bool",
+                    "email_to": "string",
                     "expires_at": "string",
                     "id": "number",
                     "order_id": "number",
