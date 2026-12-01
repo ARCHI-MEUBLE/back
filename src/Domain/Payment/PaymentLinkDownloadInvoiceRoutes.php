@@ -33,16 +33,20 @@ final class PaymentLinkDownloadInvoiceRoutes
 
     private function download(Request $r, Session $s): Response
     {
-        $intentId = $r->queryString('payment_intent_id');
+        $sessionId = $r->queryString('session_id');
+        $intentId = $sessionId !== null ? $this->paidIntentId($sessionId) : $r->queryString('payment_intent_id');
         if ($intentId === null) {
-            throw new DomainException('payment_intent_id requis');
+            throw new DomainException('session_id requis');
         }
         $payment = $this->orders->findPaymentByIntentId($intentId);
         if ($payment === null) {
             throw new NotFoundException('Commande introuvable');
         }
         $order = $payment['order'];
-        $this->assertCanDownload($r, $s, $order, $intentId);
+        $isOwner = $s->customerId() !== null && (int) $order['customer_id'] === $s->customerId();
+        if ($sessionId === null && !$s->isAdmin() && !$isOwner) {
+            throw new ForbiddenException('Accès refusé à cette facture');
+        }
         $invoice = $this->issuer->issueForPayment((int) $order['id'], $payment['payment_type']);
         if ($invoice === null) {
             throw new DomainException('La commande doit être payée pour télécharger la facture');
@@ -50,18 +54,12 @@ final class PaymentLinkDownloadInvoiceRoutes
         return AdminInvoiceRoutes::pdf($this->invoices->findWithPdf((int) $invoice['id']));
     }
 
-    private function assertCanDownload(Request $r, Session $s, array $order, string $intentId): void
+    private function paidIntentId(string $sessionId): string
     {
-        if ($s->isAdmin() || ($s->customerId() !== null && (int) $order['customer_id'] === $s->customerId())) {
-            return;
+        $intent = $this->stripe->paidIntentOf($this->stripe->retrieveCheckoutSession(trim($sessionId)));
+        if ($intent === null) {
+            throw new DomainException('La commande doit être payée pour télécharger la facture');
         }
-        $secret = $r->queryString('payment_intent_client_secret') ?? '';
-        if (!str_starts_with($secret, $intentId . '_secret_')) {
-            throw new ForbiddenException('Accès refusé à cette facture');
-        }
-        $this->stripe->ensureConfigured();
-        if (!hash_equals((string) $this->stripe->retrievePaymentIntent($intentId)->client_secret, $secret)) {
-            throw new ForbiddenException('Accès refusé à cette facture');
-        }
+        return $intent->id;
     }
 }
