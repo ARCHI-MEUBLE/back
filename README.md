@@ -58,10 +58,10 @@ Copy `.env.example` to `.env` and fill in the values — see that file for the f
 |----------|--------------|
 | `DATABASE_URL` | PostgreSQL connection string (required) |
 | `FRONTEND_URL` | Frontend origin, used for CORS, email links and the Stripe Checkout return/cancel URLs |
-| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` | Stripe payments: customers pay on the Stripe-hosted Checkout page (`stripe/checkout-session`, `payment-link/checkout-session`); the webhook must receive `payment_intent.succeeded`, `payment_intent.payment_failed` and `charge.refunded`. `STRIPE_PUBLISHABLE_KEY` is no longer used |
+| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` | Stripe payments: customers pay on the Stripe-hosted Checkout page (`stripe/checkout-session`, `payment-link/checkout-session`); the webhook must receive `payment_intent.succeeded`, `payment_intent.payment_failed` and `charge.refunded` |
 | `RESEND_API_KEY` | Resend transactional email API key |
 | `BACKUP_API_KEY` | Shared secret for the confidential admin-creation and database backup endpoints |
-| `CRON_SECRET` | Token protecting the scheduled-task HTTP endpoints (Calendly reminders, installments) |
+| `CRON_SECRET` | Token protecting the scheduled-task HTTP endpoint (Calendly reminders) |
 | `CALENDLY_API_TOKEN` / `CALENDLY_PHONE_URL` / `CALENDLY_VISIO_URL` | Calendly integration |
 | `CALENDLY_WEBHOOK_SIGNING_KEY` | Signing key of the Calendly webhook; without it, `calendly/webhook` rejects every call |
 | `CORS_ALLOWED_ORIGIN_SUFFIXES` | Extra allowed origin suffixes (default `.archimeuble.com`; `*.vercel.app` is no longer allowed by default) |
@@ -73,7 +73,7 @@ Copy `.env.example` to `.env` and fill in the values — see that file for the f
 ```
 back/
 ├── public/index.php            # Single HTTP entry point
-├── bin/console                 # CLI: migrate, migrate:status, cron:installments
+├── bin/console                 # CLI: migrate, migrate:status, purge:personal-data
 ├── src/
 │   ├── App.php                 # Composition root (settings, DB, routes, middleware)
 │   ├── *RouteRegistry.php      # Wires each domain's routes into the router
@@ -194,7 +194,7 @@ PostgreSQL, schema managed by versioned migrations in `src/Db/migrations/` (appl
 - `catalogue_items`, `catalogue_item_variations`, `categories`, `models`, `templates` — catalogue and furniture templates
 - `sample_types`, `sample_colors` — material samples
 - `facades`, `facade_materials`, `facade_drilling_types`, `facade_settings` — facade panels
-- `payment_links`, `payment_installments`, `stripe_payment_intents` — payments
+- `payment_links` — payments (`payment_installments` and `stripe_payment_intents` are legacy tables, no longer written by the code)
 - `calendly_appointments`, `email_verifications`, `password_resets`, `notifications`, `admin_notifications`, `realisations`, `realisation_images`, `avis` — support tables
 
 ### Database Access
