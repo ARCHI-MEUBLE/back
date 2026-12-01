@@ -1,9 +1,0 @@
-{
-    "status": 400,
-    "shape": {
-        "object": {
-            "error": "string",
-            "success": "bool"
-        }
-    }
-}
