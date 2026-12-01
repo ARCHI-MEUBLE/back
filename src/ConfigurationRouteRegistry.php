@@ -23,8 +23,10 @@ use App\Domain\Configuration\CustomerConfigurationRoutes;
 use App\Domain\Configuration\GenerateRoutes;
 use App\Domain\Customer\CustomerRepository;
 use App\Domain\Handle\HandleModelRepository;
+use App\Domain\Notification\AdminNotificationRepository;
 use App\Domain\Pricing\FurniturePricing;
 use App\Domain\Pricing\PricingConfigRepository;
+use App\Domain\QuoteRequest\QuoteRequestRepository;
 use App\Http\RouteCollection;
 use App\Infrastructure\Mail\EmailGatewayFactory;
 use App\Infrastructure\Python\ProcOpenRunner;
@@ -51,7 +53,7 @@ final class ConfigurationRouteRegistry
         $throttle = new Throttle(new RateLimiter($db));
         (new ConfigurationShareRoutes(
             new ConfigurationShareService($shares, $throttle),
-            new ConfigurationRequestService($shares, $mail, $throttle, $pricing),
+            new ConfigurationRequestService($shares, $mail, $throttle, $pricing, new QuoteRequestRepository($db), new AdminNotificationRepository($db), EmailGatewayFactory::quotes($settings, $db)),
         ))->register($routes);
         (new GenerateRoutes(
             new ProcOpenRunner(),

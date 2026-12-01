@@ -57,8 +57,8 @@ Copy `.env.example` to `.env` and fill in the values — see that file for the f
 | Variable | Description |
 |----------|--------------|
 | `DATABASE_URL` | PostgreSQL connection string (required) |
-| `FRONTEND_URL` | Frontend origin, used for CORS and email links |
-| `STRIPE_SECRET_KEY` / `STRIPE_PUBLISHABLE_KEY` / `STRIPE_WEBHOOK_SECRET` | Stripe payment processing |
+| `FRONTEND_URL` | Frontend origin, used for CORS, email links and the Stripe Checkout return/cancel URLs |
+| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` | Stripe payments: customers pay on the Stripe-hosted Checkout page (`stripe/checkout-session`, `payment-link/checkout-session`); the webhook must receive `payment_intent.succeeded`, `payment_intent.payment_failed` and `charge.refunded`. `STRIPE_PUBLISHABLE_KEY` is no longer used |
 | `RESEND_API_KEY` | Resend transactional email API key |
 | `BACKUP_API_KEY` | Shared secret for the confidential admin-creation and database backup endpoints |
 | `CRON_SECRET` | Token protecting the scheduled-task HTTP endpoints (Calendly reminders, installments) |

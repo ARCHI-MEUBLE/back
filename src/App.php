@@ -64,6 +64,7 @@ final class App
         ConfigurationRouteRegistry::register($routes, $this->settings, $db, $this->logger);
         CartRouteRegistry::register($routes, $db);
         OrderRouteRegistry::register($routes, $this->settings, $db);
+        QuoteRouteRegistry::register($routes, $this->settings, $db);
         PaymentRouteRegistry::register($routes, $this->settings, $db, $this->logger);
         CalendlyRouteRegistry::register($routes, $this->settings, $db);
         return new Kernel(

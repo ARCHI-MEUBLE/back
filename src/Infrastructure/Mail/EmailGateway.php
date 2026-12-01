@@ -8,6 +8,7 @@ use App\Config\MailSettings;
 use App\Domain\Email\AdminOrderNotificationEmail;
 use App\Domain\Email\ConfigurationNotificationEmail;
 use App\Domain\Email\ConfigurationRequestEmail;
+use App\Domain\Email\ConfigurationRequestReceiptEmail;
 use App\Domain\Email\ContactRequestNotificationEmail;
 use App\Domain\Email\ItemDisplayNameResolver;
 use App\Domain\Email\LoginCodeEmail;
@@ -16,7 +17,6 @@ use App\Domain\Email\OrderConfirmationEmail;
 use App\Domain\Email\OrderStatusUpdateEmail;
 use App\Domain\Email\PasswordResetEmail;
 use App\Domain\Email\PaymentFailedEmail;
-use App\Domain\Email\PaymentLinkEmail;
 use App\Domain\Email\QuoteRequestNotificationEmail;
 use App\Domain\Email\VerificationEmail;
 use App\Domain\Order\OrderRepository;
@@ -62,17 +62,22 @@ final class EmailGateway
 
     public function sendConfigurationRequest(array $request, array $share): bool
     {
-        $link = "{$this->frontendUrl}/configurator/" . rawurlencode($share['configurator_id']) . '?partage=' . rawurlencode($share['code']);
-        return $this->mailer->send(
-            $this->mail->adminEmail,
-            ConfigurationRequestEmail::subject((string) $request['name']),
-            ConfigurationRequestEmail::html($request, $share, $link),
-        );
+        return $this->mailer->send($this->mail->adminEmail, ConfigurationRequestEmail::subject((string) $request['name']), ConfigurationRequestEmail::html($request, $share, $this->shareLink($share)));
     }
 
-    public function send(string $to, string $subject, string $html): bool
+    public function sendConfigurationRequestReceipt(string $email, string $name, array $share): bool
     {
-        return $this->mailer->send($to, $subject, $html);
+        return $this->mailer->send($email, ConfigurationRequestReceiptEmail::subject(), ConfigurationRequestReceiptEmail::html(Html::e($name), Html::e($this->shareLink($share))));
+    }
+
+    private function shareLink(array $share): string
+    {
+        return "{$this->frontendUrl}/configurator/" . rawurlencode($share['configurator_id']) . '?partage=' . rawurlencode($share['code']);
+    }
+
+    public function send(string $to, string $subject, string $html, array $attachments = []): bool
+    {
+        return $this->mailer->send($to, $subject, $html, $attachments);
     }
 
     public function sendNewQuoteRequestNotification(string $firstName, string $lastName, string $email, string $phone, string $description, int $fileCount): void
@@ -105,10 +110,10 @@ final class EmailGateway
 
     public function sendOrderStatusUpdate(string $email, string $name, string $orderNumber, string $status, int $orderId): void
     {
-        $this->mailer->send($email, OrderStatusUpdateEmail::subject($orderNumber), OrderStatusUpdateEmail::html(Html::e($name), Html::e($orderNumber), $status, Html::e(rtrim($this->frontendUrl, '/') . '/order-confirmation/' . $orderId)));
+        $this->mailer->send($email, OrderStatusUpdateEmail::subject($orderNumber), OrderStatusUpdateEmail::html(Html::e($name), Html::e($orderNumber), $status, Html::e(rtrim($this->frontendUrl, '/') . $this->orders->trackingPath($orderId))));
     }
 
-    public function sendOrderConfirmation(array $order, array $customer, array $items, string $paymentType): void
+    public function sendOrderConfirmation(array $order, array $customer, array $items, string $paymentType, array $attachments = []): bool
     {
         $itemRows = array_map(fn(array $item): array => [
             'name' => Html::e($this->itemNames->resolve($item)),
@@ -116,10 +121,11 @@ final class EmailGateway
             'price' => (float) ($item['price'] ?? $item['unit_price'] ?? 0),
         ], $items);
         $samples = Html::escapeAll($this->orders->samplesFor((int) $order['id']));
-        $this->mailer->send(
+        return $this->mailer->send(
             $customer['email'],
             OrderConfirmationEmail::subject((string) $order['order_number'], $paymentType),
-            OrderConfirmationEmail::html(Html::escapeAll($order), Html::escapeAll($customer), $itemRows, $samples, $paymentType, Html::e($this->frontendUrl)),
+            OrderConfirmationEmail::html(Html::escapeAll($order + ['tracking_path' => $this->orders->trackingPath((int) $order['id'])]), Html::escapeAll($customer), $itemRows, $samples, $paymentType, Html::e($this->frontendUrl)),
+            $attachments,
         );
     }
 
@@ -138,12 +144,7 @@ final class EmailGateway
         $this->mailer->send(
             $customer['email'],
             PaymentFailedEmail::subject((string) $order['order_number']),
-            PaymentFailedEmail::html(Html::e($customer['first_name'] ?? ''), Html::e($order['order_number'] ?? ''), Html::e($this->mail->adminEmail)),
+            PaymentFailedEmail::html(Html::e($customer['first_name'] ?? ''), Html::e($order['order_number'] ?? ''), Html::e($this->mail->adminEmail), Html::e(rtrim($this->frontendUrl, '/') . $this->orders->trackingPath((int) ($order['id'] ?? 0)))),
         );
-    }
-
-    public function sendPaymentLink(string $email, string $name, string $orderNumber, string $url, string $expiresAt, float $amount): void
-    {
-        $this->mailer->send($email, PaymentLinkEmail::subject($orderNumber), PaymentLinkEmail::html(Html::e($name), Html::e($orderNumber), Html::e($url), Html::e($expiresAt), $amount));
     }
 }
