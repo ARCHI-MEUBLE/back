@@ -22,7 +22,6 @@ final class FurnitureCostLines
         private readonly FurnitureMaterials $materials,
         private readonly float $depth,
         private readonly HandlePrices $handles = new HandlePrices(),
-        // Profondeur utile jusqu'à la vraie plaque du fond (mm), pour résoudre la glissière posée par DrawerModels
         private readonly float $usableDepthMm = 0.0,
     ) {}
 

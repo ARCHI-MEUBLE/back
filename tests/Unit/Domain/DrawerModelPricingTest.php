@@ -12,16 +12,12 @@ final class DrawerModelPricingTest extends TestCase
 {
     public function testEachReferenceAndDepthReadsItsOwnGridCell(): void
     {
-        // depth 519 -> usable depth 500mm, which every reference's depth list already contains exactly
-        // (N/M/K/E_TUBE/E_BOXCAP/E_BOXCOVER all have a 500mm slide) : the box price for each model should
-        // follow its own 'drawers.<model>.depth_500' cell, independently of the others.
         $priceFor = static fn(string $model, array $gridRows): int => self::fronts(self::config(519, self::leaf('drawer', ['drawerModelId' => $model])), $gridRows);
 
         $baseM = $priceFor('M', []);
         $baseN = $priceFor('N', []);
 
         self::assertSame($baseM + 50, $priceFor('M', [self::grid('drawers', 'm', 'depth_500', 160)]));
-        // Overriding M's cell must not leak into N's, which keeps its own default
         self::assertSame($baseN, $priceFor('N', [self::grid('drawers', 'm', 'depth_500', 999)]));
         self::assertSame($baseN + 20, $priceFor('N', [self::grid('drawers', 'n', 'depth_500', 130)]));
     }
@@ -38,9 +34,7 @@ final class DrawerModelPricingTest extends TestCase
 
     public function testFurnitureDepthSelectsTheLargestSlideThatFits(): void
     {
-        // depth 569 -> usable depth 550mm exactly: M's largest fitting slide is 550mm
         $at550 = self::fronts(self::config(569, self::leaf('drawer', ['drawerModelId' => 'M'])), [self::grid('drawers', 'm', 'depth_550', 200), self::grid('drawers', 'm', 'depth_500', 300)]);
-        // depth 568 -> usable depth 549mm: 550mm no longer fits, falls back to 500mm
         $at549 = self::fronts(self::config(568, self::leaf('drawer', ['drawerModelId' => 'M'])), [self::grid('drawers', 'm', 'depth_550', 200), self::grid('drawers', 'm', 'depth_500', 300)]);
 
         self::assertSame($at550 + 100, $at549);
@@ -49,8 +43,6 @@ final class DrawerModelPricingTest extends TestCase
     public function testFlushMountingReducesTheUsableDepthFurther(): void
     {
         $grid = [self::grid('drawers', 'm', 'depth_550', 200), self::grid('drawers', 'm', 'depth_500', 300)];
-        // depth 569 -> usable depth 550mm when applied in front, but 523mm once recessed 27mm further: drops
-        // from the 550mm slide to the 500mm one
         $applique = self::fronts(self::config(569, self::leaf('drawer', ['drawerModelId' => 'M']), 'applique'), $grid);
         $encastre = self::fronts(self::config(569, self::leaf('drawer', ['drawerModelId' => 'M']), 'encastre'), $grid);
 
@@ -59,8 +51,6 @@ final class DrawerModelPricingTest extends TestCase
 
     public function testTooShallowForAnyStandardSlideFallsBackToTheShortestOne(): void
     {
-        // The configurator limits furniture depth to 200mm minimum (usable depth 181mm) : N's shortest slide
-        // (400mm) does not fit, so it must still be priced at N's depth_400 cell rather than free (0).
         $base = self::fronts(self::config(200, self::leaf('drawer', ['drawerModelId' => 'N'])));
         $overridden = self::fronts(self::config(200, self::leaf('drawer', ['drawerModelId' => 'N'])), [self::grid('drawers', 'n', 'depth_400', 999)]);
 
