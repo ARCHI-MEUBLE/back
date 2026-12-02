@@ -47,7 +47,8 @@ final class FurniturePriceCalculator
         $features = is_array($config['features'] ?? null) ? $config['features'] : [];
         $handles = $this->handles->forFurniture($config['handles'] ?? null);
         $materials = $this->materials->forConfiguration($config, $this->grid->get('materials', 'default', 'price_per_m2'));
-        $lines = new FurnitureCostLines($this->grid, $materials, $depth, $handles);
+        $usableDepthMm = DrawerModels::usableDepthMm($depth, ($features['mountingStyle'] ?? null) === 'encastre');
+        $lines = new FurnitureCostLines($this->grid, $materials, $depth, $handles, $usableDepthMm);
 
         $lines->add('workshop', $this->grid->get('workshop', 'fixed', 'price'));
         $lines->carcass($width, $height);

@@ -22,6 +22,8 @@ final class FurnitureCostLines
         private readonly FurnitureMaterials $materials,
         private readonly float $depth,
         private readonly HandlePrices $handles = new HandlePrices(),
+        // Profondeur utile jusqu'à la vraie plaque du fond (mm), pour résoudre la glissière posée par DrawerModels
+        private readonly float $usableDepthMm = 0.0,
     ) {}
 
     public function add(string $line, float $amount): void
@@ -115,7 +117,10 @@ final class FurnitureCostLines
         }
         if ($content !== null && in_array($content, self::DRAWERS, true)) {
             $facade = $this->facade($width * $height / 1_000_000, $this->materials->facade($zone, 'drawers'));
-            $this->add('fronts', $this->grid->get('fronts', 'drawer', 'fixed_price') + $facade);
+            $modelKey = DrawerModels::normalizeKey($zone['drawerModelId'] ?? null);
+            $depthMm = DrawerModels::priceDepthMm($modelKey, DrawerModels::resolveDepthMm($modelKey, $this->usableDepthMm));
+            $boxPrice = $this->grid->get('drawers', DrawerModels::gridItemType($modelKey), DrawerModels::gridParamName($depthMm));
+            $this->add('fronts', $boxPrice + $facade);
             $this->add('hardware', $content === 'push_drawer' ? $this->grid->get('fronts', 'push', 'supplement') : $this->handles->price($this->grid, $zone));
         }
         if ($content === 'shelf') {
