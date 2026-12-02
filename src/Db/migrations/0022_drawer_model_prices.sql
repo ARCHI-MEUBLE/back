@@ -1,4 +1,4 @@
--- 0017 drawer model prices: each drawer box (caisson) now has its own price per Merivox reference AND per slide
+-- 0022 drawer model prices: each drawer box (caisson) now has its own price per Merivox reference AND per slide
 -- depth (mm), instead of the single flat fee ('fronts', 'drawer', 'fixed_price') that used to apply to every
 -- tiroir regardless of which reference the client chose in the configurator. The calculator
 -- (FurnitureCostLines::leaf) now looks up pricing_config('drawers', <reference in lowercase>, 'depth_<mm>').
