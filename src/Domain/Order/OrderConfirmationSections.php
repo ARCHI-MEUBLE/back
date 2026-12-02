@@ -14,9 +14,9 @@ final class OrderConfirmationSections
         $html = '<h4 style="margin: 20px 0 10px 0; color: #706F6C; font-size: 12px; text-transform: uppercase;">Meubles sur mesure</h4>';
         foreach ($items as $item) {
             $configData = is_string($item['config_data']) ? json_decode($item['config_data'], true) : $item['config_data'];
-            $name = $configData['name'] ?? $item['name'] ?? 'Configuration';
+            $name = ($configData['name'] ?? $item['name'] ?? 'Configuration') . OrderLines::installationSuffix($configData);
             $total = $item['total_price'] ?? ($item['unit_price'] * $item['quantity']);
-            $html .= self::row(htmlspecialchars((string) $name), 'Qté: ' . $item['quantity'], number_format((float) $total, 2, ',', ' ') . ' €');
+            $html .= self::row(htmlspecialchars($name), 'Qté: ' . $item['quantity'], number_format((float) $total, 2, ',', ' ') . ' €');
         }
         return $html;
     }
@@ -30,9 +30,9 @@ final class OrderConfirmationSections
         foreach ($facadeItems as $facade) {
             $config = is_string($facade['config_data']) ? json_decode($facade['config_data'], true) : $facade['config_data'];
             $material = $config['material']['name'] ?? 'Matériau';
-            $width = isset($config['width']) ? ($config['width'] / 10) : 0;
-            $height = isset($config['height']) ? ($config['height'] / 10) : 0;
-            $depth = $config['depth'] ?? 19;
+            $width = is_numeric($config['width'] ?? null) ? ((float) $config['width'] / 10) : 0;
+            $height = is_numeric($config['height'] ?? null) ? ((float) $config['height'] / 10) : 0;
+            $depth = is_numeric($config['depth'] ?? null) ? (float) $config['depth'] : 19;
             $total = $facade['total_price'] ?? ($facade['unit_price'] * $facade['quantity']);
             $label = 'Façade ' . $width . ' × ' . $height . ' cm · ' . $depth . ' mm';
             $html .= self::row($label, htmlspecialchars((string) $material) . ' · Qté: ' . $facade['quantity'], number_format((float) $total, 2, ',', ' ') . ' €');
@@ -78,6 +78,15 @@ final class OrderConfirmationSections
             $html .= '<div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #E8E6E3;"><div><strong>' . htmlspecialchars((string) ($sample['sample_name'] ?? 'Échantillon')) . '</strong><br><span style="color: #706F6C; font-size: 14px;">' . $sub . '</span></div><div style="text-align: right;">' . $display . '</div></div>';
         }
         return $html;
+    }
+
+    public static function shipping(float $amount): string
+    {
+        if ($amount <= 0) {
+            return '';
+        }
+        return '<h4 style="margin: 20px 0 10px 0; color: #706F6C; font-size: 12px; text-transform: uppercase;">Livraison</h4>'
+            . self::row('Livraison et manutention', 'Calculée selon les articles commandés', number_format($amount, 2, ',', ' ') . ' €');
     }
 
     private static function row(string $title, string $subtitleHtml, string $amount): string

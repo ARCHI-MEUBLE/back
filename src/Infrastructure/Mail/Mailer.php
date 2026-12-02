@@ -6,5 +6,5 @@ namespace App\Infrastructure\Mail;
 
 interface Mailer
 {
-    public function send(string $to, string $subject, string $html): bool;
+    public function send(string $to, string $subject, string $html, array $attachments = []): bool;
 }

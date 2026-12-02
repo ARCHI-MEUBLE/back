@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Domain\Payment;
 
-use App\Domain\Customer\CustomerRepository;
+use App\Domain\Invoice\AdminInvoiceRoutes;
+use App\Domain\Invoice\InvoiceIssuer;
+use App\Domain\Invoice\InvoiceRepository;
 use App\Domain\Order\OrderRepository;
 use App\Domain\Shared\DomainException;
 use App\Domain\Shared\ForbiddenException;
@@ -14,14 +16,13 @@ use App\Http\Request;
 use App\Http\Response;
 use App\Http\RouteCollection;
 use App\Http\Session;
-use App\Infrastructure\Invoice\LegacyInvoiceGateway;
 
 final class OrderInvoiceRoutes
 {
     public function __construct(
         private readonly OrderRepository $orders,
-        private readonly CustomerRepository $customers,
-        private readonly LegacyInvoiceGateway $invoices,
+        private readonly InvoiceRepository $invoices,
+        private readonly InvoiceIssuer $issuer,
     ) {}
 
     public function register(RouteCollection $routes): void
@@ -45,35 +46,36 @@ final class OrderInvoiceRoutes
         if ($order === null) {
             throw new NotFoundException('Commande introuvable');
         }
-        if ($isClient && (int) $order['customer_id'] !== (int) $s->customerId()) {
+        if ($isClient && !$isAdmin && (int) $order['customer_id'] !== (int) $s->customerId()) {
             throw new ForbiddenException('Accès refusé');
         }
-        if ($order['payment_status'] !== 'paid') {
+        $invoices = $this->invoices->forOrder($orderId);
+        if ($invoices === []) {
+            $this->issuer->issueMissing($orderId);
+            $invoices = $this->invoices->forOrder($orderId);
+        }
+        if ($invoices === []) {
             throw new DomainException('La commande doit être payée pour générer une facture');
         }
-        $customer = (array) $this->customers->findFullById((int) $order['customer_id']);
-        $items = $this->orders->itemsFor($orderId);
-        $samples = $this->orders->samplesFor($orderId);
-        $invoice = $this->invoices->generateInvoice($order, $customer, $items, $samples);
-        if ($r->queryString('json') === 'true') {
-            return Response::json(['success' => true, 'invoice_number' => $invoice['invoice_number'], 'filename' => $invoice['filename'], 'download_url' => "/backend/api/orders/invoice.php?id={$orderId}&download=true"]);
-        }
+        $requested = $r->queryInt('invoice_id');
+        $matching = array_values(array_filter($invoices, static fn(array $invoice): bool => (int) $invoice['id'] === $requested));
+        $invoice = $matching[0] ?? $invoices[count($invoices) - 1];
         if ($r->queryString('download') === 'true') {
-            return $this->serveFile($invoice);
+            return AdminInvoiceRoutes::pdf($this->invoices->findWithPdf((int) $invoice['id']));
         }
-        return Response::empty(200);
-    }
-
-    private function serveFile(array $invoice): Response
-    {
-        $pdfPath = $invoice['filepath'];
-        $htmlPath = str_replace('.pdf', '.html', $pdfPath);
-        if (is_file($pdfPath) && filesize($pdfPath) > 500) {
-            return Response::file($pdfPath, 'application/pdf')->withHeader('Content-Disposition', 'inline; filename="' . $invoice['filename'] . '"');
-        }
-        if (is_file($htmlPath)) {
-            return Response::file($htmlPath, 'text/html; charset=UTF-8')->withHeader('Content-Disposition', 'inline; filename="' . str_replace('.pdf', '.html', $invoice['filename']) . '"');
-        }
-        throw new NotFoundException('Fichiers de facture introuvables');
+        return Response::json([
+            'success' => true,
+            'invoice_number' => $invoice['number'],
+            'filename' => $invoice['number'] . '.pdf',
+            'download_url' => "/backend/api/orders/invoice.php?id={$orderId}&invoice_id={$invoice['id']}&download=true",
+            'invoices' => array_map(static fn(array $row): array => [
+                'id' => (int) $row['id'],
+                'number' => $row['number'],
+                'kind' => $row['kind'],
+                'total_ttc' => $row['total_ttc'],
+                'issued_at' => $row['issued_at'],
+                'download_url' => "/backend/api/orders/invoice.php?id={$orderId}&invoice_id={$row['id']}&download=true",
+            ], $invoices),
+        ]);
     }
 }

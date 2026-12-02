@@ -9,7 +9,7 @@ use App\Domain\Shared\DomainException;
 
 final class OrderRepository
 {
-    private const VALID_STATUSES = ['pending', 'confirmed', 'in_production', 'shipped', 'delivered', 'cancelled'];
+    public const VALID_STATUSES = ['pending', 'confirmed', 'paid', 'in_production', 'shipped', 'delivered', 'cancelled', 'refunded'];
 
     public function __construct(private readonly Connection $db) {}
 
@@ -18,9 +18,21 @@ final class OrderRepository
         return $this->db->queryOne('SELECT * FROM orders WHERE id = ?', [$id]);
     }
 
-    public function findByStripeIntentId(string $intentId): ?array
+    public function trackingPath(int $orderId): string
     {
-        return $this->db->queryOne('SELECT id, customer_id, payment_status FROM orders WHERE stripe_payment_intent_id = ?', [$intentId]);
+        $token = $this->db->scalar("SELECT token FROM quotes WHERE order_id = ? AND status = 'accepted' ORDER BY id DESC LIMIT 1", [$orderId]);
+        return is_string($token) ? '/devis/' . $token : '/order-confirmation/' . $orderId;
+    }
+
+    public function findPaymentByIntentId(string $intentId): ?array
+    {
+        foreach (['stripe_payment_intent_id' => 'full', 'deposit_stripe_intent_id' => 'deposit', 'balance_stripe_intent_id' => 'balance'] as $column => $type) {
+            $order = $this->db->queryOne("SELECT * FROM orders WHERE {$column} = ?", [$intentId]);
+            if ($order !== null) {
+                return ['order' => $order, 'payment_type' => $type];
+            }
+        }
+        return null;
     }
 
     public function itemsFor(int $orderId): array
@@ -77,7 +89,7 @@ final class OrderRepository
     public function updateStatus(int $orderId, string $status, ?string $adminNotes): void
     {
         if (!in_array($status, self::VALID_STATUSES, true)) {
-            throw new DomainException('Erreur serveur', 500);
+            throw new DomainException('Statut invalide');
         }
         if ($status === 'cancelled') {
             $this->db->execute("UPDATE payment_links SET status = 'revoked' WHERE order_id = ? AND status = 'active'", [$orderId]);
@@ -99,6 +111,7 @@ final class OrderRepository
                 $this->db->execute("UPDATE configurations SET status = 'termine' WHERE id = ?", [$item['configuration_id']]);
             }
         }
+        $this->db->execute("DELETE FROM payment_installments WHERE order_id = ? AND status <> 'paid'", [$orderId]);
         $this->db->execute('DELETE FROM order_items WHERE order_id = ?', [$orderId]);
         $this->db->execute('DELETE FROM order_sample_items WHERE order_id = ?', [$orderId]);
         $this->db->execute('DELETE FROM order_catalogue_items WHERE order_id = ?', [$orderId]);

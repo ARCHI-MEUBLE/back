@@ -17,8 +17,6 @@ use App\Infrastructure\Mail\EmailGateway;
 
 final class AdminOrderRoutes
 {
-    private const VALID_STATUSES = ['pending', 'confirmed', 'paid', 'in_production', 'shipped', 'delivered', 'cancelled', 'refunded'];
-
     public function __construct(
         private readonly OrderRepository $orders,
         private readonly CustomerRepository $customers,
@@ -46,7 +44,7 @@ final class AdminOrderRoutes
             if ($order === null) {
                 throw new NotFoundException('Commande non trouvée');
             }
-            $order['customer'] = $this->customers->findRawById((int) $order['customer_id']);
+            $order['customer'] = $this->customers->findFullById((int) $order['customer_id']);
             $order['items'] = $this->orders->itemsFor($orderId);
             $order['samples'] = $this->orders->samplesFor($orderId);
             $order['catalogue_items'] = $this->orders->catalogueItemsFor($orderId);
@@ -57,7 +55,7 @@ final class AdminOrderRoutes
         $limit = (int) ($r->queryString('limit') ?? 100);
         $offset = (int) ($r->queryString('offset') ?? 0);
         $orders = array_map(function (array $order): array {
-            $order['customer'] = $this->customers->findRawById((int) $order['customer_id']);
+            $order['customer'] = $this->customers->findFullById((int) $order['customer_id']);
             $order['samples_count'] = count($this->orders->samplesFor((int) $order['id']));
             return OrderMapper::toFrontend($order);
         }, $this->orders->all($status, $limit, $offset));
@@ -86,8 +84,8 @@ final class AdminOrderRoutes
             throw new DomainException('ID de commande invalide');
         }
         $newStatus = trim((string) $data['status']);
-        if (!in_array($newStatus, self::VALID_STATUSES, true)) {
-            return Response::json(['error' => 'Statut invalide', 'valid_statuses' => self::VALID_STATUSES], 400);
+        if (!in_array($newStatus, OrderRepository::VALID_STATUSES, true)) {
+            return Response::json(['error' => 'Statut invalide', 'valid_statuses' => OrderRepository::VALID_STATUSES], 400);
         }
         $adminNotes = isset($data['admin_notes']) ? trim(strip_tags((string) $data['admin_notes'])) : null;
         if ($adminNotes !== null && strlen($adminNotes) > 2000) {

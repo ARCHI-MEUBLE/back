@@ -9,22 +9,23 @@ use Tests\Support\Orders;
 
 final class PaymentTest extends ContractTestCase
 {
-    public function testStripeIntentGuards(): void
+    public function testStripeGuards(): void
     {
-        $this->assertSnapshot('stripe.intent.unauthorized', $this->client()->post('/backend/api/stripe/create-payment-intent.php', ['amount' => 10, 'currency' => 'eur']));
-        $this->assertSnapshot('stripe.intent.unconfigured', $this->customer()->post('/backend/api/stripe/create-payment-intent.php', ['amount' => 10, 'currency' => 'eur']));
+        $this->assertSnapshot('stripe.checkout-session.unauthorized', $this->client()->post('/backend/api/stripe/checkout-session.php', ['order_id' => 1]));
+        $this->assertSnapshot('stripe.verify-session.invalid', $this->client()->post('/backend/api/stripe/verify-checkout-session.php', []));
+        $this->assertSnapshot('stripe.verify-session.unconfigured', $this->client()->post('/backend/api/stripe/verify-checkout-session.php', ['session_id' => 'cs_test_x']));
         $this->assertSnapshot('stripe.webhook.unsigned', $this->client()->raw('POST', '/backend/api/stripe/webhook.php', '{}', ['Content-Type: application/json']));
     }
 
-    public function testOrderPaymentEndpoints(): void
+    public function testOrderCheckoutSession(): void
     {
         $customer = $this->customer();
         $orderId = $this->createOrder();
-        $this->assertSnapshot('orders.payment-intent.unauthorized', $this->client()->post('/backend/api/orders/payment-intent.php?id=' . $orderId, ['payment_intent_id' => 'pi_test']));
-        $this->assertSnapshot('orders.payment-intent', $customer->post('/backend/api/orders/payment-intent.php?id=' . $orderId, ['payment_intent_id' => 'pi_test_' . $orderId]));
-        $this->assertSnapshot('orders.payment-intent.missing-order', $customer->post('/backend/api/orders/payment-intent.php?id=999999', ['payment_intent_id' => 'pi_test']));
-        $this->assertSnapshot('orders.payment-confirmed.unauthorized', $this->client()->post('/backend/api/orders/payment-confirmed.php?id=' . $orderId, ['payment_intent_id' => 'pi_test', 'payment_status' => 'paid']));
-        $this->assertSnapshot('orders.payment-confirmed', $customer->post('/backend/api/orders/payment-confirmed.php?id=' . $orderId, ['payment_intent_id' => 'pi_test_' . $orderId, 'payment_status' => 'paid']));
+        $this->assertSnapshot('stripe.checkout-session.missing-order', $customer->post('/backend/api/stripe/checkout-session.php', []));
+        $this->assertSnapshot('stripe.checkout-session.foreign-order', $customer->post('/backend/api/stripe/checkout-session.php', ['order_id' => 999999]));
+        $response = $customer->post('/backend/api/stripe/checkout-session.php', ['order_id' => $orderId, 'payment_type' => 'full']);
+        $this->assertSnapshot('stripe.checkout-session.unconfigured', $response);
+        self::assertStringContainsString('Stripe', $response->body);
     }
 
     public function testPaymentLinks(): void
@@ -43,13 +44,16 @@ final class PaymentTest extends ContractTestCase
         $this->assertSnapshot('payment-links.public', $this->client()->get('/backend/api/payment-link/index.php?token=' . $token));
         $this->assertSnapshot('payment-links.public.missing-token', $this->client()->get('/backend/api/payment-link/index.php'));
         $this->assertSnapshot('payment-links.public.unknown', $this->client()->get('/backend/api/payment-link/index.php?token=unknown-token'));
-        $this->assertSnapshot('payment-links.intent.unconfigured', $this->client()->post('/backend/api/payment-link/create-payment-intent.php', ['token' => $token]));
-        $this->assertSnapshot('payment-links.intent.invalid', $this->client()->post('/backend/api/payment-link/create-payment-intent.php', ['token' => 'unknown-token']));
-        $this->assertSnapshot('payment-links.verify.unconfigured', $this->client()->post('/backend/api/payment-link/verify-payment.php', ['payment_intent_id' => 'pi_x']));
-        $this->assertSnapshot('payment-links.verify.invalid', $this->client()->post('/backend/api/payment-link/verify-payment.php', []));
+        $checkout = $this->client()->post('/backend/api/payment-link/checkout-session.php', ['token' => $token]);
+        $this->assertSnapshot('payment-links.checkout.unconfigured', $checkout);
+        self::assertStringContainsString('Stripe', $checkout->body);
+        $this->assertSnapshot('payment-links.checkout.invalid', $this->client()->post('/backend/api/payment-link/checkout-session.php', ['token' => 'unknown-token']));
+        $this->assertSnapshot('payment-links.checkout.missing-token', $this->client()->post('/backend/api/payment-link/checkout-session.php', []));
         $this->assertSnapshot('payment-links.invoice.unknown', $this->client()->get('/backend/api/payment-link/download-invoice.php?payment_intent_id=pi_unknown'));
+        $this->assertSnapshot('payment-links.invoice.invalid-session', $this->client()->get('/backend/api/payment-link/download-invoice.php?session_id=nope'));
         $this->assertSnapshot('payment-links.revoke', $admin->post('/backend/api/admin/payment-links.php', ['action' => 'revoke', 'link_id' => $links[0]['id']]));
         $this->assertSnapshot('payment-links.public.revoked', $this->client()->get('/backend/api/payment-link/index.php?token=' . $token));
+        $this->assertSnapshot('payment-links.checkout.revoked', $this->client()->post('/backend/api/payment-link/checkout-session.php', ['token' => $token]));
         $this->assertSnapshot('payment-links.list.unauthorized', $this->client()->get('/backend/api/admin/payment-links.php?order_id=' . $orderId));
     }
 

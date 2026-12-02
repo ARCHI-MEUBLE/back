@@ -10,7 +10,6 @@ parameters:
         - tools
     treatPhpDocTypesAsCertain: false
     scanFiles:
-        - legacy/InvoiceService.php
         - legacy/calendly/EmailService.php
     reportUnmatchedIgnoredErrors: false
     tmpDir: .phpstan.cache

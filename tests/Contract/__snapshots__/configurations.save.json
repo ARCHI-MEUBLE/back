@@ -11,11 +11,14 @@
                     "id": "number",
                     "order_id": "null",
                     "price": "string",
+                    "price_adjusted": "bool",
+                    "price_includes_delivery": "bool",
+                    "price_note": "null",
                     "prompt": "string",
                     "status": "string",
                     "template_id": "number",
                     "user_id": "string",
-                    "user_session": "string"
+                    "user_session": "null"
                 }
             },
             "message": "string",
