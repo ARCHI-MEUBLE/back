@@ -7,6 +7,7 @@ namespace App\Domain\Payment;
 use App\Domain\Customer\CustomerRepository;
 use App\Domain\Shared\DomainException;
 use App\Infrastructure\Stripe\StripeGateway;
+use Stripe\Exception\InvalidRequestException;
 
 final class CheckoutSessionFactory
 {
@@ -26,9 +27,8 @@ final class CheckoutSessionFactory
         $customerId = (int) $order['customer_id'];
         $metadata = ['order_id' => (int) $order['id'], 'order_number' => (string) $order['order_number'], 'customer_id' => $customerId, 'payment_type' => $paymentType] + $metadata;
         $label = self::label($order, $paymentType);
-        $session = $this->stripe->createCheckoutSession([
+        $params = [
             'mode' => 'payment',
-            'customer' => $this->stripeCustomerId($customerId),
             'client_reference_id' => (string) $order['id'],
             'line_items' => [[
                 'quantity' => 1,
@@ -39,7 +39,15 @@ final class CheckoutSessionFactory
             'locale' => 'fr',
             'success_url' => $this->frontendUrl . '/paiement/confirmation?session_id={CHECKOUT_SESSION_ID}',
             'cancel_url' => $this->frontendUrl . $cancelPath,
-        ]);
+        ];
+        try {
+            $session = $this->stripe->createCheckoutSession(['customer' => $this->stripeCustomerId($customerId, false)] + $params);
+        } catch (InvalidRequestException $e) {
+            if ($e->getStripeParam() !== 'customer') {
+                throw $e;
+            }
+            $session = $this->stripe->createCheckoutSession(['customer' => $this->stripeCustomerId($customerId, true)] + $params);
+        }
         if (!is_string($session->url) || !str_starts_with($session->url, 'https://')) {
             throw new DomainException('Page de paiement Stripe indisponible', 502);
         }
@@ -57,14 +65,14 @@ final class CheckoutSessionFactory
         };
     }
 
-    private function stripeCustomerId(int $customerId): string
+    private function stripeCustomerId(int $customerId, bool $replaceStored): string
     {
         $customer = $this->customers->findRawById($customerId);
         if ($customer === null) {
             throw new DomainException('Client introuvable', 500);
         }
         $stripeCustomerId = $customer['stripe_customer_id'] ?? null;
-        if (is_string($stripeCustomerId) && $stripeCustomerId !== '') {
+        if (!$replaceStored && is_string($stripeCustomerId) && $stripeCustomerId !== '') {
             return $stripeCustomerId;
         }
         $details = array_filter([

@@ -41,9 +41,23 @@ final class OrderSendConfirmationRoutes
             if ($customer === null) {
                 throw new NotFoundException('Client non trouvé');
             }
+            $items = $this->orders->itemsFor((int) $orderId);
+            $paid = ($order['payment_status'] ?? null) === 'paid';
+            if ($paid && self::paidWithStripe($order)) {
+                $this->markSent((int) $orderId);
+                return Response::json(['success' => true, 'message' => 'Confirmation déjà envoyée après le paiement']);
+            }
+            if (!$paid && ($order['status'] ?? null) === 'pending' && $items !== []) {
+                $this->mail->sendOrderStatusUpdate((string) $customer['email'], (string) ($customer['first_name'] ?? 'Client'), (string) $order['order_number'], 'pending', (int) $orderId);
+                $this->markSent((int) $orderId);
+                return Response::json(['success' => true, 'message' => 'Accusé de réception envoyé']);
+            }
+            if (!$paid) {
+                return Response::json(['success' => true, 'message' => 'Commande en attente de paiement : pas de confirmation']);
+            }
             [$subject, $html] = OrderConfirmationEmailBuilder::build(
                 $order,
-                $this->orders->itemsFor((int) $orderId),
+                $items,
                 $this->orders->samplesFor((int) $orderId),
                 $this->orders->catalogueItemsFor((int) $orderId),
                 $this->orders->facadeItemsFor((int) $orderId),
@@ -51,8 +65,23 @@ final class OrderSendConfirmationRoutes
             if (!$this->mail->send($customer['email'], $subject, $html)) {
                 throw new DomainException("Échec de l'envoi de l'email", 500);
             }
-            $this->db->execute('UPDATE orders SET confirmation_email_sent = TRUE WHERE id = ?', [$orderId]);
+            $this->markSent((int) $orderId);
             return Response::json(['success' => true, 'message' => 'Email de confirmation envoyé']);
         });
+    }
+
+    private static function paidWithStripe(array $order): bool
+    {
+        foreach (['stripe_payment_intent_id', 'deposit_stripe_intent_id', 'balance_stripe_intent_id'] as $column) {
+            if (is_string($order[$column] ?? null) && $order[$column] !== '') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private function markSent(int $orderId): void
+    {
+        $this->db->execute('UPDATE orders SET confirmation_email_sent = TRUE WHERE id = ?', [$orderId]);
     }
 }
