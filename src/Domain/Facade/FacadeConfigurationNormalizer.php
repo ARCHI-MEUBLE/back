@@ -16,6 +16,7 @@ final class FacadeConfigurationNormalizer
     public function __construct(
         private readonly Connection $db,
         private readonly FacadeDrillingNormalizer $drillings,
+        private readonly FacadeColorCatalog $colors,
     ) {}
 
     public function normalize(array $config, array $settings): array
@@ -97,8 +98,17 @@ final class FacadeConfigurationNormalizer
         return $holes;
     }
 
+    public static function sampleColorId(mixed $material): ?int
+    {
+        return is_array($material) && is_numeric($material['sample_color_id'] ?? null) ? (int) $material['sample_color_id'] : null;
+    }
+
     private function material(mixed $material, array $settings): array
     {
+        $sampleColorId = self::sampleColorId($material);
+        if ($sampleColorId !== null) {
+            return $this->colors->get($sampleColorId, $settings['material_price_per_m2']);
+        }
         $id = is_array($material) && is_numeric($material['id'] ?? null) ? (int) $material['id'] : 0;
         $row = $id > 0
             ? $this->db->queryOne('SELECT id, name, color_hex, texture_url, price_per_m2 FROM facade_materials WHERE id = ? AND is_active IS NOT FALSE', [$id])

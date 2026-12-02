@@ -63,10 +63,10 @@ final class FurnitureCostLines
         }
         $horizontal = $zone['type'] === 'horizontal';
         $count = count($children);
-        $drawerStack = $horizontal && $count >= 2 && array_reduce($children, fn(bool $all, array $c): bool => $all && in_array($c['content'] ?? null, self::DRAWERS, true), true);
-        if (!$drawerStack) {
+        $boards = DrawerDividers::boards($zone, $children);
+        if ($boards > 0) {
             $separator = $horizontal ? $width * $this->depth : $height * $this->depth;
-            $this->add('panels', ($count - 1) * $separator / 1_000_000 * $this->materials->part('shelves'));
+            $this->add('panels', $boards * $separator / 1_000_000 * $this->materials->part($horizontal ? 'shelves' : 'structure'));
         }
         foreach (ZoneRatios::of($zone, $count) as $index => $ratio) {
             $this->zone($children[$index], $horizontal ? $width : $width * $ratio, $horizontal ? $height * $ratio : $height, $level + 1);
