@@ -26,12 +26,22 @@ final class MaterialPricingTest extends TestCase
         self::assertSame(165, self::panels(['colorId' => self::AGGLOMERE], ['useMultiColor' => false] + self::parts(['structure' => self::PLAQUE_BOIS])));
     }
 
-    public function testShelvesAndUprightsTakeTheShelvesColour(): void
+    public function testShelvesTakeTheShelvesColour(): void
     {
         $shelf = self::split('horizontal', [self::leaf(), self::leaf()]);
         $plain = self::panels(['colorId' => self::AGGLOMERE], [], $shelf);
 
         self::assertSame($plain + 25, self::panels(['colorId' => self::AGGLOMERE], self::parts(['shelves' => self::PLAQUE_BOIS]), $shelf));
+    }
+
+    public function testUprightsTakeTheStructureColourAsInTheSceneAndTheModel(): void
+    {
+        $upright = self::split('vertical', [self::leaf(), self::leaf()]);
+        $main = ['colorId' => self::AGGLOMERE];
+
+        self::assertSame(195, self::panels($main, [], $upright));
+        self::assertSame(195, self::panels($main, self::parts(['shelves' => self::PLAQUE_BOIS]), $upright));
+        self::assertSame(305, self::panels($main, self::parts(['structure' => self::PLAQUE_BOIS]), $upright));
     }
 
     public function testDoorsAndDrawersTakeTheirOwnColour(): void
