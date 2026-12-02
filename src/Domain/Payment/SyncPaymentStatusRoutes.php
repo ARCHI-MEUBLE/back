@@ -49,12 +49,15 @@ final class SyncPaymentStatusRoutes
             throw new NotFoundException('Commande introuvable');
         }
         $logs = [];
+        $checked = [];
         foreach (self::INTENTS as $column => [$type, $statusColumn, $label]) {
             $intentId = $order[$column] ?? null;
             if (is_string($intentId) && $intentId !== '') {
+                $checked[] = $intentId;
                 $logs[] = $this->check($orderId, $intentId, $type, $statusColumn, $label);
             }
         }
+        $logs = array_merge($logs, $this->checkUnrecorded((array) $this->db->queryOne('SELECT * FROM orders WHERE id = ?', [$orderId]), $checked));
         $logs = array_values(array_filter($logs, static fn(?string $log): bool => $log !== null));
         if ($logs === []) {
             $logs[] = 'Aucune mise à jour nécessaire';
@@ -64,6 +67,28 @@ final class SyncPaymentStatusRoutes
             'id' => $final['id'], 'order_number' => $final['order_number'], 'payment_status' => $final['payment_status'],
             'deposit_payment_status' => $final['deposit_payment_status'], 'balance_payment_status' => $final['balance_payment_status'], 'status' => $final['status'],
         ]]);
+    }
+
+    private function checkUnrecorded(array $order, array $checked): array
+    {
+        $orderId = (int) $order['id'];
+        try {
+            $intents = $this->stripe->succeededIntentsForOrder($orderId);
+        } catch (Throwable $e) {
+            return ['Recherche des paiements Stripe impossible : ' . $e->getMessage()];
+        }
+        $logs = [];
+        foreach ($intents as $intent) {
+            $type = PaymentTargetResolver::validType(StripeObjectReader::metadataArray($intent)['payment_type'] ?? null);
+            if ($type === null || in_array($intent->id, $checked, true)) {
+                continue;
+            }
+            $statusColumn = PaymentTargetResolver::COLUMNS[$type][1];
+            $logs[] = ($order[$statusColumn] ?? null) === 'paid'
+                ? "Paiement en double (PI: {$intent->id}) : cette échéance était déjà réglée par un autre paiement. Remboursez-le dans Stripe."
+                : $this->check($orderId, $intent->id, $type, $statusColumn, 'Paiement Stripe');
+        }
+        return $logs;
     }
 
     private function check(int $orderId, string $intentId, string $type, string $statusColumn, string $label): ?string

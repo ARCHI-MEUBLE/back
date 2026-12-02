@@ -54,7 +54,6 @@ services:
       - CRON_SECRET=${CRON_SECRET}
       # Stripe Payment Configuration
       - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
-      - STRIPE_PUBLISHABLE_KEY=${STRIPE_PUBLISHABLE_KEY}
       - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
       # Resend Email API
       - RESEND_API_KEY=${RESEND_API_KEY}

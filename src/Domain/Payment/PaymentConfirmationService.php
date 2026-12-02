@@ -7,10 +7,10 @@ namespace App\Domain\Payment;
 use App\Db\Connection;
 use App\Domain\Cart\CartRepository;
 use App\Domain\Customer\CustomerRepository;
+use App\Domain\Invoice\InvoiceIssuer;
 use App\Domain\Notification\AdminNotificationRepository;
 use App\Domain\Order\OrderLines;
 use App\Domain\Order\OrderRepository;
-use App\Infrastructure\Invoice\LegacyInvoiceGateway;
 use App\Infrastructure\Mail\EmailGateway;
 use Throwable;
 
@@ -23,7 +23,7 @@ final class PaymentConfirmationService
         private readonly CartRepository $cart,
         private readonly AdminNotificationRepository $adminNotifications,
         private readonly EmailGateway $mail,
-        private readonly LegacyInvoiceGateway $invoices,
+        private readonly InvoiceIssuer $invoices,
         private readonly PaymentLinkRepository $paymentLinks,
         private readonly PaymentAmountPolicy $amounts,
         private readonly OrderLines $lines,
@@ -61,19 +61,23 @@ final class PaymentConfirmationService
         if ($paymentType === 'full' || $paymentType === 'deposit') {
             $this->cart->clear((int) $order['customer_id']);
         }
+        $invoice = null;
+        try {
+            $invoice = $this->invoices->issueForPayment((int) $order['id'], $paymentType);
+        } catch (Throwable $e) {
+            error_log("Failed to issue invoice for order ID: {$order['id']}: " . $e->getMessage());
+            $this->adminNotifications->notifyAllAdmins('payment', "Facture non émise pour la commande #{$order['id']} : émettez-la depuis la commande dans l'admin", (int) $order['id']);
+        }
         $customer = (array) $this->customers->findRawById((int) $order['customer_id']);
         $items = $this->orders->itemsFor((int) $order['id']);
         $fullOrder = (array) $this->orders->findById((int) $order['id']);
         $emailItems = array_merge($items, $this->lines->extraRows((int) $order['id']));
-        $this->mail->sendOrderConfirmation($fullOrder, $customer, $emailItems, $paymentType);
+        if (!$this->mail->sendOrderConfirmation($fullOrder, $customer, $emailItems, $paymentType, $this->invoices->attachments($invoice))) {
+            $this->adminNotifications->notifyAllAdmins('payment', "E-mail de confirmation NON reçu par le client de la commande #{$order['id']} : voir « E-mails au client » dans la commande", (int) $order['id']);
+        }
         $this->mail->sendNewOrderNotificationToAdmin($fullOrder, $customer, array_merge($emailItems, OrderLines::sampleRows($this->orders->samplesFor((int) $order['id']))), $paymentType);
         if (is_string($paymentLinkToken) && $paymentLinkToken !== '') {
             $this->paymentLinks->markAsUsed($paymentLinkToken);
-        }
-        try {
-            $this->invoices->generateInvoice($fullOrder, $customer, $items);
-        } catch (Throwable $e) {
-            error_log("Failed to generate invoice for order ID: {$order['id']}: " . $e->getMessage());
         }
         $label = match ($paymentType) {
             'deposit' => "Acompte payé pour la commande #{$order['id']}",

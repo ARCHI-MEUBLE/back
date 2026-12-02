@@ -16,9 +16,10 @@ final class SecurityRegressionTest extends ContractTestCase
     {
         $customer = $this->customer();
         $orderId = Orders::createOrder($customer, $this->admin(), 'faux-paiement-' . bin2hex(random_bytes(3)));
-        $response = $customer->post('/backend/api/orders/payment-confirmed.php?id=' . $orderId, ['payment_intent_id' => 'pi_fake', 'payment_status' => 'paid']);
+        $response = $customer->post('/backend/api/stripe/verify-checkout-session.php', ['session_id' => 'cs_test_fake', 'order_id' => $orderId, 'payment_status' => 'paid']);
 
-        self::assertSame(403, $response->status, $response->body);
+        self::assertNotSame(200, $response->status, $response->body);
+        self::assertFalse($response->data()['success'] ?? true, $response->body);
         self::assertNotSame('paid', $customer->get('/backend/api/orders/list.php?id=' . $orderId)->data()['order']['payment_status'] ?? null);
     }
 

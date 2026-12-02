@@ -47,7 +47,7 @@ INSERT INTO calendly_appointments (calendly_event_id, client_name, client_email,
 ('evt-2', 'Bob Durand', 'bob@example.test', 'Visio', '2027-01-16 14:00:00', '2027-01-16 14:45:00', 'Europe/Paris', 'scheduled');
 
 INSERT INTO quote_requests (first_name, last_name, email, phone, description, status) VALUES
-('Jean', 'Dupont', 'jean@example.test', '0600000000', 'Un dressing', 'pending');
+('Jean', 'Dupont', 'jean@example.test', '0600000000', 'Un dressing', 'new');
 
 INSERT INTO configurations (id, user_id, user_session, template_id, config_string, prompt, price, glb_url, dxf_url, status) VALUES
 (1, '1', NULL, 1, '{"name":"Ma config","dimensions":{"width":1700,"height":500,"depth":730}}', 'M1(1700,500,730)EFbV3(,T,)', 899.50, '/models/seed.glb', '/models/seed.dxf', 'validee'),

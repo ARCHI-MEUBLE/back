@@ -27,11 +27,13 @@ final class FacadePriceCalculator
 
     private readonly FacadeConfigurationNormalizer $normalizer;
     private readonly FacadeDrillingNormalizer $drillings;
+    private readonly FacadeColorCatalog $colors;
 
     public function __construct(private readonly Connection $db)
     {
         $this->drillings = new FacadeDrillingNormalizer($db);
-        $this->normalizer = new FacadeConfigurationNormalizer($db, $this->drillings);
+        $this->colors = new FacadeColorCatalog($db);
+        $this->normalizer = new FacadeConfigurationNormalizer($db, $this->drillings, $this->colors);
     }
 
     public function unitPrice(array $config): float
@@ -77,6 +79,10 @@ final class FacadePriceCalculator
 
     private function materialPricePerM2(array $config, array $settings): float
     {
+        $sampleColorId = FacadeConfigurationNormalizer::sampleColorId($config['material'] ?? null);
+        if ($sampleColorId !== null) {
+            return $this->colors->get($sampleColorId, $settings['material_price_per_m2'])['price_per_m2'];
+        }
         $materialId = is_array($config['material'] ?? null) && is_numeric($config['material']['id'] ?? null) ? (int) $config['material']['id'] : 0;
         $price = $this->db->scalar('SELECT price_per_m2 FROM facade_materials WHERE id = ? AND is_active IS NOT FALSE', [$materialId]);
         if ($price === null) {

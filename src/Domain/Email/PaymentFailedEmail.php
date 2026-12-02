@@ -11,7 +11,7 @@ final class PaymentFailedEmail
         return "Échec du paiement - Commande #{$orderNumber}";
     }
 
-    public static function html(string $firstName, string $orderNumber, string $adminEmail): string
+    public static function html(string $firstName, string $orderNumber, string $adminEmail, string $orderUrl): string
     {
         return "
         <!DOCTYPE html>
@@ -53,7 +53,7 @@ final class PaymentFailedEmail
                                     </p>
 
                                     <div style='text-align: center;'>
-                                        <a href='http://127.0.0.1:3000/orders' style='display: inline-block; background-color: #d97706; color: #ffffff; padding: 12px 30px; text-decoration: none; border-radius: 6px; font-weight: bold;'>
+                                        <a href='{$orderUrl}' style='display: inline-block; background-color: #d97706; color: #ffffff; padding: 12px 30px; text-decoration: none; border-radius: 6px; font-weight: bold;'>
                                             Voir ma commande
                                         </a>
                                     </div>

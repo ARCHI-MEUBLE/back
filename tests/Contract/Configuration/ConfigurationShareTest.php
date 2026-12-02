@@ -44,12 +44,13 @@ final class ConfigurationShareTest extends ContractTestCase
     public function testRequestSentByEmail(): void
     {
         $code = (string) $this->client()->post(self::SHARE_URL, self::SHARE)->data()['code'];
-        $request = ['name' => 'Claire', 'phone' => '06 01 02 03 04', 'email' => '', 'message' => 'Pour mon salon', 'share_code' => $code, 'price' => 1180];
+        $request = ['first_name' => 'Claire', 'last_name' => 'Test', 'phone' => '06 01 02 03 04', 'email' => 'claire@example.test', 'message' => 'Pour mon salon', 'share_code' => $code, 'price' => 1180];
         $this->assertSnapshot('configurations.request', $this->client()->post(self::REQUEST_URL, $request));
-        $this->assertSnapshot('configurations.request.no-contact', $this->client()->post(self::REQUEST_URL, ['phone' => ''] + $request));
+        $this->assertSnapshot('configurations.request.no-contact', $this->client()->post(self::REQUEST_URL, ['email' => ''] + $request));
         $this->assertSnapshot('configurations.request.invalid-email', $this->client()->post(self::REQUEST_URL, ['email' => 'pas-un-mail'] + $request));
         self::assertSame(400, $this->client()->post(self::REQUEST_URL, ['phone' => 'appelez-moi'] + $request)->status);
-        self::assertSame(400, $this->client()->post(self::REQUEST_URL, ['name' => ''] + $request)->status);
+        self::assertSame(400, $this->client()->post(self::REQUEST_URL, ['first_name' => '', 'last_name' => ''] + $request)->status);
+        self::assertSame(200, $this->client()->post(self::REQUEST_URL, ['first_name' => '', 'last_name' => '', 'name' => 'Claire Test'] + $request)->status);
         $this->assertSnapshot('configurations.request.missing-share', $this->client()->post(self::REQUEST_URL, ['share_code' => 'abcdefgh'] + $request));
     }
 }

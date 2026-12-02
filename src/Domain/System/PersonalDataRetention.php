@@ -39,7 +39,7 @@ final class PersonalDataRetention
     private function purgeQuoteRequests(string $cutoff, bool $dryRun): int
     {
         $ids = array_map('intval', array_column(
-            $this->db->query('SELECT id FROM quote_requests WHERE COALESCE(updated_at, created_at) < ?', [$cutoff]),
+            $this->db->query('SELECT id FROM quote_requests WHERE COALESCE(updated_at, created_at) < ? AND order_id IS NULL', [$cutoff]),
             'id',
         ));
         if ($dryRun || $ids === []) {
