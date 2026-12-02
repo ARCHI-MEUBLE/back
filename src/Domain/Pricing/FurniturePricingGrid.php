@@ -12,10 +12,34 @@ final class FurniturePricingGrid
         'panels' => ['back' => ['surface_factor' => 0.5]],
         'fronts' => [
             'door' => ['fixed_price' => 65],
+            // Plus utilisé par le calcul (remplacé par 'drawers' ci-dessous, par référence Merivox et profondeur) :
+            // gardé pour les lignes de grille enregistrées avant ce changement.
             'drawer' => ['fixed_price' => 110],
             'push' => ['supplement' => 30],
             'facade' => ['material_factor' => 1.3],
             'glass' => ['supplement_per_m2' => 0],
+        ],
+        // Prix du caisson (coulisses), par référence Merivox (clé en minuscules) et par profondeur de glissière
+        // en mm (voir DrawerModels::AVAILABLE_DEPTHS_MM) ; même valeur par défaut que l'ancien forfait unique.
+        'drawers' => [
+            'n' => ['depth_400' => 110, 'depth_450' => 110, 'depth_500' => 110, 'depth_550' => 110],
+            'm' => [
+                'depth_270' => 110, 'depth_300' => 110, 'depth_350' => 110, 'depth_400' => 110,
+                'depth_450' => 110, 'depth_500' => 110, 'depth_550' => 110, 'depth_600' => 110,
+            ],
+            'k' => [
+                'depth_300' => 110, 'depth_350' => 110, 'depth_400' => 110, 'depth_450' => 110,
+                'depth_500' => 110, 'depth_550' => 110, 'depth_600' => 110,
+            ],
+            'e_tube' => [
+                'depth_270' => 110, 'depth_300' => 110, 'depth_350' => 110, 'depth_400' => 110,
+                'depth_450' => 110, 'depth_500' => 110, 'depth_550' => 110, 'depth_600' => 110,
+            ],
+            'e_boxcap' => [
+                'depth_270' => 110, 'depth_300' => 110, 'depth_350' => 110, 'depth_400' => 110,
+                'depth_450' => 110, 'depth_500' => 110, 'depth_550' => 110, 'depth_600' => 110,
+            ],
+            'e_boxcover' => ['depth_450' => 110, 'depth_500' => 110, 'depth_550' => 110, 'depth_600' => 110],
         ],
         'handles' => [
             'vertical_bar' => ['price_per_unit' => 25],
