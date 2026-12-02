@@ -1,8 +1,0 @@
-{
-    "status": 403,
-    "shape": {
-        "object": {
-            "error": "string"
-        }
-    }
-}

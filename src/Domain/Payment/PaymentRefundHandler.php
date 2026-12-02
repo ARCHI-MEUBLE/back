@@ -5,20 +5,23 @@ declare(strict_types=1);
 namespace App\Domain\Payment;
 
 use App\Db\Connection;
+use App\Domain\Invoice\InvoiceIssuer;
 use App\Domain\Notification\AdminNotificationRepository;
 use App\Infrastructure\Stripe\StripeObjectReader;
+use Throwable;
 
 final class PaymentRefundHandler
 {
     private const COLUMNS = [
-        'stripe_payment_intent_id' => 'payment_status',
-        'deposit_stripe_intent_id' => 'deposit_payment_status',
-        'balance_stripe_intent_id' => 'balance_payment_status',
+        'stripe_payment_intent_id' => ['payment_status', 'full'],
+        'deposit_stripe_intent_id' => ['deposit_payment_status', 'deposit'],
+        'balance_stripe_intent_id' => ['balance_payment_status', 'balance'],
     ];
 
     public function __construct(
         private readonly Connection $db,
         private readonly AdminNotificationRepository $adminNotifications,
+        private readonly ?InvoiceIssuer $invoices = null,
     ) {}
 
     public function handle(object $charge): void
@@ -27,12 +30,27 @@ final class PaymentRefundHandler
         if ($intentId === '') {
             return;
         }
-        foreach (self::COLUMNS as $intentColumn => $statusColumn) {
+        foreach (self::COLUMNS as $intentColumn => [$statusColumn, $paymentType]) {
             $order = $this->db->queryOne("SELECT id FROM orders WHERE {$intentColumn} = ?", [$intentId]);
             if ($order !== null) {
-                $this->apply((int) $order['id'], $statusColumn, StripeObjectReader::get($charge, 'refunded') === true, StripeObjectReader::int($charge, 'amount_refunded'));
+                $amountRefunded = StripeObjectReader::int($charge, 'amount_refunded');
+                $this->apply((int) $order['id'], $statusColumn, StripeObjectReader::get($charge, 'refunded') === true, $amountRefunded);
+                $this->creditNote((int) $order['id'], $paymentType, $amountRefunded);
                 return;
             }
+        }
+    }
+
+    private function creditNote(int $orderId, string $paymentType, int $amountRefunded): void
+    {
+        if ($this->invoices === null || $amountRefunded <= 0) {
+            return;
+        }
+        try {
+            $this->invoices->issueCreditNote($orderId, $paymentType, $amountRefunded / 100);
+        } catch (Throwable $e) {
+            error_log("Failed to issue credit note for order ID: {$orderId}: " . $e->getMessage());
+            $this->adminNotifications->notifyAllAdmins('payment', "Avoir non émis pour le remboursement de la commande #{$orderId}", $orderId);
         }
     }
 

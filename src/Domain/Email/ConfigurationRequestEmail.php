@@ -28,8 +28,9 @@ final class ConfigurationRequestEmail
         $phoneHtml = $phone !== '' ? "<a href='tel:{$phone}' style='color: #1A1917;'>{$phone}</a>" : 'Téléphone non renseigné';
         $emailHtml = $email !== '' ? "<a href='mailto:{$email}' style='color: #1A1917;'>{$email}</a>" : 'E-mail non renseigné';
         $messageHtml = $message !== '' ? $message : 'Aucun message.';
-        $price = is_float($request['price']) ? number_format($request['price'], 0, ',', ' ') . ' €' : 'Non communiqué';
+        $price = is_float($request['price']) ? number_format($request['price'], 0, ',', ' ') . ' €' : 'Prix indisponible (configuration incomplète)';
         $specs = self::specifications(Html::escapeAll($share['config_data']));
+        $admin = isset($request['admin_url']) ? "<div style='text-align: center; margin: 0 0 32px 0;'><a href='" . Html::e($request['admin_url']) . "' class='button'>Répondre par un devis dans l'admin</a></div>" : '';
         return "
         <!DOCTYPE html>
         <html lang='fr'>
@@ -56,8 +57,9 @@ final class ConfigurationRequestEmail
                     <p style='margin: 0 0 24px 0;'>{$name}<br>{$phoneHtml}<br>{$emailHtml}</p>
                     <p style='{$label}'>Message</p>
                     <p style='margin: 0 0 24px 0; white-space: pre-wrap;'>{$messageHtml}</p>
-                    <p style='{$label}'>Prix affiché au client</p>
+                    <p style='{$label}'>Prix estimé par le site</p>
                     <p style='margin: 0 0 32px 0; font-size: 20px; font-weight: 700;'>{$price}</p>
+                    {$admin}
                     {$specs}
                     <div style='text-align: center; margin: 32px 0 16px 0;'>
                         <a href='{$url}' class='button'>Ouvrir la configuration</a>
@@ -67,7 +69,7 @@ final class ConfigurationRequestEmail
                     <code style='font-family: monospace; font-size: 11px; color: #706F6C; word-break: break-all;'>{$prompt}</code>
                 </div>
                 <div class='footer'>
-                    <p>Ces coordonnées ne sont pas enregistrées sur le site : cet e-mail en est la seule copie.</p>
+                    <p>La demande est enregistrée dans l'admin (section Demandes &amp; devis) : répondez-y par un devis, un message ou un refus.</p>
                     <p>&copy; {$year} ArchiMeuble</p>
                 </div>
             </div>
