@@ -44,7 +44,7 @@ final class CheckoutSessionVerifyRoutes
         if ($result->amountMismatch) {
             return Response::json(['success' => false, 'status' => 'amount_mismatch', 'message' => 'Le montant payé ne correspond pas à la commande. Notre équipe a été prévenue.'], 409);
         }
-        $final = $this->db->queryOne('SELECT id, order_number, payment_status, status FROM orders WHERE id = ?', [$result->order['id']]);
+        $final = $this->db->queryOne('SELECT id, order_number, payment_status, status, shipping_address, billing_address FROM orders WHERE id = ?', [$result->order['id']]);
         if ($final === null) {
             throw new DomainException("Impossible de récupérer l'état final de la commande", 500);
         }
@@ -53,6 +53,9 @@ final class CheckoutSessionVerifyRoutes
             'order_number' => $final['order_number'],
             'payment_type' => $result->paymentType,
             'payment_status' => $final['payment_status'] ?? 'pending',
+            // Affichées sur la page de retour du paiement, pour que le client vérifie où le meuble sera livré
+            'shipping_address' => (string) ($final['shipping_address'] ?? ''),
+            'billing_address' => (string) ($final['billing_address'] ?? ''),
             'source' => $metadata['source'] ?? null,
             'quote_token' => $this->db->scalar("SELECT token FROM quotes WHERE order_id = ? AND status = 'accepted' LIMIT 1", [$final['id']]),
         ]]);

@@ -63,10 +63,21 @@ final class OrderLines
         }, $samples);
     }
 
+    // Pose et montage chez le client par un artisan (config_data.features.installation), compris dans le prix du meuble
+    public static function isInstalled(mixed $config): bool
+    {
+        return is_array($config) && is_array($config['features'] ?? null) && ($config['features']['installation'] ?? false) === true;
+    }
+
+    // Mode de livraison dans le nom de la ligne : « posé par un artisan » ou « en kit » (le client le monte). Rien pour
+    // une configuration enregistrée avant ce choix (pas de features.installation).
     public static function installationSuffix(mixed $config): string
     {
-        return is_array($config) && is_array($config['features'] ?? null) && ($config['features']['installation'] ?? false) === true
-            ? ' · pose et montage compris'
+        if (self::isInstalled($config)) {
+            return ' · posé par un artisan';
+        }
+        return is_array($config) && is_array($config['features'] ?? null) && ($config['features']['installation'] ?? null) === false
+            ? ' · en kit'
             : '';
     }
 

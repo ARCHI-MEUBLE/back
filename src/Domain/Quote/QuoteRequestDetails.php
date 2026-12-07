@@ -88,7 +88,7 @@ final class QuoteRequestDetails
             'path' => '/configurator/' . rawurlencode($configuratorId) . '?partage=' . rawurlencode((string) $request['share_code']),
             'name' => $name,
             'designation' => InvoiceLines::furniture(['name' => $name] + $config),
-            'installation' => OrderLines::installationSuffix($config) !== '',
+            'installation' => OrderLines::isInstalled($config),
             'shipping' => $shipping,
             'prompt' => $request['share_prompt'],
             'config_data' => $config,
