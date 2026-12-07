@@ -53,7 +53,6 @@ final class CheckoutSessionVerifyRoutes
             'order_number' => $final['order_number'],
             'payment_type' => $result->paymentType,
             'payment_status' => $final['payment_status'] ?? 'pending',
-            // Affichées sur la page de retour du paiement, pour que le client vérifie où le meuble sera livré
             'shipping_address' => (string) ($final['shipping_address'] ?? ''),
             'billing_address' => (string) ($final['billing_address'] ?? ''),
             'source' => $metadata['source'] ?? null,

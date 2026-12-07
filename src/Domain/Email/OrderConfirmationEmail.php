@@ -15,7 +15,6 @@ final class OrderConfirmationEmail
         };
     }
 
-    // Adresse de facturation, seulement quand elle diffère de celle de livraison (valeurs déjà échappées par l'appelant)
     private static function billingBlock(array $order): string
     {
         $billing = trim((string) ($order['billing_address'] ?? ''));
