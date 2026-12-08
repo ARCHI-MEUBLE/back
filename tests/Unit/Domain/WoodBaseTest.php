@@ -42,7 +42,6 @@ final class WoodBaseTest extends TestCase
     public function testPriceFollowsTheHeightFromTheStandardOne(): void
     {
         $grid = new FurniturePricingGrid();
-        // 110 € le mètre de largeur pour 100 mm de haut
         self::assertEqualsWithDelta(110 * 1.5, WoodBase::price($grid, 1500, 100), 0.001);
         self::assertEqualsWithDelta(110 * 1.5 * 0.8, WoodBase::price($grid, 1500, 80), 0.001);
         self::assertEqualsWithDelta(110 * 1.5 * 1.2, WoodBase::price($grid, 1500, 120), 0.001);
@@ -60,7 +59,6 @@ final class WoodBaseTest extends TestCase
         self::assertSame(132, $hardware(['socleHeight' => 80]));
         self::assertSame(198, $hardware(['socleHeight' => 120]));
         self::assertSame(248, $hardware(['socleHeight' => 150]));
-        // Hauteur illisible : celle d'avant le choix
         self::assertSame($standard, $hardware(['socleHeight' => 95]));
         self::assertGreaterThan($total(['socleHeight' => 100]), $total(['socleHeight' => 150]));
         self::assertLessThan($total(['socleHeight' => 100]), $total(['socleHeight' => 80]));

@@ -42,7 +42,7 @@ final class ConfigurationDetailSections
         $color = $styling['colorLabel'] ?? ($styling['color'] ?? 'Standard');
         $socle = $styling['socle'] ?? 'none';
         $socleLabel = $socle === 'metal' ? 'Socle métal noir' : ($socle === 'wood' ? 'Socle bois, ' . WoodBase::height($styling['socleHeight'] ?? null) . ' mm de haut' : 'Sans socle (pose au sol)');
-        $installationLabel = ($features['installation'] ?? false) === true ? 'Comprise' : 'Non comprise (livraison seule)';
+        $installationLabel = ($features['installation'] ?? false) === true ? 'Posé par un artisan (pose et montage compris)' : 'En kit (livraison seule, monté par le client)';
         $worktopLabel = Worktop::chosen($features) ? 'Oui, posé sur le dessus' : 'Sans plateau';
         $html = "
                     <div style='background-color: #FAFAF9; padding: 24px; border: 1px solid #E8E6E3; margin-bottom: 24px;'>
@@ -63,10 +63,6 @@ final class ConfigurationDetailSections
                             <tr>
                                 <td style='padding: 10px 0; color: #706F6C; font-size: 14px; border-bottom: 1px solid #F0EFEA;'>Type de socle</td>
                                 <td style='padding: 10px 0; color: #1A1917; text-align: right; font-weight: 600;'>{$socleLabel}</td>
-                            </tr>
-                            <tr>
-                                <td style='padding: 10px 0; color: #706F6C; font-size: 14px; border-bottom: 1px solid #F0EFEA;'>Plateau de meuble</td>
-                                <td style='padding: 10px 0; color: #1A1917; text-align: right; font-weight: 600;'>{$worktopLabel}</td>
                             </tr>
                             <tr>
                                 <td style='padding: 10px 0; color: #706F6C; font-size: 14px; border-bottom: 1px solid #F0EFEA;'>Plateau de meuble</td>
