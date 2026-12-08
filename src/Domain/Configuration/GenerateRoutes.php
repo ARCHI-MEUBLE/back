@@ -18,7 +18,8 @@ final class GenerateRoutes
 {
     private const MIN_DIMENSION_MM = 100;
     private const MAX_DIMENSION_MM = 6000;
-    private const PROMPT_PATTERN = '/^M[1-5]\(\d+,\d+,\d+(,\d+)?\)[A-Za-z0-9\(\),\[\]]+$/';
+    // Le signe moins sert au décalage d'une niche en retrait (« n(-20) ») : sans lui, ces meubles ne se généraient pas
+    private const PROMPT_PATTERN = '/^M[1-5]\(\d+,\d+,\d+(,\d+)?\)[A-Za-z0-9\(\),\[\]\-]+$/';
 
     public const MAX_PROMPT_LENGTH = 4000;
 
