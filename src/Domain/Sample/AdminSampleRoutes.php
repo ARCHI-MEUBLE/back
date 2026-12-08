@@ -95,6 +95,7 @@ final class AdminSampleRoutes
             (int) ($input['position'] ?? 0),
             (float) ($input['price_per_m2'] ?? 0),
             (float) ($input['unit_price'] ?? 0),
+            SampleColorRepository::flag($input['back_allowed'] ?? null) ?? false,
         );
         return Response::json(['success' => true, 'id' => $id], 201);
     }

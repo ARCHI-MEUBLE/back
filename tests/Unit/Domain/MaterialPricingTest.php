@@ -6,6 +6,7 @@ namespace Tests\Unit\Domain;
 
 use App\Domain\Pricing\FurniturePriceCalculator;
 use App\Domain\Pricing\MaterialPrices;
+use App\Domain\Shared\DomainException;
 use PHPUnit\Framework\TestCase;
 
 final class MaterialPricingTest extends TestCase
@@ -95,6 +96,44 @@ final class MaterialPricingTest extends TestCase
 
         self::assertSame([3, 5, 7], MaterialPrices::colorIds($config));
         self::assertSame([], MaterialPrices::colorIds(['styling' => 'x', 'componentColors' => [1, 2]]));
+    }
+
+    public function testTheBackCannotTakeAColourThatIsNotMadeAsABackPanel(): void
+    {
+        $rows = [...self::MATERIAL_ROWS, ['color_id' => 5, 'material' => 'Plaque bois', 'price_per_m2' => '125.00', 'color_name' => 'Noyer', 'back_allowed' => false]];
+        $estimate = static fn(array $styling, array $extra = []): array => FurniturePriceCalculator::fromConfigRows([], [], $rows)
+            ->estimate(self::config(1000, 800, 500, self::leaf(), $styling, $extra));
+
+        // Fond dans une autre couleur : la structure peut rester en Noyer
+        self::assertSame(275, self::line($estimate(['colorId' => 5], self::parts(['back' => self::PLAQUE_BOIS])), 'panels'));
+        self::assertSame(165, self::line($estimate(['colorId' => self::AGGLOMERE]), 'panels'));
+
+        foreach ([
+            'meuble entier' => [['colorId' => 5], []],
+            'ancien identifiant' => [['colorId' => null, 'selectedColorId' => 5], []],
+            'fond choisi' => [['colorId' => self::AGGLOMERE], self::parts(['back' => 5])],
+            'fond sans couleur propre' => [['colorId' => 5], self::parts(['structure' => self::AGGLOMERE])],
+            'couleurs par partie désactivées' => [['colorId' => 5], ['useMultiColor' => false] + self::parts(['back' => self::AGGLOMERE])],
+        ] as $case => [$styling, $extra]) {
+            try {
+                $estimate($styling, $extra);
+                self::fail("Fond en Noyer accepté : $case");
+            } catch (DomainException $e) {
+                self::assertStringContainsString('« Noyer »', $e->getMessage(), $case);
+            }
+        }
+    }
+
+    public function testTheBackRuleIsOffWhileNoColourIsTickedAsAvailableForBacks(): void
+    {
+        $rows = array_map(static fn(array $row): array => $row + ['any_back_allowed' => false], [
+            ...self::MATERIAL_ROWS,
+            ['color_id' => 5, 'material' => 'Plaque bois', 'price_per_m2' => '125.00', 'color_name' => 'Noyer', 'back_allowed' => false],
+        ]);
+        $price = FurniturePriceCalculator::fromConfigRows([], [], $rows)
+            ->estimate(self::config(1000, 800, 500, self::leaf(), ['colorId' => 5]));
+
+        self::assertSame(275, self::line($price, 'panels'));
     }
 
     public function testMaterialNamesAreComparedWithoutAccentsNorCase(): void

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain\Pricing;
 
+use App\Domain\Shared\DomainException;
+
 final class MaterialPrices
 {
     public const PARTS = ['structure', 'back', 'shelves', 'doors', 'drawers'];
@@ -19,25 +21,37 @@ final class MaterialPrices
     public function __construct(
         private readonly array $colors = [],
         private readonly array $materials = [],
+        // Couleurs interdites en fond (case « Disponible en fond » décochée dans l'admin) : id => nom de la couleur
+        private readonly array $noBack = [],
     ) {}
 
     public static function fromRows(array $rows): self
     {
         $colors = [];
         $materials = [];
+        $noBack = [];
+        // Aucune couleur n'est cochée « Disponible en fond » : tout est permis en fond
+        $ruleOff = false;
         foreach ($rows as $row) {
             if (!is_array($row)) {
                 continue;
             }
             $price = is_numeric($row['price_per_m2'] ?? null) ? (float) $row['price_per_m2'] : null;
             $id = self::colorId($row['color_id'] ?? null);
+            if (array_key_exists('any_back_allowed', $row) && filter_var($row['any_back_allowed'], FILTER_VALIDATE_BOOLEAN) === false) {
+                $ruleOff = true;
+            }
             if ($id !== null) {
                 $colors[$id] = $price;
+                // Sans l'information, la couleur reste permise en fond
+                if (isset($row['back_allowed']) && filter_var($row['back_allowed'], FILTER_VALIDATE_BOOLEAN) === false) {
+                    $noBack[$id] = is_string($row['color_name'] ?? null) ? $row['color_name'] : '';
+                }
             } elseif ($price !== null && is_string($row['material'] ?? null)) {
                 $materials[self::normalize($row['material'])] ??= $price;
             }
         }
-        return new self($colors, $materials);
+        return new self($colors, $materials, $ruleOff ? [] : $noBack);
     }
 
     public static function colorIds(array $config): array
@@ -77,12 +91,32 @@ final class MaterialPrices
             ?? $this->byName($styling)
             ?? $default;
         $multi = ($config['useMultiColor'] ?? false) === true;
+        $this->assertBackAllowed($config, $styling, $multi);
         $parts = [];
         foreach (self::PARTS as $part) {
             $parts[$part] = $multi ? ($this->colorPrice(self::partColor($config, $part), $default) ?? $main) : $main;
         }
         $colors = array_map(static fn(?float $price): float => $price ?? $default, $this->colors);
         return new FurnitureMaterials($parts, $colors);
+    }
+
+    // Le fond (panneau de 8 mm) n'existe pas dans toutes les couleurs : une configuration dont le fond est dans une
+    // couleur interdite n'est ni estimée ni enregistrée. Sans couleurs par partie, le fond suit la couleur du meuble.
+    private function assertBackAllowed(array $config, array $styling, bool $multi): void
+    {
+        if ($this->noBack === []) {
+            return;
+        }
+        $main = self::colorId($styling['colorId'] ?? null) ?? self::colorId($styling['selectedColorId'] ?? null);
+        $back = $multi ? (self::colorId(self::partColor($config, 'back')) ?? $main) : $main;
+        if ($back === null || !array_key_exists($back, $this->noBack)) {
+            return;
+        }
+        $name = trim((string) $this->noBack[$back]);
+        throw new DomainException(sprintf(
+            "La couleur %sn'est pas disponible pour le fond du meuble : choisissez une autre couleur de fond.",
+            $name !== '' ? "« {$name} » " : '',
+        ));
     }
 
     private function colorPrice(mixed $value, float $default): ?float
