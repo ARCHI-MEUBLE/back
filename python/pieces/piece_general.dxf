@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461371.5605439814
+2461382.489895833
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461371.5605439814
+2461382.489907407
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-328
+C4
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{BBC29606-09F6-4B81-A3A4-AAD10729A666}
+{FC4A7BBD-3FF7-4182-ABD8-A354D9D05AF8}
   9
 $VERSIONGUID
   2
-{741518A7-8C54-4ED7-B8F4-9B4A59414AF3}
+{010C6C60-A4F8-4A3A-B01F-D790E7387704}
   9
 $EXTNAMES
 290
@@ -1727,7 +1727,7 @@ Continuous
   0
 LAYER
   5
-5C
+42
 330
 1
 100
@@ -1849,7 +1849,7 @@ ACAD
   0
 APPID
   5
-325
+C1
 330
 3
 100
@@ -1863,7 +1863,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-326
+C2
 330
 3
 100
@@ -2189,19 +2189,19 @@ AcDbPolyline
  10
 0.0
  20
-0.0
- 10
-400.0
- 20
-0.0
- 10
-400.0
- 20
-600.0
+900.0
  10
 0.0
  20
-600.0
+0.0
+ 10
+500.0
+ 20
+0.0
+ 10
+500.0
+ 20
+900.0
   0
 TEXT
   5
@@ -2217,7 +2217,7 @@ AcDbText
  10
 0.0
  20
-300.0
+450.0
  30
 0.0
  40
@@ -2241,7 +2241,7 @@ AcDbCircle
  10
 60.0
  20
-590.5
+9.5
  30
 0.0
  40
@@ -2259,9 +2259,9 @@ diam_5.0mm
 100
 AcDbCircle
  10
-340.0
+440.0
  20
-590.5
+9.5
  30
 0.0
  40
@@ -2279,9 +2279,9 @@ diam_8mm
 100
 AcDbCircle
  10
-28.0
+92.0
  20
-590.5
+9.5
  30
 0.0
  40
@@ -2299,9 +2299,9 @@ diam_8mm
 100
 AcDbCircle
  10
-308.0
+472.0
  20
-590.5
+9.5
  30
 0.0
  40
@@ -2319,9 +2319,9 @@ diam_8mm
 100
 AcDbCircle
  10
-92.0
+28.0
  20
-590.5
+9.5
  30
 0.0
  40
@@ -2339,9 +2339,9 @@ diam_8mm
 100
 AcDbCircle
  10
-372.0
+408.0
  20
-590.5
+9.5
  30
 0.0
  40
@@ -2359,9 +2359,9 @@ diam_5.0mm
 100
 AcDbCircle
  10
-29.5
+440.0
  20
-60.0
+890.5
  30
 0.0
  40
@@ -2379,9 +2379,9 @@ diam_5.0mm
 100
 AcDbCircle
  10
-29.5
+60.0
  20
-521.0
+890.5
  30
 0.0
  40
@@ -2399,9 +2399,9 @@ diam_8mm
 100
 AcDbCircle
  10
-29.5
+408.0
  20
-28.0
+890.5
  30
 0.0
  40
@@ -2419,9 +2419,9 @@ diam_8mm
 100
 AcDbCircle
  10
-29.5
+28.0
  20
-489.0
+890.5
  30
 0.0
  40
@@ -2439,9 +2439,9 @@ diam_8mm
 100
 AcDbCircle
  10
-29.5
+472.0
  20
-92.0
+890.5
  30
 0.0
  40
@@ -2459,33 +2459,13 @@ diam_8mm
 100
 AcDbCircle
  10
-29.5
+92.0
  20
-553.0
+890.5
  30
 0.0
  40
 4.0
-  0
-CIRCLE
-  5
-42
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-340.0
- 20
-9.5
- 30
-0.0
- 40
-2.5
   0
 CIRCLE
   5
@@ -2495,17 +2475,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_5.0mm
+diam_15.0mm
 100
 AcDbCircle
  10
-99.0
+610.0
  20
-9.5
+677.0
  30
 0.0
  40
-2.5
+7.5
   0
 CIRCLE
   5
@@ -2515,81 +2495,21 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+diam_15.0mm
 100
 AcDbCircle
  10
-372.0
+990.0
  20
-9.5
+677.0
  30
 0.0
  40
-4.0
-  0
-CIRCLE
-  5
-45
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-131.0
- 20
-9.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-46
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-308.0
- 20
-9.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-47
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-67.0
- 20
-9.5
- 30
-0.0
- 40
-4.0
+7.5
   0
 LWPOLYLINE
   5
-48
+45
 330
 17
 100
@@ -2603,25 +2523,25 @@ AcDbPolyline
  70
 1
  10
-450.0
- 20
-600.0
- 10
-850.0
- 20
-600.0
- 10
-850.0
+550.0
  20
 0.0
  10
-450.0
+1050.0
  20
 0.0
+ 10
+1050.0
+ 20
+711.0
+ 10
+550.0
+ 20
+711.0
   0
 TEXT
   5
-49
+46
 330
 17
 100
@@ -2631,9 +2551,9 @@ texte
 100
 AcDbText
  10
-450.0
+550.0
  20
-300.0
+355.5
  30
 0.0
  40
@@ -2645,7 +2565,7 @@ AcDbText
   0
 CIRCLE
   5
-4A
+47
 330
 17
 100
@@ -2655,13 +2575,73 @@ diam_5.0mm
 100
 AcDbCircle
  10
-510.0
+610.0
  20
-9.5
+701.5
  30
 0.0
  40
 2.5
+  0
+CIRCLE
+  5
+48
+330
+17
+100
+AcDbEntity
+  8
+diam_5.0mm
+100
+AcDbCircle
+ 10
+990.0
+ 20
+701.5
+ 30
+0.0
+ 40
+2.5
+  0
+CIRCLE
+  5
+49
+330
+17
+100
+AcDbEntity
+  8
+diam_8mm
+100
+AcDbCircle
+ 10
+578.0
+ 20
+701.5
+ 30
+0.0
+ 40
+4.0
+  0
+CIRCLE
+  5
+4A
+330
+17
+100
+AcDbEntity
+  8
+diam_8mm
+100
+AcDbCircle
+ 10
+958.0
+ 20
+701.5
+ 30
+0.0
+ 40
+4.0
   0
 CIRCLE
   5
@@ -2671,17 +2651,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_5.0mm
+diam_8mm
 100
 AcDbCircle
  10
-790.0
+642.0
  20
-9.5
+701.5
  30
 0.0
  40
-2.5
+4.0
   0
 CIRCLE
   5
@@ -2695,9 +2675,9 @@ diam_8mm
 100
 AcDbCircle
  10
-542.0
+1022.0
  20
-9.5
+701.5
  30
 0.0
  40
@@ -2711,17 +2691,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+diam_5.0mm
 100
 AcDbCircle
  10
-822.0
+990.0
  20
 9.5
  30
 0.0
  40
-4.0
+2.5
   0
 CIRCLE
   5
@@ -2731,17 +2711,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+diam_5.0mm
 100
 AcDbCircle
  10
-478.0
+610.0
  20
 9.5
  30
 0.0
  40
-4.0
+2.5
   0
 CIRCLE
   5
@@ -2755,7 +2735,7 @@ diam_8mm
 100
 AcDbCircle
  10
-758.0
+1022.0
  20
 9.5
  30
@@ -2771,17 +2751,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_5.0mm
+diam_8mm
 100
 AcDbCircle
  10
-479.5
+642.0
  20
-540.0
+9.5
  30
 0.0
  40
-2.5
+4.0
   0
 CIRCLE
   5
@@ -2791,17 +2771,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_5.0mm
+diam_8mm
 100
 AcDbCircle
  10
-479.5
+958.0
  20
-79.0
+9.5
  30
 0.0
  40
-2.5
+4.0
   0
 CIRCLE
   5
@@ -2815,9 +2795,9 @@ diam_8mm
 100
 AcDbCircle
  10
-479.5
+578.0
  20
-508.0
+9.5
  30
 0.0
  40
@@ -2831,17 +2811,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+diam_5.0mm
 100
 AcDbCircle
  10
-479.5
+579.5
  20
-47.0
+632.0
  30
 0.0
  40
-4.0
+2.5
   0
 CIRCLE
   5
@@ -2851,17 +2831,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+diam_5.0mm
 100
 AcDbCircle
  10
-479.5
+579.5
  20
-572.0
+79.0
  30
 0.0
  40
-4.0
+2.5
   0
 CIRCLE
   5
@@ -2875,9 +2855,9 @@ diam_8mm
 100
 AcDbCircle
  10
-479.5
+579.5
  20
-111.0
+600.0
  30
 0.0
  40
@@ -2891,17 +2871,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_5.0mm
+diam_8mm
 100
 AcDbCircle
  10
-790.0
+579.5
  20
-590.5
+47.0
  30
 0.0
  40
-2.5
+4.0
   0
 CIRCLE
   5
@@ -2911,17 +2891,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_5.0mm
+diam_8mm
 100
 AcDbCircle
  10
-549.0
+579.5
  20
-590.5
+664.0
  30
 0.0
  40
-2.5
+4.0
   0
 CIRCLE
   5
@@ -2935,9 +2915,9 @@ diam_8mm
 100
 AcDbCircle
  10
-758.0
+579.5
  20
-590.5
+111.0
  30
 0.0
  40
@@ -2951,17 +2931,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+diam_5.0mm
 100
 AcDbCircle
  10
-517.0
+990.0
  20
-590.5
+633.9115898959881
  30
 0.0
  40
-4.0
+2.5
   0
 CIRCLE
   5
@@ -2971,17 +2951,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+diam_5.0mm
 100
 AcDbCircle
  10
-822.0
+649.0
  20
-590.5
+633.9115898959881
  30
 0.0
  40
-4.0
+2.5
   0
 CIRCLE
   5
@@ -2995,9 +2975,29 @@ diam_8mm
 100
 AcDbCircle
  10
-581.0
+958.0
  20
-590.5
+633.9115898959881
+ 30
+0.0
+ 40
+4.0
+  0
+CIRCLE
+  5
+5C
+330
+17
+100
+AcDbEntity
+  8
+diam_8mm
+100
+AcDbCircle
+ 10
+617.0
+ 20
+633.9115898959881
  30
 0.0
  40
@@ -3011,17 +3011,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_8mm
 100
 AcDbCircle
  10
-960.0
+1022.0
  20
-34.0
+633.9115898959881
  30
 0.0
  40
-7.5
+4.0
   0
 CIRCLE
   5
@@ -3031,17 +3031,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_8mm
 100
 AcDbCircle
  10
-1240.0
+681.0
  20
-34.0
+633.9115898959881
  30
 0.0
  40
-7.5
+4.0
   0
 CIRCLE
   5
@@ -3055,9 +3055,9 @@ diam_15.0mm
 100
 AcDbCircle
  10
-960.0
+1540.0
  20
-763.0
+34.0
  30
 0.0
  40
@@ -3075,9 +3075,9 @@ diam_15.0mm
 100
 AcDbCircle
  10
-1240.0
+1160.0
  20
-763.0
+34.0
  30
 0.0
  40
@@ -3099,21 +3099,21 @@ AcDbPolyline
  70
 1
  10
-900.0
+1100.0
+ 20
+711.0
+ 10
+1600.0
+ 20
+711.0
+ 10
+1600.0
  20
 0.0
  10
-1300.0
+1100.0
  20
 0.0
- 10
-1300.0
- 20
-797.0
- 10
-900.0
- 20
-797.0
   0
 TEXT
   5
@@ -3127,9 +3127,9 @@ texte
 100
 AcDbText
  10
-900.0
+1100.0
  20
-398.5
+355.5
  30
 0.0
  40
@@ -3151,9 +3151,9 @@ diam_5.0mm
 100
 AcDbCircle
  10
-929.5
+1160.0
  20
-60.0
+9.5
  30
 0.0
  40
@@ -3171,9 +3171,9 @@ diam_5.0mm
 100
 AcDbCircle
  10
-929.5
+1540.0
  20
-737.0
+9.5
  30
 0.0
  40
@@ -3191,9 +3191,9 @@ diam_8mm
 100
 AcDbCircle
  10
-929.5
+1192.0
  20
-28.0
+9.5
  30
 0.0
  40
@@ -3211,9 +3211,9 @@ diam_8mm
 100
 AcDbCircle
  10
-929.5
+1572.0
  20
-705.0
+9.5
  30
 0.0
  40
@@ -3231,9 +3231,9 @@ diam_8mm
 100
 AcDbCircle
  10
-929.5
+1128.0
  20
-92.0
+9.5
  30
 0.0
  40
@@ -3251,9 +3251,9 @@ diam_8mm
 100
 AcDbCircle
  10
-929.5
+1508.0
  20
-769.0
+9.5
  30
 0.0
  40
@@ -3271,9 +3271,9 @@ diam_5.0mm
 100
 AcDbCircle
  10
-1240.0
+1540.0
  20
-398.5
+701.5
  30
 0.0
  40
@@ -3291,9 +3291,9 @@ diam_5.0mm
 100
 AcDbCircle
  10
-999.0
+1160.0
  20
-398.5
+701.5
  30
 0.0
  40
@@ -3311,9 +3311,9 @@ diam_8mm
 100
 AcDbCircle
  10
-1272.0
+1508.0
  20
-398.5
+701.5
  30
 0.0
  40
@@ -3331,9 +3331,9 @@ diam_8mm
 100
 AcDbCircle
  10
-1031.0
+1128.0
  20
-398.5
+701.5
  30
 0.0
  40
@@ -3351,9 +3351,9 @@ diam_8mm
 100
 AcDbCircle
  10
-1208.0
+1572.0
  20
-398.5
+701.5
  30
 0.0
  40
@@ -3371,9 +3371,9 @@ diam_8mm
 100
 AcDbCircle
  10
-967.0
+1192.0
  20
-398.5
+701.5
  30
 0.0
  40
@@ -3387,17 +3387,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_5.0mm
 100
 AcDbCircle
  10
-2113.0
+1129.5
  20
-60.0
+79.0
  30
 0.0
  40
-7.5
+2.5
   0
 CIRCLE
   5
@@ -3407,17 +3407,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_5.0mm
 100
 AcDbCircle
  10
-2113.0
+1129.5
  20
-521.0
+632.0
  30
 0.0
  40
-7.5
+2.5
   0
 CIRCLE
   5
@@ -3427,17 +3427,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_8mm
 100
 AcDbCircle
  10
-1384.0
+1129.5
  20
-60.0
+47.0
  30
 0.0
  40
-7.5
+4.0
   0
 CIRCLE
   5
@@ -3447,17 +3447,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_8mm
 100
 AcDbCircle
  10
-1384.0
+1129.5
  20
-521.0
+600.0
  30
 0.0
  40
-7.5
+4.0
   0
 CIRCLE
   5
@@ -3467,17 +3467,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_8mm
 100
 AcDbCircle
  10
-2087.0
+1129.5
  20
-547.0
+111.0
  30
 0.0
  40
-7.5
+4.0
   0
 CIRCLE
   5
@@ -3487,19 +3487,19 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_8mm
 100
 AcDbCircle
  10
-1410.0
+1129.5
  20
-547.0
+664.0
  30
 0.0
  40
-7.5
+4.0
   0
-LWPOLYLINE
+CIRCLE
   5
 75
 330
@@ -3507,31 +3507,19 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-contour_haut
+diam_5.0mm
 100
-AcDbPolyline
- 90
-4
- 70
-1
+AcDbCircle
  10
-2147.0
+1540.0
  20
+77.08841010401193
+ 30
 0.0
- 10
-1350.0
- 20
-0.0
- 10
-1350.0
- 20
-581.0
- 10
-2147.0
- 20
-581.0
+ 40
+2.5
   0
-TEXT
+CIRCLE
   5
 76
 330
@@ -3539,21 +3527,17 @@ TEXT
 100
 AcDbEntity
   8
-texte
+diam_5.0mm
 100
-AcDbText
+AcDbCircle
  10
-1350.0
+1199.0
  20
-290.5
+77.08841010401193
  30
 0.0
  40
-15.0
-  1
-4G1
-100
-AcDbText
+2.5
   0
 CIRCLE
   5
@@ -3563,17 +3547,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_5.0mm
+diam_8mm
 100
 AcDbCircle
  10
-1410.0
+1572.0
  20
-9.5
+77.08841010401193
  30
 0.0
  40
-2.5
+4.0
   0
 CIRCLE
   5
@@ -3583,17 +3567,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_5.0mm
+diam_8mm
 100
 AcDbCircle
  10
-2087.0
+1231.0
  20
-9.5
+77.08841010401193
  30
 0.0
  40
-2.5
+4.0
   0
 CIRCLE
   5
@@ -3607,9 +3591,9 @@ diam_8mm
 100
 AcDbCircle
  10
-1442.0
+1508.0
  20
-9.5
+77.08841010401193
  30
 0.0
  40
@@ -3627,9 +3611,9 @@ diam_8mm
 100
 AcDbCircle
  10
-2119.0
+1167.0
  20
-9.5
+77.08841010401193
  30
 0.0
  40
@@ -3643,17 +3627,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+diam_15.0mm
 100
 AcDbCircle
  10
-1378.0
+1710.0
  20
-9.5
+34.0
  30
 0.0
  40
-4.0
+7.5
   0
 CIRCLE
   5
@@ -3663,17 +3647,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+diam_15.0mm
 100
 AcDbCircle
  10
-2055.0
+2090.0
  20
-9.5
+34.0
  30
 0.0
  40
-4.0
+7.5
   0
 CIRCLE
   5
@@ -3683,17 +3667,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_5.0mm
+diam_15.0mm
 100
 AcDbCircle
  10
-1748.5
+1710.0
  20
-521.0
+828.0
  30
 0.0
  40
-2.5
+7.5
   0
 CIRCLE
   5
@@ -3703,19 +3687,19 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_5.0mm
+diam_15.0mm
 100
 AcDbCircle
  10
-1748.5
+2090.0
  20
-79.0
+828.0
  30
 0.0
  40
-2.5
+7.5
   0
-CIRCLE
+LWPOLYLINE
   5
 7F
 330
@@ -3723,19 +3707,31 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+contour_haut
 100
-AcDbCircle
+AcDbPolyline
+ 90
+4
+ 70
+1
  10
-1748.5
+1650.0
  20
-553.0
- 30
 0.0
- 40
-4.0
+ 10
+2150.0
+ 20
+0.0
+ 10
+2150.0
+ 20
+862.0
+ 10
+1650.0
+ 20
+862.0
   0
-CIRCLE
+TEXT
   5
 80
 330
@@ -3743,17 +3739,21 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+texte
 100
-AcDbCircle
+AcDbText
  10
-1748.5
+1650.0
  20
-111.0
+431.0
  30
 0.0
  40
-4.0
+15.0
+  1
+4G1
+100
+AcDbText
   0
 CIRCLE
   5
@@ -3763,17 +3763,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+diam_5.0mm
 100
 AcDbCircle
  10
-1748.5
+1679.5
  20
-489.0
+60.0
  30
 0.0
  40
-4.0
+2.5
   0
 CIRCLE
   5
@@ -3783,17 +3783,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+diam_5.0mm
 100
 AcDbCircle
  10
-1748.5
+1679.5
  20
-47.0
+802.0
  30
 0.0
  40
-4.0
+2.5
   0
 CIRCLE
   5
@@ -3803,17 +3803,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_8mm
 100
 AcDbCircle
  10
-2498.0
+1679.5
  20
-763.0
+28.0
  30
 0.0
  40
-7.5
+4.0
   0
 CIRCLE
   5
@@ -3823,17 +3823,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_8mm
 100
 AcDbCircle
  10
-2257.0
+1679.5
  20
-763.0
+770.0
  30
 0.0
  40
-7.5
+4.0
   0
 CIRCLE
   5
@@ -3843,17 +3843,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_8mm
 100
 AcDbCircle
  10
-2498.0
+1679.5
  20
-34.0
+92.0
  30
 0.0
  40
-7.5
+4.0
   0
 CIRCLE
   5
@@ -3863,17 +3863,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_8mm
 100
 AcDbCircle
  10
-2257.0
+1679.5
  20
-34.0
+834.0
  30
 0.0
  40
-7.5
+4.0
   0
 CIRCLE
   5
@@ -3887,9 +3887,9 @@ diam_15.0mm
 100
 AcDbCircle
  10
-2231.0
+2640.0
  20
-60.0
+828.0
  30
 0.0
  40
@@ -3907,9 +3907,49 @@ diam_15.0mm
 100
 AcDbCircle
  10
-2231.0
+2260.0
  20
-737.0
+828.0
+ 30
+0.0
+ 40
+7.5
+  0
+CIRCLE
+  5
+89
+330
+17
+100
+AcDbEntity
+  8
+diam_15.0mm
+100
+AcDbCircle
+ 10
+2640.0
+ 20
+34.0
+ 30
+0.0
+ 40
+7.5
+  0
+CIRCLE
+  5
+8A
+330
+17
+100
+AcDbEntity
+  8
+diam_15.0mm
+100
+AcDbCircle
+ 10
+2260.0
+ 20
+34.0
  30
 0.0
  40
@@ -3917,7 +3957,7 @@ AcDbCircle
   0
 LWPOLYLINE
   5
-89
+8B
 330
 17
 100
@@ -3931,25 +3971,25 @@ AcDbPolyline
  70
 1
  10
-2558.0
+2200.0
  20
-797.0
+862.0
  10
-2558.0
+2700.0
+ 20
+862.0
+ 10
+2700.0
  20
 0.0
  10
-2197.0
+2200.0
  20
 0.0
- 10
-2197.0
- 20
-797.0
   0
 TEXT
   5
-8A
+8C
 330
 17
 100
@@ -3959,9 +3999,9 @@ texte
 100
 AcDbText
  10
-2197.0
+2200.0
  20
-398.5
+431.0
  30
 0.0
  40
@@ -3973,63 +4013,23 @@ AcDbText
   0
 CIRCLE
   5
-8B
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-2498.0
- 20
-398.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-8C
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-2257.0
- 20
-398.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
 8D
 330
 17
 100
 AcDbEntity
   8
-diam_8mm
+diam_5.0mm
 100
 AcDbCircle
  10
-2466.0
+2229.5
  20
-398.5
+802.0
  30
 0.0
  40
-4.0
+2.5
   0
 CIRCLE
   5
@@ -4039,17 +4039,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+diam_5.0mm
 100
 AcDbCircle
  10
-2225.0
+2229.5
  20
-398.5
+60.0
  30
 0.0
  40
-4.0
+2.5
   0
 CIRCLE
   5
@@ -4063,9 +4063,9 @@ diam_8mm
 100
 AcDbCircle
  10
-2530.0
+2229.5
  20
-398.5
+770.0
  30
 0.0
  40
@@ -4083,9 +4083,9 @@ diam_8mm
 100
 AcDbCircle
  10
-2289.0
+2229.5
  20
-398.5
+28.0
  30
 0.0
  40
@@ -4099,17 +4099,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_8mm
 100
 AcDbCircle
  10
-2668.0
+2229.5
  20
-34.0
+834.0
  30
 0.0
  40
-7.5
+4.0
   0
 CIRCLE
   5
@@ -4119,17 +4119,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_8mm
 100
 AcDbCircle
  10
-2909.0
+2229.5
  20
-34.0
+92.0
  30
 0.0
  40
-7.5
+4.0
   0
 CIRCLE
   5
@@ -4139,17 +4139,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_5.0mm
 100
 AcDbCircle
  10
-2935.0
+2640.0
  20
-60.0
+431.0
  30
 0.0
  40
-7.5
+2.5
   0
 CIRCLE
   5
@@ -4159,17 +4159,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_5.0mm
 100
 AcDbCircle
  10
-2935.0
+2299.0
  20
-502.0
+431.0
  30
 0.0
  40
-7.5
+2.5
   0
 CIRCLE
   5
@@ -4179,17 +4179,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_8mm
 100
 AcDbCircle
  10
-2668.0
+2608.0
  20
-528.0
+431.0
  30
 0.0
  40
-7.5
+4.0
   0
 CIRCLE
   5
@@ -4199,19 +4199,19 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_8mm
 100
 AcDbCircle
  10
-2909.0
+2267.0
  20
-528.0
+431.0
  30
 0.0
  40
-7.5
+4.0
   0
-LWPOLYLINE
+CIRCLE
   5
 97
 330
@@ -4219,31 +4219,19 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-contour_haut
+diam_8mm
 100
-AcDbPolyline
- 90
-4
- 70
-1
+AcDbCircle
  10
-2608.0
+2672.0
  20
+431.0
+ 30
 0.0
- 10
-2969.0
- 20
-0.0
- 10
-2969.0
- 20
-562.0
- 10
-2608.0
- 20
-562.0
+ 40
+4.0
   0
-TEXT
+CIRCLE
   5
 98
 330
@@ -4251,23 +4239,19 @@ TEXT
 100
 AcDbEntity
   8
-texte
+diam_8mm
 100
-AcDbText
+AcDbCircle
  10
-2608.0
+2331.0
  20
-281.0
+431.0
  30
 0.0
  40
-15.0
-  1
-6G1
-100
-AcDbText
+4.0
   0
-LWPOLYLINE
+CIRCLE
   5
 99
 330
@@ -4275,31 +4259,19 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-contour_haut
+diam_15.0mm
 100
-AcDbPolyline
- 90
-4
- 70
-1
+AcDbCircle
  10
-3019.0
+3578.0
  20
-383.0
- 10
-3019.0
- 20
+613.0
+ 30
 0.0
- 10
-3342.0
- 20
-0.0
- 10
-3342.0
- 20
-383.0
+ 40
+7.5
   0
-TEXT
+CIRCLE
   5
 9A
 330
@@ -4307,21 +4279,17 @@ TEXT
 100
 AcDbEntity
   8
-texte
+diam_15.0mm
 100
-AcDbText
+AcDbCircle
  10
-3019.0
+3578.0
  20
-191.5
+60.0
  30
 0.0
  40
-15.0
-  1
-8G1
-100
-AcDbText
+7.5
   0
 CIRCLE
   5
@@ -4331,17 +4299,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_5.0mm
+diam_15.0mm
 100
 AcDbCircle
  10
-3079.0
+2784.0
  20
-376.5
+613.0
  30
 0.0
  40
-2.5
+7.5
   0
 CIRCLE
   5
@@ -4351,17 +4319,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_5.0mm
+diam_15.0mm
 100
 AcDbCircle
  10
-3282.0
+2784.0
  20
-376.5
+60.0
  30
 0.0
  40
-2.5
+7.5
   0
 CIRCLE
   5
@@ -4371,17 +4339,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+diam_15.0mm
 100
 AcDbCircle
  10
-3047.0
+3552.0
  20
-376.5
+639.0
  30
 0.0
  40
-4.0
+7.5
   0
 CIRCLE
   5
@@ -4391,17 +4359,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+diam_15.0mm
 100
 AcDbCircle
  10
-3250.0
+2810.0
  20
-376.5
+639.0
  30
 0.0
  40
-4.0
+7.5
   0
 CIRCLE
   5
@@ -4411,17 +4379,17 @@ CIRCLE
 100
 AcDbEntity
   8
-diam_8mm
+diam_15.0mm
 100
 AcDbCircle
  10
-3111.0
+3552.0
  20
-376.5
+34.0
  30
 0.0
  40
-4.0
+7.5
   0
 CIRCLE
   5
@@ -4431,19 +4399,19 @@ A0
 100
 AcDbEntity
   8
-diam_8mm
+diam_15.0mm
 100
 AcDbCircle
  10
-3314.0
+2810.0
  20
-376.5
+34.0
  30
 0.0
  40
-4.0
+7.5
   0
-CIRCLE
+LWPOLYLINE
   5
 A1
 330
@@ -4451,19 +4419,31 @@ A1
 100
 AcDbEntity
   8
-diam_5.0mm
+contour_haut
 100
-AcDbCircle
+AcDbPolyline
+ 90
+4
+ 70
+1
  10
-3282.0
+3612.0
  20
-6.5
- 30
+673.0
+ 10
+2750.0
+ 20
+673.0
+ 10
+2750.0
+ 20
 0.0
- 40
-2.5
+ 10
+3612.0
+ 20
+0.0
   0
-CIRCLE
+TEXT
   5
 A2
 330
@@ -4471,17 +4451,21 @@ A2
 100
 AcDbEntity
   8
-diam_5.0mm
+texte
 100
-AcDbCircle
+AcDbText
  10
-3079.0
+2750.0
  20
-6.5
+336.5
  30
 0.0
  40
-2.5
+15.0
+  1
+6G1
+100
+AcDbText
   0
 CIRCLE
   5
@@ -4491,17 +4475,17 @@ A3
 100
 AcDbEntity
   8
-diam_8mm
+diam_5.0mm
 100
 AcDbCircle
  10
-3314.0
+3552.0
  20
-6.5
+614.9115898959881
  30
 0.0
  40
-4.0
+2.5
   0
 CIRCLE
   5
@@ -4511,17 +4495,17 @@ A4
 100
 AcDbEntity
   8
-diam_8mm
+diam_5.0mm
 100
 AcDbCircle
  10
-3111.0
+2810.0
  20
-6.5
+614.9115898959881
  30
 0.0
  40
-4.0
+2.5
   0
 CIRCLE
   5
@@ -4535,9 +4519,9 @@ diam_8mm
 100
 AcDbCircle
  10
-3250.0
+3520.0
  20
-6.5
+614.9115898959881
  30
 0.0
  40
@@ -4555,9 +4539,9 @@ diam_8mm
 100
 AcDbCircle
  10
-3047.0
+2778.0
  20
-6.5
+614.9115898959881
  30
 0.0
  40
@@ -4571,17 +4555,17 @@ A7
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_8mm
 100
 AcDbCircle
  10
-3681.0
+3584.0
  20
-323.0
+614.9115898959881
  30
 0.0
  40
-7.5
+4.0
   0
 CIRCLE
   5
@@ -4591,19 +4575,19 @@ A8
 100
 AcDbEntity
   8
-diam_15.0mm
+diam_8mm
 100
 AcDbCircle
  10
-3681.0
+2842.0
  20
-60.0
+614.9115898959881
  30
 0.0
  40
-7.5
+4.0
   0
-LWPOLYLINE
+CIRCLE
   5
 A9
 330
@@ -4611,31 +4595,19 @@ A9
 100
 AcDbEntity
   8
-contour_haut
+diam_5.0mm
 100
-AcDbPolyline
- 90
-4
- 70
-1
+AcDbCircle
  10
-3392.0
+3181.0
  20
+60.0
+ 30
 0.0
- 10
-3392.0
- 20
-383.0
- 10
-3715.0
- 20
-383.0
- 10
-3715.0
- 20
-0.0
+ 40
+2.5
   0
-TEXT
+CIRCLE
   5
 AA
 330
@@ -4643,21 +4615,17 @@ AA
 100
 AcDbEntity
   8
-texte
+diam_5.0mm
 100
-AcDbText
+AcDbCircle
  10
-3392.0
+3181.0
  20
-191.5
+545.4115898959881
  30
 0.0
  40
-15.0
-  1
-9G1
-100
-AcDbText
+2.5
   0
 CIRCLE
   5
@@ -4667,17 +4635,17 @@ AB
 100
 AcDbEntity
   8
-diam_5.0mm
+diam_8mm
 100
 AcDbCircle
  10
-3452.0
+3181.0
  20
-6.5
+92.0
  30
 0.0
  40
-2.5
+4.0
   0
 CIRCLE
   5
@@ -4687,17 +4655,17 @@ AC
 100
 AcDbEntity
   8
-diam_5.0mm
+diam_8mm
 100
 AcDbCircle
  10
-3655.0
+3181.0
  20
-6.5
+577.4115898959881
  30
 0.0
  40
-2.5
+4.0
   0
 CIRCLE
   5
@@ -4711,9 +4679,9 @@ diam_8mm
 100
 AcDbCircle
  10
-3484.0
+3181.0
  20
-6.5
+28.0
  30
 0.0
  40
@@ -4731,9 +4699,9 @@ diam_8mm
 100
 AcDbCircle
  10
-3687.0
+3181.0
  20
-6.5
+513.4115898959881
  30
 0.0
  40
@@ -4747,17 +4715,17 @@ AF
 100
 AcDbEntity
   8
-diam_8mm
+diam_15.0mm
 100
 AcDbCircle
  10
-3420.0
+3722.0
  20
-6.5
+828.0
  30
 0.0
  40
-4.0
+7.5
   0
 CIRCLE
   5
@@ -4767,17 +4735,17 @@ B0
 100
 AcDbEntity
   8
-diam_8mm
+diam_15.0mm
 100
 AcDbCircle
  10
-3623.0
+4063.0
  20
-6.5
+828.0
  30
 0.0
  40
-4.0
+7.5
   0
 CIRCLE
   5
@@ -4787,17 +4755,17 @@ B1
 100
 AcDbEntity
   8
-diam_5.0mm
+diam_15.0mm
 100
 AcDbCircle
  10
-3655.0
+3722.0
  20
-376.5
+34.0
  30
 0.0
  40
-2.5
+7.5
   0
 CIRCLE
   5
@@ -4807,17 +4775,17 @@ B2
 100
 AcDbEntity
   8
-diam_5.0mm
+diam_15.0mm
 100
 AcDbCircle
  10
-3452.0
+4063.0
  20
-376.5
+34.0
  30
 0.0
  40
-2.5
+7.5
   0
 CIRCLE
   5
@@ -4827,17 +4795,17 @@ B3
 100
 AcDbEntity
   8
-diam_8mm
+diam_15.0mm
 100
 AcDbCircle
  10
-3623.0
+4089.0
  20
-376.5
+802.0
  30
 0.0
  40
-4.0
+7.5
   0
 CIRCLE
   5
@@ -4847,71 +4815,11 @@ B4
 100
 AcDbEntity
   8
-diam_8mm
-100
-AcDbCircle
- 10
-3420.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-B5
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-3687.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-B6
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-3484.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-B7
-330
-17
-100
-AcDbEntity
-  8
 diam_15.0mm
 100
 AcDbCircle
  10
-4054.0
+4089.0
  20
 60.0
  30
@@ -4919,7 +4827,95 @@ AcDbCircle
  40
 7.5
   0
-CIRCLE
+LWPOLYLINE
+  5
+B5
+330
+17
+100
+AcDbEntity
+  8
+contour_haut
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+3662.0
+ 20
+862.0
+ 10
+3662.0
+ 20
+0.0
+ 10
+4123.0
+ 20
+0.0
+ 10
+4123.0
+ 20
+862.0
+  0
+TEXT
+  5
+B6
+330
+17
+100
+AcDbEntity
+  8
+texte
+100
+AcDbText
+ 10
+3662.0
+ 20
+431.0
+ 30
+0.0
+ 40
+15.0
+  1
+7G1
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+B7
+330
+17
+100
+AcDbEntity
+  8
+contour_haut
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+5035.0
+ 20
+0.0
+ 10
+4173.0
+ 20
+0.0
+ 10
+4173.0
+ 20
+48.58841010401193
+ 10
+5035.0
+ 20
+48.58841010401193
+  0
+TEXT
   5
 B8
 330
@@ -4927,19 +4923,23 @@ B8
 100
 AcDbEntity
   8
-diam_15.0mm
+texte
 100
-AcDbCircle
+AcDbText
  10
-4054.0
+4173.0
  20
-464.0
+24.294205052005964
  30
 0.0
  40
-7.5
+15.0
+  1
+8G1
+100
+AcDbText
   0
-CIRCLE
+LWPOLYLINE
   5
 B9
 330
@@ -4947,19 +4947,31 @@ B9
 100
 AcDbEntity
   8
-diam_15.0mm
+contour_haut
 100
-AcDbCircle
+AcDbPolyline
+ 90
+4
+ 70
+1
  10
-3825.0
+5947.0
  20
-34.0
- 30
+48.58841010401193
+ 10
+5085.0
+ 20
+48.58841010401193
+ 10
+5085.0
+ 20
 0.0
- 40
-7.5
+ 10
+5947.0
+ 20
+0.0
   0
-CIRCLE
+TEXT
   5
 BA
 330
@@ -4967,17 +4979,21 @@ BA
 100
 AcDbEntity
   8
-diam_15.0mm
+texte
 100
-AcDbCircle
+AcDbText
  10
-4028.0
+5085.0
  20
-34.0
+24.294205052005964
  30
 0.0
  40
-7.5
+15.0
+  1
+9G1
+100
+AcDbText
   0
 CIRCLE
   5
@@ -4991,9 +5007,9 @@ diam_15.0mm
 100
 AcDbCircle
  10
-3825.0
+6057.0
  20
-490.0
+571.4115898959881
  30
 0.0
  40
@@ -5011,9 +5027,49 @@ diam_15.0mm
 100
 AcDbCircle
  10
-4028.0
+6398.0
  20
-490.0
+571.4115898959881
+ 30
+0.0
+ 40
+7.5
+  0
+CIRCLE
+  5
+BD
+330
+17
+100
+AcDbEntity
+  8
+diam_15.0mm
+100
+AcDbCircle
+ 10
+6424.0
+ 20
+545.4115898959881
+ 30
+0.0
+ 40
+7.5
+  0
+CIRCLE
+  5
+BE
+330
+17
+100
+AcDbEntity
+  8
+diam_15.0mm
+100
+AcDbCircle
+ 10
+6424.0
+ 20
+60.0
  30
 0.0
  40
@@ -5021,7 +5077,7 @@ AcDbCircle
   0
 LWPOLYLINE
   5
-BD
+BF
 330
 17
 100
@@ -5035,25 +5091,25 @@ AcDbPolyline
  70
 1
  10
-3765.0
+5997.0
+ 20
+605.4115898959881
+ 10
+6458.0
+ 20
+605.4115898959881
+ 10
+6458.0
  20
 0.0
  10
-4088.0
+5997.0
  20
 0.0
- 10
-4088.0
- 20
-524.0
- 10
-3765.0
- 20
-524.0
   0
 TEXT
   5
-BE
+C0
 330
 17
 100
@@ -5063,9 +5119,9 @@ texte
 100
 AcDbText
  10
-3765.0
+5997.0
  20
-262.0
+302.70579494799404
  30
 0.0
  40
@@ -5074,12910 +5130,6 @@ AcDbText
 10G1
 100
 AcDbText
-  0
-CIRCLE
-  5
-BF
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-4427.0
- 20
-60.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-C0
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-4427.0
- 20
-464.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-C1
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-4401.0
- 20
-490.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-C2
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-4198.0
- 20
-490.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-C3
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-4401.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-C4
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-4198.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-C5
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-4138.0
- 20
-524.0
- 10
-4461.0
- 20
-524.0
- 10
-4461.0
- 20
-0.0
- 10
-4138.0
- 20
-0.0
-  0
-TEXT
-  5
-C6
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-4138.0
- 20
-262.0
- 30
-0.0
- 40
-15.0
-  1
-11G1
-100
-AcDbText
-  0
-LWPOLYLINE
-  5
-C7
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-4511.0
- 20
-383.0
- 10
-4511.0
- 20
-0.0
- 10
-4834.0
- 20
-0.0
- 10
-4834.0
- 20
-383.0
-  0
-TEXT
-  5
-C8
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-4511.0
- 20
-191.5
- 30
-0.0
- 40
-15.0
-  1
-17G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-C9
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-4571.0
- 20
-376.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-CA
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-4774.0
- 20
-376.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-CB
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-4539.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-CC
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-4742.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-CD
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-4603.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-CE
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-4806.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-CF
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-4774.0
- 20
-6.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-D0
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-4571.0
- 20
-6.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-D1
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-4806.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-D2
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-4603.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-D3
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-4742.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-D4
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-4539.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-D5
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-5173.0
- 20
-323.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-D6
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-5173.0
- 20
-60.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-D7
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-4884.0
- 20
-0.0
- 10
-4884.0
- 20
-383.0
- 10
-5207.0
- 20
-383.0
- 10
-5207.0
- 20
-0.0
-  0
-TEXT
-  5
-D8
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-4884.0
- 20
-191.5
- 30
-0.0
- 40
-15.0
-  1
-18G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-D9
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-4944.0
- 20
-6.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-DA
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-5147.0
- 20
-6.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-DB
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-4976.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-DC
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-5179.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-DD
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-4912.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-DE
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-5115.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-DF
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-5147.0
- 20
-376.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-E0
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-4944.0
- 20
-376.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-E1
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-5115.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-E2
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-4912.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-E3
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-5179.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-E4
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-4976.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-E5
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-5546.0
- 20
-60.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-E6
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-5546.0
- 20
-464.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-E7
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-5317.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-E8
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-5520.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-E9
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-5317.0
- 20
-490.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-EA
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-5520.0
- 20
-490.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-EB
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-5257.0
- 20
-0.0
- 10
-5580.0
- 20
-0.0
- 10
-5580.0
- 20
-524.0
- 10
-5257.0
- 20
-524.0
-  0
-TEXT
-  5
-EC
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-5257.0
- 20
-262.0
- 30
-0.0
- 40
-15.0
-  1
-19G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-ED
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-5919.0
- 20
-60.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-EE
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-5919.0
- 20
-464.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-EF
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-5893.0
- 20
-490.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-F0
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-5690.0
- 20
-490.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-F1
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-5893.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-F2
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-5690.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-F3
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-5630.0
- 20
-524.0
- 10
-5953.0
- 20
-524.0
- 10
-5953.0
- 20
-0.0
- 10
-5630.0
- 20
-0.0
-  0
-TEXT
-  5
-F4
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-5630.0
- 20
-262.0
- 30
-0.0
- 40
-15.0
-  1
-20G1
-100
-AcDbText
-  0
-LWPOLYLINE
-  5
-F5
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-6003.0
- 20
-0.0
- 10
-6403.0
- 20
-0.0
- 10
-6403.0
- 20
-600.0
- 10
-6003.0
- 20
-600.0
-  0
-TEXT
-  5
-F6
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-6003.0
- 20
-300.0
- 30
-0.0
- 40
-15.0
-  1
-25G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-F7
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-6063.0
- 20
-590.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-F8
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-6343.0
- 20
-590.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-F9
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6031.0
- 20
-590.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-FA
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6311.0
- 20
-590.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-FB
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6095.0
- 20
-590.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-FC
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6375.0
- 20
-590.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-FD
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-6032.5
- 20
-60.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-FE
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-6032.5
- 20
-521.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-FF
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6032.5
- 20
-28.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-100
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6032.5
- 20
-489.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-101
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6032.5
- 20
-92.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-102
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6032.5
- 20
-553.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-103
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-6343.0
- 20
-9.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-104
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-6102.0
- 20
-9.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-105
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6375.0
- 20
-9.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-106
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6134.0
- 20
-9.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-107
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6311.0
- 20
-9.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-108
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6070.0
- 20
-9.5
- 30
-0.0
- 40
-4.0
-  0
-LWPOLYLINE
-  5
-109
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-6453.0
- 20
-600.0
- 10
-6853.0
- 20
-600.0
- 10
-6853.0
- 20
-0.0
- 10
-6453.0
- 20
-0.0
-  0
-TEXT
-  5
-10A
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-6453.0
- 20
-300.0
- 30
-0.0
- 40
-15.0
-  1
-26G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-10B
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-6513.0
- 20
-9.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-10C
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-6793.0
- 20
-9.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-10D
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6545.0
- 20
-9.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-10E
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6825.0
- 20
-9.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-10F
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6481.0
- 20
-9.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-110
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6761.0
- 20
-9.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-111
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-6482.5
- 20
-540.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-112
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-6482.5
- 20
-79.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-113
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6482.5
- 20
-508.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-114
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6482.5
- 20
-47.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-115
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6482.5
- 20
-572.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-116
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6482.5
- 20
-111.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-117
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-6793.0
- 20
-590.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-118
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-6552.0
- 20
-590.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-119
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6761.0
- 20
-590.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-11A
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6520.0
- 20
-590.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-11B
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6825.0
- 20
-590.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-11C
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6584.0
- 20
-590.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-11D
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-6963.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-11E
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-7243.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-11F
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-6963.0
- 20
-763.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-120
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-7243.0
- 20
-763.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-121
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-6903.0
- 20
-0.0
- 10
-7303.0
- 20
-0.0
- 10
-7303.0
- 20
-797.0
- 10
-6903.0
- 20
-797.0
-  0
-TEXT
-  5
-122
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-6903.0
- 20
-398.5
- 30
-0.0
- 40
-15.0
-  1
-27G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-123
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-6932.5
- 20
-60.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-124
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-6932.5
- 20
-737.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-125
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6932.5
- 20
-28.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-126
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6932.5
- 20
-705.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-127
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6932.5
- 20
-92.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-128
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6932.5
- 20
-769.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-129
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-7243.0
- 20
-398.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-12A
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-7002.0
- 20
-398.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-12B
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-7275.0
- 20
-398.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-12C
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-7034.0
- 20
-398.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-12D
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-7211.0
- 20
-398.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-12E
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-6970.0
- 20
-398.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-12F
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-8116.0
- 20
-60.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-130
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-8116.0
- 20
-521.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-131
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-7387.0
- 20
-60.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-132
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-7387.0
- 20
-521.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-133
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-8090.0
- 20
-547.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-134
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-7413.0
- 20
-547.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-135
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-8150.0
- 20
-0.0
- 10
-7353.0
- 20
-0.0
- 10
-7353.0
- 20
-581.0
- 10
-8150.0
- 20
-581.0
-  0
-TEXT
-  5
-136
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-7353.0
- 20
-290.5
- 30
-0.0
- 40
-15.0
-  1
-28G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-137
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-7413.0
- 20
-9.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-138
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-8090.0
- 20
-9.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-139
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-7445.0
- 20
-9.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-13A
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-8122.0
- 20
-9.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-13B
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-7381.0
- 20
-9.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-13C
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-8058.0
- 20
-9.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-13D
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-7751.5
- 20
-521.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-13E
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-7751.5
- 20
-79.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-13F
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-7751.5
- 20
-553.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-140
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-7751.5
- 20
-111.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-141
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-7751.5
- 20
-489.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-142
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-7751.5
- 20
-47.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-143
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-8501.0
- 20
-763.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-144
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-8260.0
- 20
-763.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-145
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-8501.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-146
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-8260.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-147
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-8234.0
- 20
-60.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-148
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-8234.0
- 20
-737.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-149
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-8561.0
- 20
-797.0
- 10
-8561.0
- 20
-0.0
- 10
-8200.0
- 20
-0.0
- 10
-8200.0
- 20
-797.0
-  0
-TEXT
-  5
-14A
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-8200.0
- 20
-398.5
- 30
-0.0
- 40
-15.0
-  1
-29G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-14B
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-8501.0
- 20
-398.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-14C
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-8260.0
- 20
-398.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-14D
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-8469.0
- 20
-398.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-14E
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-8228.0
- 20
-398.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-14F
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-8533.0
- 20
-398.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-150
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-8292.0
- 20
-398.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-151
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-8671.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-152
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-8912.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-153
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-8938.0
- 20
-60.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-154
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-8938.0
- 20
-502.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-155
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-8671.0
- 20
-528.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-156
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-8912.0
- 20
-528.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-157
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-8611.0
- 20
-0.0
- 10
-8972.0
- 20
-0.0
- 10
-8972.0
- 20
-562.0
- 10
-8611.0
- 20
-562.0
-  0
-TEXT
-  5
-158
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-8611.0
- 20
-281.0
- 30
-0.0
- 40
-15.0
-  1
-30G1
-100
-AcDbText
-  0
-LWPOLYLINE
-  5
-159
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-9022.0
- 20
-383.0
- 10
-9022.0
- 20
-0.0
- 10
-9345.0
- 20
-0.0
- 10
-9345.0
- 20
-383.0
-  0
-TEXT
-  5
-15A
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-9022.0
- 20
-191.5
- 30
-0.0
- 40
-15.0
-  1
-32G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-15B
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-9082.0
- 20
-376.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-15C
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-9285.0
- 20
-376.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-15D
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-9050.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-15E
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-9253.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-15F
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-9114.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-160
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-9317.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-161
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-9285.0
- 20
-6.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-162
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-9082.0
- 20
-6.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-163
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-9317.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-164
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-9114.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-165
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-9253.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-166
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-9050.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-167
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-9684.0
- 20
-323.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-168
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-9684.0
- 20
-60.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-169
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-9395.0
- 20
-0.0
- 10
-9395.0
- 20
-383.0
- 10
-9718.0
- 20
-383.0
- 10
-9718.0
- 20
-0.0
-  0
-TEXT
-  5
-16A
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-9395.0
- 20
-191.5
- 30
-0.0
- 40
-15.0
-  1
-33G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-16B
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-9455.0
- 20
-6.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-16C
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-9658.0
- 20
-6.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-16D
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-9487.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-16E
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-9690.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-16F
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-9423.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-170
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-9626.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-171
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-9658.0
- 20
-376.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-172
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-9455.0
- 20
-376.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-173
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-9626.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-174
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-9423.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-175
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-9690.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-176
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-9487.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-177
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-10057.0
- 20
-60.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-178
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-10057.0
- 20
-464.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-179
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-9828.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-17A
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-10031.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-17B
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-9828.0
- 20
-490.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-17C
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-10031.0
- 20
-490.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-17D
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-9768.0
- 20
-0.0
- 10
-10091.0
- 20
-0.0
- 10
-10091.0
- 20
-524.0
- 10
-9768.0
- 20
-524.0
-  0
-TEXT
-  5
-17E
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-9768.0
- 20
-262.0
- 30
-0.0
- 40
-15.0
-  1
-34G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-17F
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-10430.0
- 20
-60.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-180
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-10430.0
- 20
-464.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-181
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-10404.0
- 20
-490.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-182
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-10201.0
- 20
-490.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-183
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-10404.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-184
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-10201.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-185
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-10141.0
- 20
-524.0
- 10
-10464.0
- 20
-524.0
- 10
-10464.0
- 20
-0.0
- 10
-10141.0
- 20
-0.0
-  0
-TEXT
-  5
-186
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-10141.0
- 20
-262.0
- 30
-0.0
- 40
-15.0
-  1
-35G1
-100
-AcDbText
-  0
-LWPOLYLINE
-  5
-187
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-10514.0
- 20
-383.0
- 10
-10514.0
- 20
-0.0
- 10
-10837.0
- 20
-0.0
- 10
-10837.0
- 20
-383.0
-  0
-TEXT
-  5
-188
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-10514.0
- 20
-191.5
- 30
-0.0
- 40
-15.0
-  1
-41G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-189
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-10574.0
- 20
-376.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-18A
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-10777.0
- 20
-376.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-18B
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-10542.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-18C
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-10745.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-18D
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-10606.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-18E
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-10809.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-18F
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-10777.0
- 20
-6.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-190
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-10574.0
- 20
-6.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-191
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-10809.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-192
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-10606.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-193
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-10745.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-194
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-10542.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-195
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-11176.0
- 20
-323.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-196
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-11176.0
- 20
-60.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-197
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-10887.0
- 20
-0.0
- 10
-10887.0
- 20
-383.0
- 10
-11210.0
- 20
-383.0
- 10
-11210.0
- 20
-0.0
-  0
-TEXT
-  5
-198
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-10887.0
- 20
-191.5
- 30
-0.0
- 40
-15.0
-  1
-42G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-199
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-10947.0
- 20
-6.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-19A
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-11150.0
- 20
-6.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-19B
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-10979.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-19C
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-11182.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-19D
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-10915.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-19E
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-11118.0
- 20
-6.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-19F
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-11150.0
- 20
-376.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-1A0
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-10947.0
- 20
-376.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-1A1
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-11118.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1A2
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-10915.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1A3
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-11182.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1A4
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-10979.0
- 20
-376.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1A5
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-11549.0
- 20
-60.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1A6
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-11549.0
- 20
-464.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1A7
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-11320.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1A8
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-11523.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1A9
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-11320.0
- 20
-490.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1AA
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-11523.0
- 20
-490.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-1AB
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-11260.0
- 20
-0.0
- 10
-11583.0
- 20
-0.0
- 10
-11583.0
- 20
-524.0
- 10
-11260.0
- 20
-524.0
-  0
-TEXT
-  5
-1AC
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-11260.0
- 20
-262.0
- 30
-0.0
- 40
-15.0
-  1
-43G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-1AD
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-11922.0
- 20
-60.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1AE
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-11922.0
- 20
-464.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1AF
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-11896.0
- 20
-490.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1B0
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-11693.0
- 20
-490.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1B1
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-11896.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1B2
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-11693.0
- 20
-34.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-1B3
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-11633.0
- 20
-524.0
- 10
-11956.0
- 20
-524.0
- 10
-11956.0
- 20
-0.0
- 10
-11633.0
- 20
-0.0
-  0
-TEXT
-  5
-1B4
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-11633.0
- 20
-262.0
- 30
-0.0
- 40
-15.0
-  1
-44G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-1B5
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-12795.0
- 20
-2964.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1B6
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-12795.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-1B7
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-12506.0
- 20
-2500.0
- 10
-12829.0
- 20
-2500.0
- 10
-12829.0
- 20
-3024.0
- 10
-12506.0
- 20
-3024.0
-  0
-TEXT
-  5
-1B8
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-12506.0
- 20
-2762.0
- 30
-0.0
- 40
-15.0
-  1
-12G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-1B9
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-12515.5
- 20
-2560.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-1BA
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-12515.5
- 20
-2964.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-1BB
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-12515.5
- 20
-2528.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1BC
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-12515.5
- 20
-2932.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1BD
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-12515.5
- 20
-2592.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1BE
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-12515.5
- 20
-2996.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1BF
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-12769.0
- 20
-3014.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-1C0
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-12585.0
- 20
-3014.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-1C1
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-12737.0
- 20
-3014.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1C2
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-12553.0
- 20
-3014.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1C3
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-12801.0
- 20
-3014.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1C4
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-12617.0
- 20
-3014.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1C5
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-13168.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1C6
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-13168.0
- 20
-2964.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-1C7
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-12879.0
- 20
-3024.0
- 10
-13202.0
- 20
-3024.0
- 10
-13202.0
- 20
-2500.0
- 10
-12879.0
- 20
-2500.0
-  0
-TEXT
-  5
-1C8
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-12879.0
- 20
-2762.0
- 30
-0.0
- 40
-15.0
-  1
-13G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-1C9
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-12888.5
- 20
-2964.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-1CA
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-12888.5
- 20
-2560.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-1CB
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-12888.5
- 20
-2932.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1CC
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-12888.5
- 20
-2528.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1CD
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-12888.5
- 20
-2996.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1CE
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-12888.5
- 20
-2592.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1CF
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-13142.0
- 20
-2509.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-1D0
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-12958.0
- 20
-2509.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-1D1
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-13174.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1D2
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-12990.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1D3
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-13110.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1D4
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-12926.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1D5
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-13286.0
- 20
-2964.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1D6
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-13286.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1D7
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-13537.0
- 20
-2964.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1D8
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-13537.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-1D9
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-13252.0
- 20
-3024.0
- 10
-13252.0
- 20
-2500.0
- 10
-13571.0
- 20
-2500.0
- 10
-13571.0
- 20
-3024.0
-  0
-TEXT
-  5
-1DA
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-13252.0
- 20
-2762.0
- 30
-0.0
- 40
-15.0
-  1
-14G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-1DB
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-13312.0
- 20
-2509.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-1DC
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-13511.0
- 20
-2509.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-1DD
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-13344.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1DE
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-13543.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1DF
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-13280.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1E0
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-13479.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1E1
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-13891.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1E2
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-13891.0
- 20
-2759.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1E3
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-13865.0
- 20
-2534.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1E4
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-13681.0
- 20
-2534.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1E5
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-13865.0
- 20
-2785.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1E6
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-13681.0
- 20
-2785.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1E7
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-13655.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1E8
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-13655.0
- 20
-2759.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-1E9
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-13925.0
- 20
-2500.0
- 10
-13925.0
- 20
-2819.0
- 10
-13621.0
- 20
-2819.0
- 10
-13621.0
- 20
-2500.0
-  0
-TEXT
-  5
-1EA
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-13621.0
- 20
-2659.5
- 30
-0.0
- 40
-15.0
-  1
-15G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-1EB
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-14264.0
- 20
-2964.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1EC
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-14264.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-1ED
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-13975.0
- 20
-2500.0
- 10
-14298.0
- 20
-2500.0
- 10
-14298.0
- 20
-3024.0
- 10
-13975.0
- 20
-3024.0
-  0
-TEXT
-  5
-1EE
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-13975.0
- 20
-2762.0
- 30
-0.0
- 40
-15.0
-  1
-21G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-1EF
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-13984.5
- 20
-2560.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-1F0
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-13984.5
- 20
-2964.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-1F1
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-13984.5
- 20
-2528.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1F2
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-13984.5
- 20
-2932.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1F3
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-13984.5
- 20
-2592.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1F4
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-13984.5
- 20
-2996.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1F5
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-14238.0
- 20
-3014.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-1F6
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-14054.0
- 20
-3014.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-1F7
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-14206.0
- 20
-3014.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1F8
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-14022.0
- 20
-3014.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1F9
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-14270.0
- 20
-3014.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1FA
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-14086.0
- 20
-3014.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-1FB
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-14637.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-1FC
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-14637.0
- 20
-2964.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-1FD
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-14348.0
- 20
-3024.0
- 10
-14671.0
- 20
-3024.0
- 10
-14671.0
- 20
-2500.0
- 10
-14348.0
- 20
-2500.0
-  0
-TEXT
-  5
-1FE
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-14348.0
- 20
-2762.0
- 30
-0.0
- 40
-15.0
-  1
-22G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-1FF
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-14357.5
- 20
-2964.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-200
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-14357.5
- 20
-2560.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-201
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-14357.5
- 20
-2932.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-202
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-14357.5
- 20
-2528.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-203
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-14357.5
- 20
-2996.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-204
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-14357.5
- 20
-2592.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-205
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-14611.0
- 20
-2509.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-206
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-14427.0
- 20
-2509.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-207
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-14643.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-208
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-14459.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-209
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-14579.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-20A
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-14395.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-20B
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-14755.0
- 20
-2964.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-20C
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-14755.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-20D
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-15006.0
- 20
-2964.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-20E
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-15006.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-20F
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-14721.0
- 20
-3024.0
- 10
-14721.0
- 20
-2500.0
- 10
-15040.0
- 20
-2500.0
- 10
-15040.0
- 20
-3024.0
-  0
-TEXT
-  5
-210
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-14721.0
- 20
-2762.0
- 30
-0.0
- 40
-15.0
-  1
-23G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-211
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-14781.0
- 20
-2509.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-212
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-14980.0
- 20
-2509.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-213
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-14813.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-214
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-15012.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-215
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-14749.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-216
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-14948.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-217
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-15360.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-218
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-15360.0
- 20
-2759.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-219
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-15334.0
- 20
-2534.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-21A
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-15150.0
- 20
-2534.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-21B
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-15334.0
- 20
-2785.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-21C
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-15150.0
- 20
-2785.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-21D
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-15124.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-21E
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-15124.0
- 20
-2759.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-21F
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-15394.0
- 20
-2500.0
- 10
-15394.0
- 20
-2819.0
- 10
-15090.0
- 20
-2819.0
- 10
-15090.0
- 20
-2500.0
-  0
-TEXT
-  5
-220
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-15090.0
- 20
-2659.5
- 30
-0.0
- 40
-15.0
-  1
-24G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-221
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-15733.0
- 20
-2964.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-222
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-15733.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-223
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-15444.0
- 20
-2500.0
- 10
-15767.0
- 20
-2500.0
- 10
-15767.0
- 20
-3024.0
- 10
-15444.0
- 20
-3024.0
-  0
-TEXT
-  5
-224
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-15444.0
- 20
-2762.0
- 30
-0.0
- 40
-15.0
-  1
-36G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-225
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-15453.5
- 20
-2560.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-226
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-15453.5
- 20
-2964.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-227
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-15453.5
- 20
-2528.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-228
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-15453.5
- 20
-2932.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-229
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-15453.5
- 20
-2592.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-22A
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-15453.5
- 20
-2996.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-22B
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-15707.0
- 20
-3014.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-22C
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-15523.0
- 20
-3014.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-22D
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-15675.0
- 20
-3014.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-22E
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-15491.0
- 20
-3014.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-22F
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-15739.0
- 20
-3014.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-230
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-15555.0
- 20
-3014.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-231
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-16106.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-232
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-16106.0
- 20
-2964.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-233
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-15817.0
- 20
-3024.0
- 10
-16140.0
- 20
-3024.0
- 10
-16140.0
- 20
-2500.0
- 10
-15817.0
- 20
-2500.0
-  0
-TEXT
-  5
-234
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-15817.0
- 20
-2762.0
- 30
-0.0
- 40
-15.0
-  1
-37G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-235
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-15826.5
- 20
-2964.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-236
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-15826.5
- 20
-2560.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-237
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-15826.5
- 20
-2932.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-238
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-15826.5
- 20
-2528.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-239
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-15826.5
- 20
-2996.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-23A
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-15826.5
- 20
-2592.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-23B
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-16080.0
- 20
-2509.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-23C
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-15896.0
- 20
-2509.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-23D
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-16112.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-23E
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-15928.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-23F
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-16048.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-240
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-15864.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-241
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-16224.0
- 20
-2964.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-242
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-16224.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-243
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-16475.0
- 20
-2964.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-244
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-16475.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-245
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-16190.0
- 20
-3024.0
- 10
-16190.0
- 20
-2500.0
- 10
-16509.0
- 20
-2500.0
- 10
-16509.0
- 20
-3024.0
-  0
-TEXT
-  5
-246
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-16190.0
- 20
-2762.0
- 30
-0.0
- 40
-15.0
-  1
-38G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-247
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-16250.0
- 20
-2509.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-248
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-16449.0
- 20
-2509.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-249
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-16282.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-24A
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-16481.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-24B
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-16218.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-24C
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-16417.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-24D
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-16829.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-24E
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-16829.0
- 20
-2759.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-24F
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-16803.0
- 20
-2534.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-250
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-16619.0
- 20
-2534.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-251
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-16803.0
- 20
-2785.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-252
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-16619.0
- 20
-2785.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-253
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-16593.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-254
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-16593.0
- 20
-2759.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-255
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-16863.0
- 20
-2500.0
- 10
-16863.0
- 20
-2819.0
- 10
-16559.0
- 20
-2819.0
- 10
-16559.0
- 20
-2500.0
-  0
-TEXT
-  5
-256
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-16559.0
- 20
-2659.5
- 30
-0.0
- 40
-15.0
-  1
-39G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-257
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-17202.0
- 20
-2964.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-258
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-17202.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-259
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-16913.0
- 20
-2500.0
- 10
-17236.0
- 20
-2500.0
- 10
-17236.0
- 20
-3024.0
- 10
-16913.0
- 20
-3024.0
-  0
-TEXT
-  5
-25A
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-16913.0
- 20
-2762.0
- 30
-0.0
- 40
-15.0
-  1
-45G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-25B
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-16922.5
- 20
-2560.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-25C
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-16922.5
- 20
-2964.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-25D
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-16922.5
- 20
-2528.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-25E
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-16922.5
- 20
-2932.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-25F
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-16922.5
- 20
-2592.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-260
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-16922.5
- 20
-2996.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-261
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-17176.0
- 20
-3014.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-262
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-16992.0
- 20
-3014.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-263
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-17144.0
- 20
-3014.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-264
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-16960.0
- 20
-3014.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-265
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-17208.0
- 20
-3014.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-266
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-17024.0
- 20
-3014.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-267
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-17575.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-268
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-17575.0
- 20
-2964.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-269
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-17286.0
- 20
-3024.0
- 10
-17609.0
- 20
-3024.0
- 10
-17609.0
- 20
-2500.0
- 10
-17286.0
- 20
-2500.0
-  0
-TEXT
-  5
-26A
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-17286.0
- 20
-2762.0
- 30
-0.0
- 40
-15.0
-  1
-46G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-26B
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-17295.5
- 20
-2964.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-26C
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-17295.5
- 20
-2560.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-26D
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-17295.5
- 20
-2932.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-26E
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-17295.5
- 20
-2528.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-26F
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-17295.5
- 20
-2996.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-270
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-17295.5
- 20
-2592.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-271
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-17549.0
- 20
-2509.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-272
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-17365.0
- 20
-2509.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-273
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-17581.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-274
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-17397.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-275
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-17517.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-276
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-17333.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-277
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-17693.0
- 20
-2964.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-278
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-17693.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-279
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-17944.0
- 20
-2964.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-27A
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-17944.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-27B
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-17659.0
- 20
-3024.0
- 10
-17659.0
- 20
-2500.0
- 10
-17978.0
- 20
-2500.0
- 10
-17978.0
- 20
-3024.0
-  0
-TEXT
-  5
-27C
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-17659.0
- 20
-2762.0
- 30
-0.0
- 40
-15.0
-  1
-47G1
-100
-AcDbText
-  0
-CIRCLE
-  5
-27D
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-17719.0
- 20
-2509.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-27E
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-17918.0
- 20
-2509.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-27F
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-17751.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-280
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-17950.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-281
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-17687.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-282
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-17886.0
- 20
-2509.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-283
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-18298.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-284
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-18298.0
- 20
-2759.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-285
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-18272.0
- 20
-2534.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-286
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-18088.0
- 20
-2534.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-287
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-18272.0
- 20
-2785.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-288
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-18088.0
- 20
-2785.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-289
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-18062.0
- 20
-2560.0
- 30
-0.0
- 40
-7.5
-  0
-CIRCLE
-  5
-28A
-330
-17
-100
-AcDbEntity
-  8
-diam_15.0mm
-100
-AcDbCircle
- 10
-18062.0
- 20
-2759.0
- 30
-0.0
- 40
-7.5
-  0
-LWPOLYLINE
-  5
-28B
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-18332.0
- 20
-2500.0
- 10
-18332.0
- 20
-2819.0
- 10
-18028.0
- 20
-2819.0
- 10
-18028.0
- 20
-2500.0
-  0
-TEXT
-  5
-28C
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-18028.0
- 20
-2659.5
- 30
-0.0
- 40
-15.0
-  1
-48G1
-100
-AcDbText
-  0
-LWPOLYLINE
-  5
-28D
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-18382.0
- 20
-2500.0
- 10
-18765.0
- 20
-2500.0
- 10
-18765.0
- 20
-3056.0
- 10
-18382.0
- 20
-3056.0
-  0
-TEXT
-  5
-28E
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-18382.0
- 20
-2778.0
- 30
-0.0
- 40
-15.0
-  1
-7G2
-100
-AcDbText
-  0
-CIRCLE
-  5
-28F
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18705.0
- 20
-3055.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-290
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18442.0
- 20
-3055.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-291
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18673.0
- 20
-3055.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-292
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18410.0
- 20
-3055.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-293
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18737.0
- 20
-3055.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-294
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18474.0
- 20
-3055.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-295
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18388.5
- 20
-2590.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-296
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18388.5
- 20
-2994.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-297
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18388.5
- 20
-2558.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-298
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18388.5
- 20
-2962.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-299
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18388.5
- 20
-2622.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-29A
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18388.5
- 20
-3026.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-29B
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18758.5
- 20
-2994.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-29C
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18758.5
- 20
-2590.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-29D
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18758.5
- 20
-3026.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-29E
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18758.5
- 20
-2622.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-29F
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18758.5
- 20
-2962.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2A0
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18758.5
- 20
-2558.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2A1
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18404.5
- 20
-2994.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2A2
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18404.5
- 20
-2590.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2A3
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18404.5
- 20
-2962.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2A4
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18404.5
- 20
-2558.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2A5
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18404.5
- 20
-3026.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2A6
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18404.5
- 20
-2622.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2A7
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18742.5
- 20
-2994.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2A8
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18742.5
- 20
-2590.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2A9
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18742.5
- 20
-3026.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2AA
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18742.5
- 20
-2622.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2AB
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18742.5
- 20
-2962.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2AC
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18742.5
- 20
-2558.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2AD
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18474.0
- 20
-3044.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2AE
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18673.0
- 20
-3044.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2AF
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18442.0
- 20
-3044.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2B0
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18641.0
- 20
-3044.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2B1
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18506.0
- 20
-3044.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2B2
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18705.0
- 20
-3044.5
- 30
-0.0
- 40
-4.0
-  0
-LWPOLYLINE
-  5
-2B3
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-18815.0
- 20
-2500.0
- 10
-19198.0
- 20
-2500.0
- 10
-19198.0
- 20
-3056.0
- 10
-18815.0
- 20
-3056.0
-  0
-TEXT
-  5
-2B4
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-18815.0
- 20
-2778.0
- 30
-0.0
- 40
-15.0
-  1
-16G2
-100
-AcDbText
-  0
-CIRCLE
-  5
-2B5
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19138.0
- 20
-3055.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2B6
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18875.0
- 20
-3055.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2B7
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19106.0
- 20
-3055.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2B8
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18843.0
- 20
-3055.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2B9
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19170.0
- 20
-3055.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2BA
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18907.0
- 20
-3055.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2BB
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18821.5
- 20
-2590.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2BC
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18821.5
- 20
-2994.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2BD
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18821.5
- 20
-2558.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2BE
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18821.5
- 20
-2962.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2BF
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18821.5
- 20
-2622.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2C0
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18821.5
- 20
-3026.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2C1
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19191.5
- 20
-2994.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2C2
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19191.5
- 20
-2590.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2C3
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19191.5
- 20
-3026.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2C4
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19191.5
- 20
-2622.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2C5
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19191.5
- 20
-2962.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2C6
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19191.5
- 20
-2558.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2C7
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18837.5
- 20
-2994.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2C8
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18837.5
- 20
-2590.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2C9
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18837.5
- 20
-2962.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2CA
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18837.5
- 20
-2558.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2CB
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18837.5
- 20
-3026.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2CC
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18837.5
- 20
-2622.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2CD
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19175.5
- 20
-2994.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2CE
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19175.5
- 20
-2590.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2CF
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19175.5
- 20
-3026.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2D0
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19175.5
- 20
-2622.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2D1
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19175.5
- 20
-2962.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2D2
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19175.5
- 20
-2558.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2D3
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-18907.0
- 20
-3044.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2D4
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19106.0
- 20
-3044.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2D5
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18875.0
- 20
-3044.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2D6
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19074.0
- 20
-3044.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2D7
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-18939.0
- 20
-3044.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2D8
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19138.0
- 20
-3044.5
- 30
-0.0
- 40
-4.0
-  0
-LWPOLYLINE
-  5
-2D9
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-19248.0
- 20
-2500.0
- 10
-19631.0
- 20
-2500.0
- 10
-19631.0
- 20
-3056.0
- 10
-19248.0
- 20
-3056.0
-  0
-TEXT
-  5
-2DA
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-19248.0
- 20
-2778.0
- 30
-0.0
- 40
-15.0
-  1
-31G2
-100
-AcDbText
-  0
-CIRCLE
-  5
-2DB
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19571.0
- 20
-3055.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2DC
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19308.0
- 20
-3055.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2DD
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19539.0
- 20
-3055.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2DE
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19276.0
- 20
-3055.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2DF
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19603.0
- 20
-3055.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2E0
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19340.0
- 20
-3055.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2E1
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19254.5
- 20
-2590.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2E2
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19254.5
- 20
-2994.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2E3
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19254.5
- 20
-2558.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2E4
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19254.5
- 20
-2962.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2E5
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19254.5
- 20
-2622.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2E6
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19254.5
- 20
-3026.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2E7
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19624.5
- 20
-2994.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2E8
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19624.5
- 20
-2590.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2E9
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19624.5
- 20
-3026.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2EA
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19624.5
- 20
-2622.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2EB
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19624.5
- 20
-2962.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2EC
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19624.5
- 20
-2558.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2ED
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19270.5
- 20
-2994.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2EE
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19270.5
- 20
-2590.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2EF
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19270.5
- 20
-2962.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2F0
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19270.5
- 20
-2558.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2F1
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19270.5
- 20
-3026.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2F2
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19270.5
- 20
-2622.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2F3
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19608.5
- 20
-2994.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2F4
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19608.5
- 20
-2590.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2F5
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19608.5
- 20
-3026.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2F6
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19608.5
- 20
-2622.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2F7
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19608.5
- 20
-2962.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2F8
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19608.5
- 20
-2558.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2F9
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19340.0
- 20
-3044.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2FA
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19539.0
- 20
-3044.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-2FB
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19308.0
- 20
-3044.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2FC
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19507.0
- 20
-3044.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2FD
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19372.0
- 20
-3044.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-2FE
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19571.0
- 20
-3044.5
- 30
-0.0
- 40
-4.0
-  0
-LWPOLYLINE
-  5
-2FF
-330
-17
-100
-AcDbEntity
-  8
-contour_haut
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-19681.0
- 20
-2500.0
- 10
-20064.0
- 20
-2500.0
- 10
-20064.0
- 20
-3056.0
- 10
-19681.0
- 20
-3056.0
-  0
-TEXT
-  5
-300
-330
-17
-100
-AcDbEntity
-  8
-texte
-100
-AcDbText
- 10
-19681.0
- 20
-2778.0
- 30
-0.0
- 40
-15.0
-  1
-40G2
-100
-AcDbText
-  0
-CIRCLE
-  5
-301
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-20004.0
- 20
-3055.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-302
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19741.0
- 20
-3055.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-303
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19972.0
- 20
-3055.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-304
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19709.0
- 20
-3055.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-305
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-20036.0
- 20
-3055.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-306
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19773.0
- 20
-3055.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-307
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19687.5
- 20
-2590.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-308
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19687.5
- 20
-2994.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-309
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19687.5
- 20
-2558.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-30A
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19687.5
- 20
-2962.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-30B
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19687.5
- 20
-2622.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-30C
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19687.5
- 20
-3026.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-30D
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-20057.5
- 20
-2994.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-30E
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-20057.5
- 20
-2590.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-30F
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-20057.5
- 20
-3026.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-310
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-20057.5
- 20
-2622.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-311
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-20057.5
- 20
-2962.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-312
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-20057.5
- 20
-2558.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-313
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19703.5
- 20
-2994.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-314
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19703.5
- 20
-2590.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-315
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19703.5
- 20
-2962.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-316
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19703.5
- 20
-2558.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-317
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19703.5
- 20
-3026.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-318
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19703.5
- 20
-2622.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-319
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-20041.5
- 20
-2994.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-31A
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-20041.5
- 20
-2590.0
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-31B
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-20041.5
- 20
-3026.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-31C
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-20041.5
- 20
-2622.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-31D
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-20041.5
- 20
-2962.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-31E
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-20041.5
- 20
-2558.0
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-31F
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19773.0
- 20
-3044.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-320
-330
-17
-100
-AcDbEntity
-  8
-diam_5.0mm
-100
-AcDbCircle
- 10
-19972.0
- 20
-3044.5
- 30
-0.0
- 40
-2.5
-  0
-CIRCLE
-  5
-321
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19741.0
- 20
-3044.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-322
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19940.0
- 20
-3044.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-323
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-19805.0
- 20
-3044.5
- 30
-0.0
- 40
-4.0
-  0
-CIRCLE
-  5
-324
-330
-17
-100
-AcDbEntity
-  8
-diam_8mm
-100
-AcDbCircle
- 10
-20004.0
- 20
-3044.5
- 30
-0.0
- 40
-4.0
   0
 ENDSEC
   0
@@ -18969,7 +6121,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-327
+C3
   0
 DICTIONARYVAR
   5
@@ -18981,11 +6133,11 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-11-26T12:27:11.414647+00:00
+1.4.5 @ 2026-12-07T10:45:27.995292+00:00
   0
 DICTIONARYVAR
   5
-327
+C3
 330
 2D
 100
@@ -18993,7 +6145,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-11-26T12:27:11.464315+00:00
+1.4.5 @ 2026-12-07T10:45:28.008989+00:00
   0
 ENDSEC
   0

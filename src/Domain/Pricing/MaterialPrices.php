@@ -6,7 +6,7 @@ namespace App\Domain\Pricing;
 
 final class MaterialPrices
 {
-    public const PARTS = ['structure', 'back', 'shelves', 'doors', 'drawers'];
+    public const PARTS = ['structure', 'back', 'shelves', 'doors', 'drawers', 'worktop'];
 
     private const MAX_IDS = 500;
     private const MAX_DEPTH = 12;
@@ -81,6 +81,7 @@ final class MaterialPrices
         foreach (self::PARTS as $part) {
             $parts[$part] = $multi ? ($this->colorPrice(self::partColor($config, $part), $default) ?? $main) : $main;
         }
+        $parts['worktop'] = $this->colorPrice(self::partColor($config, 'worktop'), $default) ?? $parts['structure'];
         $colors = array_map(static fn(?float $price): float => $price ?? $default, $this->colors);
         return new FurnitureMaterials($parts, $colors);
     }

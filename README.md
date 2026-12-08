@@ -172,7 +172,8 @@ M[type](width,depth,height)[flags][zones]
 | F | Finish type |
 | H | Horizontal layout |
 | S | Metal base |
-| S2 | Wood base |
+| S2 | Wood base (historical height) |
+| S2(h) | Wood base `h` mm high in total, floor to the top of its plank. The configurator offers 80, 100, 120 and 150 |
 | b | Base configuration |
 
 ### Examples

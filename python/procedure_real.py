@@ -284,6 +284,18 @@ def porte_coulissante(zone, textures, handle_type):
         elements.append(vantail)
     return elements, reste
 
+def poser_plateau(zone, textures):
+    # Plateau de meuble (voir char=="W") : une planche de la matière extérieure posée sur le dessus de `zone`, sur
+    # toute sa largeur et sa profondeur, comme un plan de travail de cuisine. Renvoie la planche et la zone qui reste
+    # dessous : l'enveloppe (E) y pose ensuite les côtés et le dessus du caisson, sous le plateau. Compté dans la
+    # hauteur totale du meuble, comme le socle (même règle que le configurateur, WORKTOP_THICKNESS_M). Laissé sans
+    # bloc : c'est une planche de structure (alésages des côtés qui le portent). Marqué `plateau` pour sa couleur
+    # (clé "worktop" de --colors, sinon celle de la structure).
+    planches, zone = zone.envelopper(label="h", epaisseur=textures["exterieur"].epaisseur, texture=textures["exterieur"])
+    for planche in planches:
+        planche.plateau = True
+    return planches, zone
+
 def process(sequence,zone,textures=textures) : # cette fonction sert à parser un sequence de caractère pour modeliser un meuble
     #l'objet zone est ammenée à évoluer suite aux opération faites dessus cela repésente une zone d'espace 
     # l'objet Listplanches permet d'accumuler les planches qui résultent des différentes opérations
@@ -343,8 +355,14 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
             # planche) et on applique la suite de la séquence identiquement à chacun des deux.
             if float(seq1) > CAISSON_LARGEUR_MAX_MM:
                 print(f"Largeur {seq1}mm > {CAISSON_LARGEUR_MAX_MM}mm : scission en 2 caissons")
-                zone_gauche, zone_droite = zone.couper(dir="verticale")
                 reste = sequence[i+1:]
+                # Plateau (W) : une seule planche sur toute la largeur, comme un plan de travail, posée avant la
+                # scission ; les deux caissons se construisent dessous (sinon chacun aurait son morceau de plateau)
+                if "W" in reste:
+                    planches,zone=poser_plateau(zone,textures)
+                    Listplanches=Listplanches+planches
+                    reste=reste.replace("W","",1)
+                zone_gauche, zone_droite = zone.couper(dir="verticale")
                 Listplanches = Listplanches + process(reste, zone_gauche, textures)
                 Listplanches = Listplanches + process(reste, zone_droite, textures)
                 return Listplanches
@@ -403,6 +421,12 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
                 # Les planches qui suivent (E, portes, ...) doivent se poser à l'intérieur du bord
                 # arrondi, pas border l'extérieur du meuble : simple retrait, pas de planche posée.
                 _,zone=zone.envelopper(label=cote,epaisseur=largeur_mm)
+        elif char=="W": # W pose le plateau de meuble (plan de travail) sur le dessus, voir poser_plateau. Après "Z"
+            # (les bords arrondis montent jusqu'en haut, le plateau se pose entre eux) et avant "E" (les côtés et le
+            # dessus du caisson se posent sous le plateau). Exemple : M1(900,500,730)WEbFS2V2(,)
+            print("W")
+            planches,zone=poser_plateau(zone,textures)
+            Listplanches=Listplanches+planches
         elif char=="E" : # E comme enveloppe : créer une enveloppe externe au meuble
             print("E")
             planches,zone=zone.envelopper(label="d",epaisseur=textures["exterieur"].epaisseur,texture=textures["exterieur"])
@@ -820,10 +844,31 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
                     for j, seq in enumerate(Lseq)  :
                         i=i+len(seq)+1
                         Listplanches=Listplanches+process(seq,Lmeubles[j],textures)
-        elif char=="S":  # S permet de faire un socle en bas du meuble il faut toujours faire un socle en bas du meuble 
-
+        elif char=="S":  # S permet de faire un socle en bas du meuble il faut toujours faire un socle en bas du meuble
+            # "S" : pieds métal. "S2" : caisson bois, avec une planche de fond en plus. "S2(h)" : caisson bois de h mm de
+            # haut, h étant la hauteur totale du socle, du sol (face extérieure de la planche de ce côté) au dessus de sa
+            # planche de séparation : la zone du socle fait donc h moins ces deux épaisseurs. Le configurateur propose
+            # 80, 100, 120 ou 150 mm (voir lib/configurator/plinth.ts) et écrit toujours "S2(h)". Sans h, la zone du socle
+            # fait 50 mm comme avant le choix de la hauteur : les textes déjà enregistrés donnent les mêmes planches.
             print("S")
-            zones,planches=zone.cloisonner(dir="horizontale",mode="longueurs" , longueurs=np.array([50]) ,epaisseur=textures["interieur"].epaisseur,texture=textures["interieur"])
+            zone_socle_mm=50.0
+            hauteur_socle=None
+            if i+2<len(sequence) and sequence[i+1]=="2" and sequence[i+2]=="(":
+                hauteur_socle=subsequence(sequence[i+2:])[0]
+                zone_socle_mm=float(hauteur_socle)-textures["exterieur"].epaisseur-textures["interieur"].epaisseur
+                print(f"Socle bois de {float(hauteur_socle):g}mm : zone de {zone_socle_mm:g}mm")
+                if zone_socle_mm<=0:
+                    raise ValueError(f"Hauteur de socle {hauteur_socle}mm trop petite : elle doit dépasser {textures['exterieur'].epaisseur+textures['interieur'].epaisseur:g}mm")
+                # cloisonner() en mode longueurs répartit la zone au prorata : la première, de zone_socle_mm exactement, demande
+                # une longueur plus grande d'autant que la planche de séparation prend sur la longueur totale
+                points_zone=zone.points[np.hstack([face.contour for face in zone.listface]).flatten()]
+                scalaires=points_zone@zone.normalh
+                longueur_totale=float(np.max(scalaires)-np.min(scalaires))
+                epaisseur_cloison=textures["interieur"].epaisseur
+                if zone_socle_mm>=longueur_totale-epaisseur_cloison:
+                    raise ValueError(f"Hauteur de socle {hauteur_socle}mm trop grande pour ce meuble")
+                zone_socle_mm=zone_socle_mm*longueur_totale/(longueur_totale-epaisseur_cloison)
+            zones,planches=zone.cloisonner(dir="horizontale",mode="longueurs" , longueurs=np.array([zone_socle_mm]) ,epaisseur=textures["interieur"].epaisseur,texture=textures["interieur"])
             planches[0].bloc="socle"
             Listplanches=Listplanches+planches
             zonebas,zone = zones
@@ -840,6 +885,8 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
                 planche=planches[0]
                 planche.bloc="socle"
                 Listplanches.append(planche)
+                if hauteur_socle is not None :
+                    i=i+len(hauteur_socle)+2 # se place sur la parenthèse fermante de "(h)", la lecture reprend après
             else :
                 i=i-1
                 char=sequence[i]
@@ -1182,7 +1229,10 @@ if custom_colors:
         bloc_type = getattr(planche, 'bloc', None)
         zone_type = getattr(planche, 'type', None)
 
-        if bloc_type == "tiroir" or bloc_type == "tiroir_push":
+        if getattr(planche, 'plateau', False):
+            # Plateau de meuble : sa propre couleur, sinon celle de la structure (voir poser_plateau)
+            color_key = "worktop" if custom_colors.get("worktop") else "structure"
+        elif bloc_type == "tiroir" or bloc_type == "tiroir_push":
             color_key = "drawers"
         elif bloc_type in ["porteg", "ported", "portec", "porte_coulissante", "porteg_push"]:
             color_key = "doors"

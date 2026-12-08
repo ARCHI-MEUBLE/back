@@ -52,6 +52,9 @@ final class FurniturePriceCalculator
 
         $lines->add('workshop', $this->grid->get('workshop', 'fixed', 'price'));
         $lines->carcass($width, $height);
+        if (Worktop::chosen($features)) {
+            $lines->add('panels', Worktop::price($this->grid, $materials, $width, $depth));
+        }
         $zone = $config['advancedZones'] ?? $config['rootZone'] ?? null;
         if (is_array($zone)) {
             $lines->zone($zone, $width, $height);
@@ -64,7 +67,7 @@ final class FurniturePriceCalculator
             $lines->add('hardware', $this->grid->get('options', 'flush_mounting', 'supplement'));
         }
         $socle = $styling['socle'] ?? $config['socle'] ?? null;
-        $lines->base(is_string($socle) ? $socle : 'none', $width);
+        $lines->base(is_string($socle) ? $socle : 'none', $width, WoodBase::height($styling['socleHeight'] ?? $config['socleHeight'] ?? null));
 
         $services = new ShippingCalculator($this->grid);
         $installation = $services->installation($width, $height);
