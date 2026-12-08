@@ -69,7 +69,11 @@ final class ConfigurationDetailSections
                                 <td style='padding: 10px 0; color: #1A1917; text-align: right; font-weight: 600;'>{$worktopLabel}</td>
                             </tr>
                             <tr>
-                                <td style='padding: 10px 0; color: #706F6C; font-size: 14px;'>Pose et montage</td>
+                                <td style='padding: 10px 0; color: #706F6C; font-size: 14px; border-bottom: 1px solid #F0EFEA;'>Plateau de meuble</td>
+                                <td style='padding: 10px 0; color: #1A1917; text-align: right; font-weight: 600;'>{$worktopLabel}</td>
+                            </tr>
+                            <tr>
+                                <td style='padding: 10px 0; color: #706F6C; font-size: 14px;'>Kit ou pose</td>
                                 <td style='padding: 10px 0; color: #1A1917; text-align: right; font-weight: 600;'>{$installationLabel}</td>
                             </tr>
                         </table>

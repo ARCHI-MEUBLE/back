@@ -41,7 +41,7 @@ final class OrderFromShareService
             'code' => $share['code'],
             'name' => $name,
             'designation' => InvoiceLines::furniture(['name' => $name] + $config),
-            'installation' => OrderLines::installationSuffix($config) !== '',
+            'installation' => OrderLines::isInstalled($config),
             'price' => $this->estimate($config),
             'shipping' => $this->shipping->furniture($config),
         ];
