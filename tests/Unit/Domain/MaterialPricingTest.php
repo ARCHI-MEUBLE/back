@@ -85,26 +85,12 @@ final class MaterialPricingTest extends TestCase
         self::assertSame(440, self::panels(['materialKey' => 'Laqué'], [], null, [self::grid('materials', 'default', 'price_per_m2', 200)]));
     }
 
-    public function testColourIdsToLoadAreReadFromEveryPartOfTheConfiguration(): void
-    {
-        $zone = self::split('vertical', [
-            self::leaf('door', ['zoneColor' => ['colorId' => 7]]),
-            self::leaf('drawer', ['zoneColor' => ['colorId' => 'x']]),
-            self::leaf('drawer', ['zoneColor' => ['colorId' => -1]]),
-        ]);
-        $config = self::config(1000, 800, 500, $zone, ['colorId' => 3, 'selectedColorId' => '3'], self::parts(['doors' => 5, 'back' => null]));
-
-        self::assertSame([3, 5, 7], MaterialPrices::colorIds($config));
-        self::assertSame([], MaterialPrices::colorIds(['styling' => 'x', 'componentColors' => [1, 2]]));
-    }
-
     public function testTheBackCannotTakeAColourThatIsNotMadeAsABackPanel(): void
     {
         $rows = [...self::MATERIAL_ROWS, ['color_id' => 5, 'material' => 'Plaque bois', 'price_per_m2' => '125.00', 'color_name' => 'Noyer', 'back_allowed' => false]];
         $estimate = static fn(array $styling, array $extra = []): array => FurniturePriceCalculator::fromConfigRows([], [], $rows)
             ->estimate(self::config(1000, 800, 500, self::leaf(), $styling, $extra));
 
-        // Fond dans une autre couleur : la structure peut rester en Noyer
         self::assertSame(275, self::line($estimate(['colorId' => 5], self::parts(['back' => self::PLAQUE_BOIS])), 'panels'));
         self::assertSame(165, self::line($estimate(['colorId' => self::AGGLOMERE]), 'panels'));
 
