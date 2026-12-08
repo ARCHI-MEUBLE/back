@@ -12,8 +12,6 @@ final class MaterialPriceRepository
 
     public function forColors(array $colorIds): array
     {
-        // Tant qu'aucune couleur proposée aux clients n'est cochée « Disponible en fond », la règle des fonds est désactivée
-        // (sinon aucun fond ne serait possible et plus aucun meuble ne pourrait être chiffré)
         $anyBack = '(SELECT EXISTS (SELECT 1 FROM sample_colors c JOIN sample_types t ON t.id = c.type_id
             WHERE c.back_allowed AND c.active AND t.active))';
         $sql = 'SELECT 0 AS part, id AS ord, NULL::integer AS color_id, material, price_per_m2, NULL::text AS color_name, NULL::boolean AS back_allowed, ' . $anyBack . ' AS any_back_allowed FROM material_prices';

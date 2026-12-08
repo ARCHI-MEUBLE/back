@@ -49,7 +49,6 @@ final class SampleColorRepository
             ? (is_numeric($data['furniture_price_per_m2']) ? (float) $data['furniture_price_per_m2'] : null)
             : $color['furniture_price_per_m2'];
         $backAllowed = self::flag($data['back_allowed'] ?? null) ?? (bool) $color['back_allowed'];
-        // Fond par défaut : une seule couleur à la fois, et seulement parmi les couleurs disponibles en fond
         $askedDefault = self::flag($data['back_default'] ?? null);
         if ($askedDefault === true && !$backAllowed) {
             throw new DomainException('Cochez « Disponible en fond » avant d\'en faire le fond par défaut');
@@ -76,7 +75,6 @@ final class SampleColorRepository
         return true;
     }
 
-    // Case cochée ou non : true/false, 1/0, "true"/"false" ; null si la valeur est absente ou illisible
     public static function flag(mixed $value): ?bool
     {
         if (is_bool($value) || $value === null || $value === '') {

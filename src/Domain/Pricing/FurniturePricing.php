@@ -23,7 +23,7 @@ final class FurniturePricing
         $calculator = new FurniturePriceCalculator(
             $this->grid(),
             HandlePrices::fromModelRows($this->handles->activePrices()),
-            MaterialPrices::fromRows($this->materials->forColors(MaterialPrices::colorIds($configuration))),
+            MaterialPrices::fromRows($this->materials->forColors(ColorIds::inConfiguration($configuration))),
         );
         return $calculator->estimate($configuration);
     }
