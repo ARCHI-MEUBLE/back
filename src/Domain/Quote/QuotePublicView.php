@@ -54,7 +54,10 @@ final class QuotePublicView
             ],
             'latest_token' => $state === 'superseded' ? $this->quotes->latestToken((int) $request['id']) : null,
             'seller' => ['name' => $seller['seller_name'], 'email' => $seller['email'], 'phone' => $seller['phone'], 'address' => $seller['address']],
-            'customer' => ['first_name' => $request['first_name'], 'last_name' => $request['last_name'], 'email' => $request['email'], 'phone' => $request['phone']],
+            'customer' => [
+                'first_name' => $request['first_name'], 'last_name' => $request['last_name'], 'email' => $request['email'], 'phone' => $request['phone'],
+                'address' => (string) ($request['customer_address'] ?? ''), 'installation_address' => (string) ($request['installation_address'] ?? ''),
+            ],
             'order' => $quote['order_id'] !== null ? $this->tracking((int) $quote['order_id']) : null,
         ];
     }

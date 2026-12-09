@@ -27,6 +27,7 @@ final class QuoteFlowTest extends ContractTestCase
         self::assertContains($email, array_column($list['requests'], 'email'));
         $detail = $admin->get('/backend/api/admin/quote-requests.php?id=' . $requestId)->data();
         self::assertSame('configurator', $detail['request']['source']);
+        self::assertSame(['Berck', 'Berck'], [$detail['request']['installation_address'], $detail['request']['customer_address']]);
         self::assertStringContainsString('1800 × 450 × 900 mm', $detail['furniture']['designation']);
         self::assertGreaterThan(0, $detail['defaults']['price']);
 
@@ -46,6 +47,7 @@ final class QuoteFlowTest extends ContractTestCase
 
         $public = $this->client()->get('/backend/api/quote/index.php?token=' . $v1['token'])->data();
         self::assertSame('sent', $public['quote']['state']);
+        self::assertSame('Berck', $public['customer']['installation_address']);
         self::assertSame(2070.0, (float) $public['quote']['totals']['ttc']);
         self::assertSame([621.0, 1449.0], array_map('floatval', array_column($public['quote']['schedule'], 'amount')));
         self::assertSame(404, $this->client()->get('/backend/api/quote/index.php?token=' . str_repeat('a', 48))->status);
@@ -98,7 +100,7 @@ final class QuoteFlowTest extends ContractTestCase
         $code = (string) $client->post('/backend/api/configurations/share.php', ['configurator_id' => '1', 'prompt' => 'M1(1800,450,900)EbFV2(T,P)', 'config_data' => self::CONFIG])->data()['code'];
         $withoutEmail = $client->post('/backend/api/configurations/request.php', ['first_name' => 'Camille', 'last_name' => 'Exemple', 'share_code' => $code]);
         self::assertSame(400, $withoutEmail->status);
-        $sent = $client->post('/backend/api/configurations/request.php', ['first_name' => 'Camille', 'last_name' => 'Exemple', 'email' => $email, 'message' => 'Un buffet', 'share_code' => $code]);
+        $sent = $client->post('/backend/api/configurations/request.php', ['first_name' => 'Camille', 'last_name' => 'Exemple', 'email' => $email, 'message' => 'Un buffet', 'installation_address' => 'Berck', 'share_code' => $code]);
         self::assertSame(200, $sent->status, $sent->body);
         $pdo = DatabaseUrl::connect(DatabaseUrl::fromEnv());
         $statement = $pdo->prepare('SELECT id FROM quote_requests WHERE email = ? ORDER BY id DESC LIMIT 1');

@@ -44,7 +44,7 @@ final class QuoteDraft
         $validUntil = $now->modify('+' . $data['valid_days'] . ' days');
         $draft = [
             'designation' => $data['designation'] ?? ($share !== null ? InvoiceLines::furniture($config) : $data['furniture_name'] . ' — meuble sur mesure'),
-            'installation' => OrderLines::installationSuffix($config) !== '',
+            'installation' => OrderLines::isInstalled($config),
             'share' => $share,
             'config' => $config,
             'valid_until' => $validUntil->format('Y-m-d'),

@@ -63,10 +63,18 @@ final class OrderLines
         }, $samples);
     }
 
+    public static function isInstalled(mixed $config): bool
+    {
+        return is_array($config) && is_array($config['features'] ?? null) && ($config['features']['installation'] ?? false) === true;
+    }
+
     public static function installationSuffix(mixed $config): string
     {
-        return is_array($config) && is_array($config['features'] ?? null) && ($config['features']['installation'] ?? false) === true
-            ? ' · pose et montage compris'
+        if (self::isInstalled($config)) {
+            return ' · posé par un artisan';
+        }
+        return is_array($config) && is_array($config['features'] ?? null) && ($config['features']['installation'] ?? null) === false
+            ? ' · en kit'
             : '';
     }
 

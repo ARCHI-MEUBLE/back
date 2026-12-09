@@ -32,6 +32,18 @@ final class ConfigurationRequestEmailTest extends TestCase
         self::assertStringContainsString('Téléphone non renseigné', $html);
         self::assertStringContainsString('1 180 €', $html);
         self::assertStringContainsString('1500 mm', $html);
+        self::assertStringNotContainsString('Lieu de pose', $html);
+    }
+
+    public function testTheInstallationPlaceAndTheCustomerAddressAreShownEscaped(): void
+    {
+        $request = ['name' => 'Camille', 'email' => 'a@b.fr', 'phone' => '', 'message' => '', 'price' => null];
+        $elsewhere = ConfigurationRequestEmail::html($request + ['installation_address' => 'Villa <b>Mer</b>, 62600 Berck', 'customer_address' => '12 rue de Lille, 59000 Lille'], self::SHARE, 'http://localhost');
+        self::assertStringContainsString('Villa &lt;b&gt;Mer&lt;/b&gt;, 62600 Berck', $elsewhere);
+        self::assertStringContainsString('12 rue de Lille, 59000 Lille', $elsewhere);
+
+        $same = ConfigurationRequestEmail::html($request + ['installation_address' => 'Lille', 'customer_address' => 'Lille'], self::SHARE, 'http://localhost');
+        self::assertStringContainsString('Identique au lieu de pose', $same);
     }
 
     public function testShareCodesAreUnambiguous(): void

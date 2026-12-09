@@ -45,6 +45,19 @@ final class QuoteDocumentTest extends TestCase
         self::assertStringStartsWith('%PDF', (new FpdfQuoteRenderer())->render(['number' => 'DEV-2026-00001'] + $document));
     }
 
+    public function testTheQuoteNamesTheCustomerAddressAndTheInstallationPlace(): void
+    {
+        $request = ['customer_address' => '12 rue de Lille, 59000 Lille', 'installation_address' => str_repeat('Résidence des Dunes, ', 8) . '62600 Berck'] + self::REQUEST;
+        $settings = InvoiceSettings::normalize(['legal_status' => 'entrepreneur_individuel']);
+        $draft = ['price' => 900.0, 'shipping_amount' => 0.0, 'deposit_percentage' => 0.0, 'designation' => 'Buffet', 'lead_time' => '6 semaines', 'message' => null, 'installation' => true];
+        $document = QuoteDocumentBuilder::build($request, $draft, $settings, new DateTimeImmutable('2026-11-30'), new DateTimeImmutable('2026-12-30'));
+
+        self::assertSame('12 rue de Lille, 59000 Lille', $document['customer']['address']);
+        self::assertStringEndsWith('62600 Berck', $document['customer']['installation_address']);
+        self::assertStringStartsWith('%PDF', (new FpdfQuoteRenderer())->render(['number' => 'DEV-2026-00002'] + $document));
+        self::assertSame('', $this->build(['price' => 1.0, 'shipping_amount' => 0.0, 'deposit_percentage' => 0.0])['customer']['address']);
+    }
+
     public function testExpiredAndClosedStates(): void
     {
         self::assertSame('sent', QuoteState::of(['status' => 'sent', 'valid_until' => '2026-12-30'], '2026-12-30'));
