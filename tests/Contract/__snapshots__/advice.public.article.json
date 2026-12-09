@@ -1,0 +1,61 @@
+{
+    "status": 200,
+    "shape": {
+        "object": {
+            "article": {
+                "object": {
+                    "category": "string",
+                    "content": {
+                        "list": {
+                            "object": {
+                                "alt": {
+                                    "union": [
+                                        "absent",
+                                        "string"
+                                    ]
+                                },
+                                "caption": {
+                                    "union": [
+                                        "absent",
+                                        "string"
+                                    ]
+                                },
+                                "level": {
+                                    "union": [
+                                        "absent",
+                                        "number"
+                                    ]
+                                },
+                                "text": {
+                                    "union": [
+                                        "absent",
+                                        "string"
+                                    ]
+                                },
+                                "type": "string",
+                                "url": {
+                                    "union": [
+                                        "absent",
+                                        "string"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "cover_image_alt": "string",
+                    "cover_image_url": "string",
+                    "created_at": "string",
+                    "excerpt": "string",
+                    "id": "number",
+                    "published_at": "string",
+                    "reading_minutes": "number",
+                    "slug": "string",
+                    "status": "string",
+                    "title": "string",
+                    "updated_at": "string"
+                }
+            },
+            "success": "bool"
+        }
+    }
+}

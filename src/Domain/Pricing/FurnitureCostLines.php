@@ -85,14 +85,14 @@ final class FurnitureCostLines
         $this->add('panels', $sliding ? SlidingDoor::grooves($this->grid, $width) : 0.0);
     }
 
-    public function base(string $socle, float $width): void
+    public function base(string $socle, float $width, int $woodHeightMm = WoodBase::DEFAULT_HEIGHT_MM): void
     {
         if ($socle === 'metal') {
             $spacing = max(100.0, $this->grid->get('bases', 'metal', 'foot_spacing_mm'));
             $pairs = max((int) $this->grid->get('bases', 'metal', 'min_pairs'), (int) ceil($width / $spacing) + 1);
             $this->add('hardware', 2 * $pairs * $this->grid->get('bases', 'metal', 'price_per_foot'));
         } elseif ($socle === 'wood') {
-            $this->add('hardware', $width / 1000 * $this->grid->get('bases', 'wood', 'price_per_linear_meter'));
+            $this->add('hardware', WoodBase::price($this->grid, $width, $woodHeightMm));
         }
     }
 

@@ -15,6 +15,19 @@ final class OrderConfirmationEmail
         };
     }
 
+    private static function billingBlock(array $order): string
+    {
+        $billing = trim((string) ($order['billing_address'] ?? ''));
+        if ($billing === '' || $billing === trim((string) ($order['shipping_address'] ?? ''))) {
+            return '';
+        }
+        return "
+                    <h3 style='margin: 24px 0 16px 0; font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; color: #1A1917;'>Adresse de facturation</h3>
+                    <div style='background-color: #FFFFFF; padding: 24px; border: 1px solid #E8E6E3;'>
+                        <p style='margin: 0; color: #1A1917; font-size: 14px; line-height: 1.6;'>" . nl2br($billing) . '</p>
+                    </div>';
+    }
+
     public static function html(array $order, array $customer, array $itemRows, array $sampleRows, string $paymentType, string $frontendUrl): string
     {
         $year = date('Y');
@@ -107,9 +120,10 @@ final class OrderConfirmationEmail
                     <div style='background-color: #FFFFFF; padding: 24px; border: 1px solid #E8E6E3;'>
                         <p style='margin: 0; color: #1A1917; font-size: 14px; line-height: 1.6;'>
                             {$customer['first_name']} {$customer['last_name']}<br>
-                            {$order['shipping_address']}
+                            " . nl2br((string) ($order['shipping_address'] ?? '')) . '
                         </p>
                     </div>
+' . self::billingBlock($order) . "
 
                     <div style='text-align: center; margin-top: 32px;'>
                         <a href='{$siteUrl}" . ($order['tracking_path'] ?? "/order-confirmation/{$order['id']}") . "' style='display: inline-block; padding: 14px 32px; background-color: #1A1917; color: #FFFFFF; text-decoration: none; font-weight: 600;'>

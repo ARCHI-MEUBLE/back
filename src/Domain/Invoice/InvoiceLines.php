@@ -33,7 +33,7 @@ final class InvoiceLines
         foreach ($this->orders->itemsFor($orderId) as $item) {
             $config = is_string($item['config_data'] ?? null) ? json_decode($item['config_data'], true) : ($item['config_data'] ?? null);
             $config = is_array($config) ? $config : [];
-            $installation = $installation || OrderLines::installationSuffix($config) !== '';
+            $installation = $installation || OrderLines::isInstalled($config);
             $lines[] = InvoiceAmounts::line(self::furniture($config), (int) ($item['quantity'] ?? 1), (float) ($item['unit_price'] ?? 0), self::total($item), $rate);
         }
         $extra = array_merge(
@@ -69,7 +69,7 @@ final class InvoiceLines
         if ($color !== null) {
             $details[] = 'teinte ' . $color;
         }
-        if (OrderLines::installationSuffix($config) !== '') {
+        if (OrderLines::isInstalled($config)) {
             $details[] = 'pose et montage compris';
         }
         return $name . ' — meuble sur mesure' . ($details !== [] ? ', ' . implode(', ', $details) : '');

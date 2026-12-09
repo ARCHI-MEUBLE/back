@@ -54,6 +54,10 @@ final class FurniturePricingGrid
             'metal' => ['price_per_foot' => 20, 'foot_spacing_mm' => 1000, 'min_pairs' => 2],
             'wood' => ['price_per_linear_meter' => 110],
         ],
+        'worktop' => [
+            'fixed' => ['supplement' => 0],
+            'default' => ['color_id' => 0],
+        ],
         'shipping' => [
             'furniture' => ['price_per_m2' => 45, 'minimum' => 0],
             'parcel' => ['flat' => 0, 'free_from' => 0],

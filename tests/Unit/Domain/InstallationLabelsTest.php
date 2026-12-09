@@ -24,7 +24,7 @@ final class InstallationLabelsTest extends TestCase
         ]);
 
         self::assertSame(
-            ['Bibliothèque · pose et montage compris', 'Bibliothèque', 'Meuble sur mesure', 'Meuble sur mesure'],
+            ['Bibliothèque · posé par un artisan', 'Bibliothèque · en kit', 'Meuble sur mesure', 'Meuble sur mesure'],
             array_column($rows, 'display_name'),
         );
         self::assertSame(2760.0, $rows[1]['total_price']);
@@ -36,13 +36,13 @@ final class InstallationLabelsTest extends TestCase
             ['config_data' => json_encode(self::WITH), 'quantity' => 1, 'unit_price' => 1470],
         ]);
 
-        self::assertStringContainsString('Bibliothèque · pose et montage compris', $html);
+        self::assertStringContainsString('Bibliothèque · posé par un artisan', $html);
     }
 
     public function testTheWorkshopEmailTellsWhetherToInstall(): void
     {
-        self::assertStringContainsString('Comprise', ConfigurationDetailSections::materialsAndDoors([], ['installation' => true]));
-        self::assertStringContainsString('Non comprise (livraison seule)', ConfigurationDetailSections::materialsAndDoors([], ['installation' => false]));
-        self::assertStringContainsString('Non comprise (livraison seule)', ConfigurationDetailSections::materialsAndDoors([], []));
+        self::assertStringContainsString('Posé par un artisan', ConfigurationDetailSections::materialsAndDoors([], ['installation' => true]));
+        self::assertStringContainsString('En kit (livraison seule', ConfigurationDetailSections::materialsAndDoors([], ['installation' => false]));
+        self::assertStringContainsString('En kit (livraison seule', ConfigurationDetailSections::materialsAndDoors([], []));
     }
 }
