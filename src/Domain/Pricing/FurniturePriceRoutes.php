@@ -24,5 +24,7 @@ final class FurniturePriceRoutes
                 }
                 return Response::json(['success' => true, 'data' => $this->pricing->estimate($config)]);
             });
+        $routes->script('pricing/worktop', errorStyle: ErrorStyle::Success)
+            ->get(null, fn(): Response => Response::json(['success' => true, 'data' => Worktop::settings($this->pricing->grid())]));
     }
 }

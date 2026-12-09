@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Domain\Email;
 
+use App\Domain\Pricing\WoodBase;
+use App\Domain\Pricing\Worktop;
+
 final class ConfigurationDetailSections
 {
     public static function dimensions(array $dim): string
@@ -38,8 +41,9 @@ final class ConfigurationDetailSections
         $finish = $styling['finish'] ?? 'Non spécifiée';
         $color = $styling['colorLabel'] ?? ($styling['color'] ?? 'Standard');
         $socle = $styling['socle'] ?? 'none';
-        $socleLabel = $socle === 'metal' ? 'Socle métal noir' : ($socle === 'wood' ? 'Socle bois' : 'Sans socle (pose au sol)');
+        $socleLabel = $socle === 'metal' ? 'Socle métal noir' : ($socle === 'wood' ? 'Socle bois, ' . WoodBase::height($styling['socleHeight'] ?? null) . ' mm de haut' : 'Sans socle (pose au sol)');
         $installationLabel = ($features['installation'] ?? false) === true ? 'Posé par un artisan (pose et montage compris)' : 'En kit (livraison seule, monté par le client)';
+        $worktopLabel = Worktop::chosen($features) ? 'Oui, posé sur le dessus' : 'Sans plateau';
         $html = "
                     <div style='background-color: #FAFAF9; padding: 24px; border: 1px solid #E8E6E3; margin-bottom: 24px;'>
                         <h4 style='margin: 0 0 16px 0; color: #1A1917; font-size: 14px; text-transform: uppercase; tracking: 0.1em; font-weight: 700;'>🎨 Finitions & Matériaux</h4>
@@ -61,6 +65,10 @@ final class ConfigurationDetailSections
                                 <td style='padding: 10px 0; color: #1A1917; text-align: right; font-weight: 600;'>{$socleLabel}</td>
                             </tr>
                             <tr>
+                                <td style='padding: 10px 0; color: #706F6C; font-size: 14px; border-bottom: 1px solid #F0EFEA;'>Plateau de meuble</td>
+                                <td style='padding: 10px 0; color: #1A1917; text-align: right; font-weight: 600;'>{$worktopLabel}</td>
+                            </tr>
+                            <tr>
                                 <td style='padding: 10px 0; color: #706F6C; font-size: 14px;'>Kit ou pose</td>
                                 <td style='padding: 10px 0; color: #1A1917; text-align: right; font-weight: 600;'>{$installationLabel}</td>
                             </tr>
@@ -69,35 +77,9 @@ final class ConfigurationDetailSections
                 ";
         $doorType = $features['doorType'] ?? 'none';
         if ($doorType !== 'none') {
-            $html .= self::doors($doorType, $features['doorSide'] ?? 'none');
+            $html .= DoorDetailSection::html($doorType, $features['doorSide'] ?? 'none');
         }
         return $html;
-    }
-
-    private static function doors(string $doorType, string $doorSide): string
-    {
-        $doorTypeLabel = match ($doorType) {
-            'sliding' => 'Coulissante', 'hinged' => 'Battante', 'lift' => 'Relevable',
-            'double' => 'Double porte', 'single' => 'Porte simple', default => 'Aucune',
-        };
-        $doorSideLabel = match ($doorSide) {
-            'left' => 'Gauche', 'right' => 'Droite', default => 'N/A',
-        };
-        return "
-                        <div style='background-color: #FAFAF9; padding: 24px; border: 1px solid #E8E6E3; margin-bottom: 24px;'>
-                            <h4 style='margin: 0 0 16px 0; color: #1A1917; font-size: 14px; text-transform: uppercase; tracking: 0.1em; font-weight: 700;'>🚪 Système d'ouverture</h4>
-                            <table style='width: 100%; border-collapse: collapse;'>
-                                <tr>
-                                    <td style='padding: 10px 0; color: #706F6C; font-size: 14px; border-bottom: 1px solid #F0EFEA;'>Type de porte</td>
-                                    <td style='padding: 10px 0; color: #1A1917; text-align: right; font-weight: 600;'>{$doorTypeLabel}</td>
-                                </tr>
-                                <tr>
-                                    <td style='padding: 10px 0; color: #706F6C; font-size: 14px;'>Sens d'ouverture</td>
-                                    <td style='padding: 10px 0; color: #1A1917; text-align: right; font-weight: 600;'>{$doorSideLabel}</td>
-                                </tr>
-                            </table>
-                        </div>
-                    ";
     }
 
     public static function multiColor(array $componentColors): string
@@ -105,7 +87,7 @@ final class ConfigurationDetailSections
         if ($componentColors === []) {
             return '';
         }
-        $labels = ['structure' => 'Structure', 'drawers' => 'Tiroirs', 'doors' => 'Portes', 'shelves' => 'Étagères', 'back' => 'Fond', 'base' => 'Socle'];
+        $labels = ['structure' => 'Structure', 'drawers' => 'Tiroirs', 'doors' => 'Portes', 'shelves' => 'Étagères', 'back' => 'Fond', 'base' => 'Socle', 'worktop' => 'Plateau'];
         $html = "
                         <div style='background-color: #FAFAF9; padding: 24px; border: 1px solid #E8E6E3; margin-bottom: 24px;'>
                             <h4 style='margin: 0 0 16px 0; color: #1A1917; font-size: 14px; text-transform: uppercase; tracking: 0.1em; font-weight: 700;'>🌈 Détails Multi-couleurs</h4>

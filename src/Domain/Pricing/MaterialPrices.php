@@ -8,7 +8,7 @@ use App\Domain\Shared\DomainException;
 
 final class MaterialPrices
 {
-    public const PARTS = ['structure', 'back', 'shelves', 'doors', 'drawers'];
+    public const PARTS = ['structure', 'back', 'shelves', 'doors', 'drawers', 'worktop'];
 
     private const ACCENTS = [
         'à' => 'a', 'â' => 'a', 'ä' => 'a', 'á' => 'a', 'ã' => 'a', 'å' => 'a', 'ç' => 'c', 'é' => 'e', 'è' => 'e',
@@ -68,6 +68,7 @@ final class MaterialPrices
         foreach (self::PARTS as $part) {
             $parts[$part] = $multi ? ($this->colorPrice(ColorIds::forPart($config, $part), $default) ?? $main) : $main;
         }
+        $parts['worktop'] = $this->colorPrice(ColorIds::forPart($config, 'worktop'), $default) ?? $parts['structure'];
         $colors = array_map(static fn(?float $price): float => $price ?? $default, $this->colors);
         return new FurnitureMaterials($parts, $colors);
     }
