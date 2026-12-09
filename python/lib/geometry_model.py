@@ -38,6 +38,14 @@ from lib.geometry_utils import (
 textures_dict = None
 script_dir = None
 
+# Sens des fibres du bois d'une planche (voir Zone.sens_fibres_voulu) : dans sa plus grande dimension, ou imposé
+# (portes : vertical, façades de tiroir : horizontal)
+SENS_LONGUEUR = "longueur"
+SENS_VERTICAL = "vertical"
+SENS_HORIZONTAL = "horizontal"
+# Deux dimensions de planche à moins de cette valeur (mm) sont égales : les fibres sont alors verticales
+TOLERANCE_EGALITE_MM = 1e-3
+
 
 class Alesage:  # l'objet alésage défini en totalité les caractéistique d'un alésage dans une planche
     def __init__(
@@ -350,7 +358,37 @@ class Zone: # l'objet zone défini un volume et des caractéristiques supplémen
         print("normalv",self.normalv)
         print("normalh",self.normalh)
 
-    def envelopper(self,label,epaisseur=19,texture="blanc") : # cree une (ou plusieurs) planche sur la bordure interne de la zone
+    def sens_fibres_voulu(self, normale, sens_defaut, sens=SENS_LONGUEUR): # vecteur unitaire du sens des fibres d'une planche de normale `normale`
+        """Sens des fibres du bois d'une planche, celui de la texture du GLB et du dessin de la planche dans le DXF.
+
+        Mêmes règles que la vue 3D du configurateur (front : scene/panelGeometry.tsx) :
+        - SENS_LONGUEUR : dans la plus grande dimension de la planche ; à égalité (planche carrée), à la verticale
+        - SENS_VERTICAL (portes) et SENS_HORIZONTAL (façades de tiroir) : imposé, quelles que soient les proportions
+        Une planche qui n'a pas d'axe de ce sens dans son plan (un dessus n'a pas d'axe vertical) retombe sur
+        SENS_LONGUEUR. `sens_defaut` est le sens qui était choisi avant ces règles : il est gardé tel quel quand il va
+        déjà dans le bon axe, pour ne pas retourner des planches qui n'ont pas à l'être.
+        """
+        n = normale / np.linalg.norm(normale)
+        # Axes du meuble couchés dans le plan de la planche, par ordre de préférence à égalité :
+        # vertical, largeur, profondeur
+        axes = []
+        for nom, axe in ((SENS_VERTICAL, self.normalh), (SENS_HORIZONTAL, self.normalv), ("profondeur", self.normala)):
+            projete = axe - np.dot(axe, n) * n
+            longueur = np.linalg.norm(projete)
+            if longueur > 0.5:
+                axes.append((nom, projete / longueur))
+        if not axes:
+            return sens_defaut
+
+        choisi = None
+        if sens in (SENS_VERTICAL, SENS_HORIZONTAL):
+            choisi = next((axe for nom, axe in axes if nom == sens), None)
+        if choisi is None:
+            etendues = [np.ptp(self.points @ axe) for _, axe in axes]
+            plus_grande = max(etendues)
+            choisi = next(axe for (_, axe), etendue in zip(axes, etendues) if etendue >= plus_grande - TOLERANCE_EGALITE_MM)
+        return sens_defaut if abs(np.dot(choisi, sens_defaut)) > 0.99 else choisi
+    def envelopper(self,label,epaisseur=19,texture="blanc",sens=SENS_LONGUEUR) : # cree une (ou plusieurs) planche sur la bordure interne de la zone
 
         facesconcerne=[face for face in self.listface if face.label==label]
 
@@ -367,9 +405,9 @@ class Zone: # l'objet zone défini un volume et des caractéristiques supplémen
                 v = z1.normala  # Un vecteur perpendiculaire
             else:  # Sinon, essaye avec (1,0,0)
                 v = z1.normalv
-            sens = np.cross(normale,v)
-            sens = sens /np.linalg.norm(sens)
-            z1.sens_fibres= sens
+            sens_defaut = np.cross(normale,v)
+            sens_defaut = sens_defaut /np.linalg.norm(sens_defaut)
+            z1.sens_fibres= z1.sens_fibres_voulu(normale, sens_defaut, sens)
             z1.epaisseur=epaisseur
             z1.type="enveloppe_"+label
             z1.face_usine=z1.listface[-1]
@@ -481,8 +519,9 @@ class Zone: # l'objet zone défini un volume et des caractéristiques supplémen
             # Orientation des fibres
             normale = z_planche.plan[:3]
             v_ref = z_planche.normala if abs(np.dot(normale, z_planche.normala)) < 0.99 else z_planche.normalv
-            sens = np.cross(normale, v_ref)
-            z_planche.sens_fibres = sens / np.linalg.norm(sens)
+            sens_defaut = np.cross(normale, v_ref)
+            sens_defaut = sens_defaut / np.linalg.norm(sens_defaut)
+            z_planche.sens_fibres = z_planche.sens_fibres_voulu(normale, sens_defaut)
 
             # Face d'usinage
             try:

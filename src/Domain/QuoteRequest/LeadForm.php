@@ -8,6 +8,17 @@ use App\Domain\Shared\DomainException;
 
 final class LeadForm
 {
+    public const ADDRESS_MAX_LENGTH = 300;
+
+    public static function addresses(array $form): array
+    {
+        $fields = self::fields($form, [], ['installation_address' => self::ADDRESS_MAX_LENGTH, 'customer_address' => self::ADDRESS_MAX_LENGTH]);
+        return [
+            'installation_address' => $fields['installation_address'],
+            'customer_address' => $fields['customer_address'] !== '' ? $fields['customer_address'] : $fields['installation_address'],
+        ];
+    }
+
     public static function fields(array $form, array $required, array $optional = []): array
     {
         $fields = [];

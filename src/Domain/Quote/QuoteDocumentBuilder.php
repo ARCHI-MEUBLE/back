@@ -34,6 +34,8 @@ final class QuoteDocumentBuilder
                 'name' => trim($request['first_name'] . ' ' . $request['last_name']),
                 'email' => (string) $request['email'],
                 'phone' => (string) ($request['phone'] ?? ''),
+                'address' => (string) ($request['customer_address'] ?? ''),
+                'installation_address' => (string) ($request['installation_address'] ?? ''),
             ],
             'nature' => $draft['installation'] ? 'Fabrication et livraison d\'un meuble sur mesure, pose et montage' : 'Fabrication et livraison d\'un meuble sur mesure',
             'lines' => $lines,
