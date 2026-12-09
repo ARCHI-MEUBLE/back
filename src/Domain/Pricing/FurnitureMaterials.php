@@ -23,7 +23,7 @@ final class FurnitureMaterials
 
     public function facade(array $zone, string $part): float
     {
-        $color = is_array($zone['zoneColor'] ?? null) ? MaterialPrices::colorId($zone['zoneColor']['colorId'] ?? null) : null;
+        $color = is_array($zone['zoneColor'] ?? null) ? ColorIds::from($zone['zoneColor']['colorId'] ?? null) : null;
         if ($color !== null && is_numeric($this->colors[$color] ?? null)) {
             return (float) $this->colors[$color];
         }

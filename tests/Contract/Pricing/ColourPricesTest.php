@@ -8,7 +8,8 @@ use Tests\Support\ContractTestCase;
 
 final class ColourPricesTest extends ContractTestCase
 {
-    private const SAMPLES = '/backend/api/admin/samples.php';
+    use ColourFixtures;
+
     private const MATERIALS = '/backend/api/admin/material-prices.php';
 
     public function testEachColourCanHaveItsOwnPricePerSquareMetre(): void
@@ -63,12 +64,41 @@ final class ColourPricesTest extends ContractTestCase
         }
     }
 
-    private function createColour(int $typeId, string $hex): int
+    public function testASingleColourAvailableForBacksCanBeTheDefaultBack(): void
     {
-        $created = $this->admin()->post(self::SAMPLES, ['action' => 'create_color', 'type_id' => $typeId, 'name' => 'Teinte ' . $hex, 'hex' => $hex]);
-        $id = (int) ($created->data()['id'] ?? 0);
-        self::assertGreaterThan(0, $id, $created->body);
-        return $id;
+        $admin = $this->admin();
+        $type = $admin->get(self::SAMPLES)->data()['data'][0];
+        $first = $this->createColour($type['id'], '#111111');
+        $second = $this->createColour($type['id'], '#222222');
+        $flags = function (int $id) use ($admin): array {
+            foreach ($admin->get(self::SAMPLES)->data()['data'] as $t) {
+                foreach ($t['colors'] as $c) {
+                    if ($c['id'] === $id) {
+                        return [$c['back_allowed'], $c['back_default']];
+                    }
+                }
+            }
+            return [];
+        };
+
+        try {
+            $admin->post(self::SAMPLES, ['action' => 'update_color', 'id' => $first, 'back_default' => true]);
+            self::assertSame([true, true], $flags($first));
+
+            $admin->post(self::SAMPLES, ['action' => 'update_color', 'id' => $second, 'back_default' => true]);
+            self::assertSame([true, false], $flags($first));
+            self::assertSame([true, true], $flags($second));
+
+            $admin->post(self::SAMPLES, ['action' => 'update_color', 'id' => $second, 'back_allowed' => false]);
+            self::assertSame([false, false], $flags($second));
+
+            $refused = $admin->post(self::SAMPLES, ['action' => 'update_color', 'id' => $second, 'back_default' => true]);
+            self::assertSame(400, $refused->status, $refused->body);
+            self::assertSame([false, false], $flags($second));
+        } finally {
+            $admin->post(self::SAMPLES, ['action' => 'delete_color', 'id' => $first]);
+            $admin->post(self::SAMPLES, ['action' => 'delete_color', 'id' => $second]);
+        }
     }
 
     private function estimate(int $colorId): int
