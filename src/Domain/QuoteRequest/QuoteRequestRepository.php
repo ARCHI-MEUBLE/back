@@ -12,20 +12,21 @@ final class QuoteRequestRepository
 
     public function __construct(private readonly Connection $db) {}
 
-    public function create(string $firstName, string $lastName, string $email, string $phone, string $description): int
+    public function create(array $fields): int
     {
         return $this->db->insertReturningId(
-            "INSERT INTO quote_requests (first_name, last_name, email, phone, description, status, source) VALUES (?, ?, ?, ?, ?, 'new', 'form') RETURNING id",
-            [$firstName, $lastName, $email, $phone, $description],
+            "INSERT INTO quote_requests (first_name, last_name, email, phone, description, installation_address, customer_address, status, source)
+             VALUES (?, ?, ?, ?, ?, ?, ?, 'new', 'form') RETURNING id",
+            [$fields['first_name'], $fields['last_name'], $fields['email'], $fields['phone'], $fields['description'], $fields['installation_address'], $fields['customer_address']],
         );
     }
 
     public function createFromConfigurator(array $contact, string $shareCode, ?float $estimate): int
     {
         return $this->db->insertReturningId(
-            "INSERT INTO quote_requests (first_name, last_name, email, phone, description, status, source, share_code, estimated_price)
-             VALUES (?, ?, ?, ?, ?, 'new', 'configurator', ?, ?) RETURNING id",
-            [$contact['first_name'], $contact['last_name'], $contact['email'], $contact['phone'], $contact['message'], $shareCode, $estimate],
+            "INSERT INTO quote_requests (first_name, last_name, email, phone, description, installation_address, customer_address, status, source, share_code, estimated_price)
+             VALUES (?, ?, ?, ?, ?, ?, ?, 'new', 'configurator', ?, ?) RETURNING id",
+            [$contact['first_name'], $contact['last_name'], $contact['email'], $contact['phone'], $contact['message'], $contact['installation_address'], $contact['customer_address'], $shareCode, $estimate],
         );
     }
 

@@ -25,7 +25,7 @@ from lib.geometry_utils import (
 from lib.materials import Texture, load_textures_dict, sectionner_par_texture as _sectionner_par_texture
 # modèle géométrique : Alesage, Face, Zone (voir lib/geometry_model.py)
 import lib.geometry_model as _geometry_model
-from lib.geometry_model import Alesage, Face, Zone
+from lib.geometry_model import Alesage, Face, Zone, SENS_VERTICAL, SENS_HORIZONTAL
 # fabriques de zones de base + parsing de la chaîne (voir lib/module_factories.py)
 from lib.module_factories import M0, M1, M2, M3, M4, M5, retirer_espaces, subsequence
 # pont d'ID frontend <-> backend pour la suppression de panneaux (voir lib/panel_mapping.py)
@@ -268,7 +268,7 @@ def porte_coulissante(zone, textures, handle_type):
         morceau = tranche(bloc, depuis_droite, depuis_droite + largeur_vantail, largeur)
         recul = COULISSANTE_RETRAIT_MM if voie_avant else COULISSANTE_RETRAIT_MM + epaisseur + COULISSANTE_ECART_VOIES_MM
         _, morceau = morceau.envelopper(label="a", epaisseur=recul)
-        planches, _ = morceau.envelopper(label="a", epaisseur=epaisseur, texture=textures["porte"])
+        planches, _ = morceau.envelopper(label="a", epaisseur=epaisseur, texture=textures["porte"], sens=SENS_VERTICAL)
         vantail = planches[0]
         _, vantail = vantail.envelopper(label="h", epaisseur=COULISSANTE_JEU_MM)
         _, vantail = vantail.envelopper(label="b", epaisseur=COULISSANTE_JEU_MM)
@@ -632,7 +632,7 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
             char=sequence[i]
             if char=="2" :
                 handle_type, i = check_handle(i)
-                planches,zone=zone.envelopper(label="a",epaisseur=textures["porte"].epaisseur+0.1,texture=textures["porte"])
+                planches,zone=zone.envelopper(label="a",epaisseur=textures["porte"].epaisseur+0.1,texture=textures["porte"],sens=SENS_VERTICAL)
                 planche=planches[0]
                 _,planche=planche.envelopper(label="g",epaisseur=3)
                 _,planche=planche.envelopper(label="d",epaisseur=3)
@@ -660,7 +660,7 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
                 Listplanches.append(planchedroite)
             elif char=="g" or char=="d":
                 handle_type, i = check_handle(i)
-                planches,zone=zone.envelopper(label="a",epaisseur=textures["porte"].epaisseur+0.1,texture=textures["porte"])
+                planches,zone=zone.envelopper(label="a",epaisseur=textures["porte"].epaisseur+0.1,texture=textures["porte"],sens=SENS_VERTICAL)
                 planche=planches[0]
                 _,planche=planche.envelopper(label="g",epaisseur=3)
                 _,planche=planche.envelopper(label="d",epaisseur=3)
@@ -677,7 +677,7 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
                 Listplanches.append(planche)
             elif char=="m": # MIROIR
                 handle_type, i = check_handle(i)
-                planches,zone=zone.envelopper(label="a",epaisseur=textures["porte"].epaisseur+0.1,texture=textures["porte"])
+                planches,zone=zone.envelopper(label="a",epaisseur=textures["porte"].epaisseur+0.1,texture=textures["porte"],sens=SENS_VERTICAL)
                 planche=planches[0]
                 _,planche=planche.envelopper(label="g",epaisseur=3)
                 _,planche=planche.envelopper(label="d",epaisseur=3)
@@ -689,7 +689,7 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
                 planche.face_usine=[face for face in planche.listface if face.label=="f"][0]
                 Listplanches.append(planche)
             elif char=="o": # PUSH TO OPEN
-                planches,zone=zone.envelopper(label="a",epaisseur=textures["porte"].epaisseur+0.1,texture=textures["porte"])
+                planches,zone=zone.envelopper(label="a",epaisseur=textures["porte"].epaisseur+0.1,texture=textures["porte"],sens=SENS_VERTICAL)
                 planche=planches[0]
                 _,planche=planche.envelopper(label="g",epaisseur=3)
                 _,planche=planche.envelopper(label="d",epaisseur=3)
@@ -709,7 +709,7 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
                 i=i-1
                 char=sequence[i]
                 
-                planches,zone=zone.envelopper(label="a",epaisseur=19.1,texture=textures["porte"])
+                planches,zone=zone.envelopper(label="a",epaisseur=19.1,texture=textures["porte"],sens=SENS_VERTICAL)
                 planche=planches[0]
                 _,planche=planche.envelopper(label="g",epaisseur=3)
                 _,planche=planche.envelopper(label="d",epaisseur=3)
@@ -864,7 +864,7 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
             planches,zone=zone.envelopper(label="b",epaisseur=3)
             planches,zone=zone.envelopper(label="f",epaisseur=19)
 
-            planches,zone=zone.envelopper(label="a",epaisseur=textures["tiroir"].epaisseur,texture=textures["tiroir"])
+            planches,zone=zone.envelopper(label="a",epaisseur=textures["tiroir"].epaisseur,texture=textures["tiroir"],sens=SENS_HORIZONTAL)
             planche=planches[0]
             planche.bloc=bloc_name
             planche.handle_type = handle_type
