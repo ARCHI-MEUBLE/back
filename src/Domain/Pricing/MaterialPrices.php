@@ -68,7 +68,7 @@ final class MaterialPrices
         foreach (self::PARTS as $part) {
             $parts[$part] = $multi ? ($this->colorPrice(ColorIds::forPart($config, $part), $default) ?? $main) : $main;
         }
-        $parts['worktop'] = $this->colorPrice(self::partColor($config, 'worktop'), $default) ?? $parts['structure'];
+        $parts['worktop'] = $this->colorPrice(ColorIds::forPart($config, 'worktop'), $default) ?? $parts['structure'];
         $colors = array_map(static fn(?float $price): float => $price ?? $default, $this->colors);
         return new FurnitureMaterials($parts, $colors);
     }

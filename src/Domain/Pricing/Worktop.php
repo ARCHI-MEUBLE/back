@@ -20,6 +20,6 @@ final class Worktop
 
     public static function settings(FurniturePricingGrid $grid): array
     {
-        return ['default_color_id' => MaterialPrices::colorId((int) $grid->get('worktop', 'default', 'color_id'))];
+        return ['default_color_id' => ColorIds::from((int) $grid->get('worktop', 'default', 'color_id'))];
     }
 }
