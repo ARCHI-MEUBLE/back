@@ -40,7 +40,7 @@ final class ConfigurationRequestService
         $id = $this->requests->createFromConfigurator($contact, $share['code'], $price);
         $name = trim($contact['first_name'] . ' ' . $contact['last_name']);
         $this->notifications->notifyAllAdmins('new_quote_request', "Demande de devis de {$name} depuis le configurateur", $id);
-        $request = ['name' => $name, 'email' => $contact['email'], 'phone' => $contact['phone'], 'message' => $contact['message'], 'price' => $price, 'admin_url' => $this->quoteMail->adminRequestUrl($id)];
+        $request = ['name' => $name, 'price' => $price, 'admin_url' => $this->quoteMail->adminRequestUrl($id)] + $contact;
         if (!$this->mail->sendConfigurationRequest($request, $share)) {
             error_log("Configuration request {$id}: admin e-mail not sent, the request stays in the admin");
         }
@@ -71,7 +71,7 @@ final class ConfigurationRequestService
         if ($fields['phone'] !== '' && preg_match('/^[0-9+().\s-]{6,30}$/', $fields['phone']) !== 1) {
             throw new DomainException('Numéro de téléphone invalide');
         }
-        return ['first_name' => $first, 'last_name' => $last, 'email' => $email, 'phone' => $fields['phone'], 'message' => $fields['message']];
+        return ['first_name' => $first, 'last_name' => $last, 'email' => $email, 'phone' => $fields['phone'], 'message' => $fields['message']] + LeadForm::addresses($form);
     }
 
     private function estimate(array $configData): ?float

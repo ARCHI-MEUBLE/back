@@ -80,12 +80,12 @@ final class EmailGateway
         return $this->mailer->send($to, $subject, $html, $attachments);
     }
 
-    public function sendNewQuoteRequestNotification(string $firstName, string $lastName, string $email, string $phone, string $description, int $fileCount): void
+    public function sendNewQuoteRequestNotification(array $request, int $fileCount): void
     {
         $this->mailer->send(
             $this->mail->adminEmail,
-            QuoteRequestNotificationEmail::subject($firstName, $lastName),
-            QuoteRequestNotificationEmail::html(Html::e($firstName), Html::e($lastName), Html::e($email), Html::e($phone), Html::e($description), $fileCount, Html::e($this->dashboardUrl())),
+            QuoteRequestNotificationEmail::subject((string) $request['first_name'], (string) $request['last_name']),
+            QuoteRequestNotificationEmail::html(Html::escapeAll($request), $fileCount, Html::e($this->dashboardUrl())),
         );
     }
 

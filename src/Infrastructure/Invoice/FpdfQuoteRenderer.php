@@ -63,14 +63,18 @@ final class FpdfQuoteRenderer implements QuoteRenderer
         $pdf->SetFont('Helvetica', 'B', 8.5);
         $pdf->Cell(88, 5, 'CLIENT', 'B', 1);
         $pdf->SetFont('Helvetica', '', 9);
-        foreach ([$customer['name'], $customer['email'], $customer['phone']] as $line) {
-            if (trim((string) $line) !== '') {
-                $pdf->Cell(88, 4.5, InvoicePdf::latin((string) $line), 0, 1);
+        foreach ([$customer['name'], $customer['address'] ?? '', $customer['email'], $customer['phone']] as $line) {
+            foreach (trim((string) $line) !== '' ? $pdf->wrap(trim((string) $line), 88) : [] as $part) {
+                $pdf->Cell(88, 4.5, $part, 0, 1);
             }
         }
         $pdf->Ln(3);
         $pdf->SetFont('Helvetica', '', 8.5);
         $pdf->Cell(180, 5, InvoicePdf::latin('Objet : ' . $document['nature']), 0, 1);
+        $place = trim((string) ($customer['installation_address'] ?? ''));
+        if ($place !== '' && $place !== trim((string) ($customer['address'] ?? ''))) {
+            $pdf->paragraph('Lieu de pose : ' . $place, 5);
+        }
         if (trim((string) ($document['message'] ?? '')) !== '') {
             $pdf->SetFont('Helvetica', 'I', 8.5);
             $pdf->paragraph((string) $document['message'], 4.2);
