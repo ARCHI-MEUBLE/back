@@ -19,25 +19,29 @@ final class FurnitureInstallationPricingTest extends TestCase
         $without = $calculator->estimate(self::config(1700, 600, 450, self::leaf('door')));
         $with = $calculator->estimate(self::config(1700, 600, 450, self::leaf('door'), [], self::CHOSEN));
 
-        self::assertSame(90, $without['installation']);
-        self::assertSame(90, $with['installation']);
+        self::assertSame(100, $without['installation']);
+        self::assertSame(100, $with['installation']);
         self::assertSame(['workshop', 'panels', 'fronts', 'hardware'], array_column($without['lines'], 'key'));
         self::assertSame(['workshop', 'panels', 'fronts', 'hardware', 'installation'], array_column($with['lines'], 'key'));
-        self::assertSame(90, self::line($with, 'installation'));
-        self::assertSame($without['price'] + 90, $with['price']);
+        self::assertSame(100, self::line($with, 'installation'));
+        self::assertSame($without['price'] + 100, $with['price']);
         self::assertSame($without['delivery'], $with['delivery']);
         self::assertEqualsWithDelta($with['price'], array_sum(array_column($with['lines'], 'amount')), 10);
     }
 
-    public function testInstallationFollowsTheSizeOfTheFurnitureAndTheGrid(): void
+    public function testInstallationIsAPercentageOfTheFurniturePriceSetInTheGrid(): void
     {
-        self::assertSame(286, (new FurniturePriceCalculator())->estimate(self::config(2600, 2200, 600, self::leaf(), [], self::CHOSEN))['installation']);
+        $default = (new FurniturePriceCalculator())->estimate(self::config(2600, 2200, 600, self::leaf(), [], self::CHOSEN));
+        self::assertSame(140, $default['installation']);
+        self::assertSame(1560, $default['price']);
 
-        $calculator = FurniturePriceCalculator::fromConfigRows([
-            self::grid('installation', 'furniture', 'price_per_m2', 100),
-            self::grid('installation', 'furniture', 'minimum', 0),
-        ]);
-        self::assertSame(102, self::line($calculator->estimate(self::config(1700, 600, 450, self::leaf(), [], self::CHOSEN)), 'installation'));
+        $quarter = FurniturePriceCalculator::fromConfigRows([self::grid('installation', 'furniture', 'percent', 25)]);
+        self::assertSame(210, self::line($quarter->estimate(self::config(1700, 600, 450, self::leaf(), [], self::CHOSEN)), 'installation'));
+
+        $free = FurniturePriceCalculator::fromConfigRows([self::grid('installation', 'furniture', 'percent', 0)]);
+        $estimate = $free->estimate(self::config(1700, 600, 450, self::leaf(), [], self::CHOSEN));
+        self::assertSame(0, $estimate['installation']);
+        self::assertNotContains('installation', array_column($estimate['lines'], 'key'));
     }
 
     public function testOnlyAnExplicitChoiceAddsTheInstallation(): void

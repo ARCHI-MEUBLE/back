@@ -52,8 +52,9 @@ final class InstallationTest extends ContractTestCase
             $this->admin()->get('/backend/api/pricing-config/index.php')->data()['data'],
         );
 
-        self::assertContains('installation.furniture.price_per_m2', $keys);
-        self::assertContains('installation.furniture.minimum', $keys);
+        self::assertContains('installation.furniture.percent', $keys);
+        self::assertNotContains('installation.furniture.price_per_m2', $keys);
+        self::assertNotContains('installation.furniture.minimum', $keys);
         self::assertContains('uncertainty.installation.relative', $keys);
     }
 

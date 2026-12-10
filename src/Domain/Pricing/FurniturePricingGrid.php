@@ -62,7 +62,7 @@ final class FurniturePricingGrid
             'furniture' => ['price_per_m2' => 45, 'minimum' => 0],
             'parcel' => ['flat' => 0, 'free_from' => 0],
         ],
-        'installation' => ['furniture' => ['price_per_m2' => 50, 'minimum' => 90]],
+        'installation' => ['furniture' => ['percent' => 10]],
         'rounding' => ['price' => ['step' => 10]],
         'payment' => ['deposit' => ['default_percent' => 30]],
         'uncertainty' => [

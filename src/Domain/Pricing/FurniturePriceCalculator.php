@@ -70,14 +70,20 @@ final class FurniturePriceCalculator
         $lines->base(is_string($socle) ? $socle : 'none', $width, WoodBase::height($styling['socleHeight'] ?? $config['socleHeight'] ?? null));
 
         $services = new ShippingCalculator($this->grid);
-        $installation = $services->installation($width, $height);
+        $installation = $this->round($services->installation($this->furnitureAmount($lines)));
         if (($features['installation'] ?? false) === true) {
             $lines->add('installation', $installation);
         }
         return $this->summary($lines) + [
             'delivery' => (int) round($services->furniture($width, $height)),
-            'installation' => (int) round($installation),
+            'installation' => $installation,
         ];
+    }
+
+    private function furnitureAmount(FurnitureCostLines $lines): float
+    {
+        $keys = array_diff(array_keys(self::LINE_LABELS), self::OPTIONAL_LINES);
+        return array_sum(array_map(static fn(string $key): float => $lines->amount($key), $keys));
     }
 
     private function summary(FurnitureCostLines $lines): array

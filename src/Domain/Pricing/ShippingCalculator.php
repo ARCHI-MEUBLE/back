@@ -15,10 +15,9 @@ final class ShippingCalculator
         return round(max(0.0, $amount), 2);
     }
 
-    public function installation(float $widthMm, float $heightMm): float
+    public function installation(float $furniturePrice): float
     {
-        $surface = max(0.0, $widthMm) / 1000 * max(0.0, $heightMm) / 1000;
-        $amount = max($this->grid->get('installation', 'furniture', 'minimum'), $surface * $this->grid->get('installation', 'furniture', 'price_per_m2'));
+        $amount = max(0.0, $furniturePrice) * $this->grid->get('installation', 'furniture', 'percent') / 100;
         return round(max(0.0, $amount), 2);
     }
 
