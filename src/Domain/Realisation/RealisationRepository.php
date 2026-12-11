@@ -8,7 +8,7 @@ use App\Db\Connection;
 
 final class RealisationRepository
 {
-    private const UPDATABLE_COLUMNS = ['titre', 'description', 'image_url', 'date_projet', 'categorie', 'lieu', 'dimensions'];
+    private const UPDATABLE_COLUMNS = ['titre', 'description', 'image_url', 'date_projet', 'categorie', 'lieu', 'dimensions', 'materiaux', 'finition', 'poignees', 'amenagements', 'duree_fabrication'];
 
     public function __construct(private readonly Connection $db) {}
 
@@ -25,11 +25,13 @@ final class RealisationRepository
     public function create(array $data): int
     {
         return $this->db->insertReturningId(
-            'INSERT INTO realisations (titre, description, image_url, date_projet, categorie, lieu, dimensions)
-             VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id',
+            'INSERT INTO realisations (titre, description, image_url, date_projet, categorie, lieu, dimensions, materiaux, finition, poignees, amenagements, duree_fabrication)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id',
             [
                 $data['titre'], $data['description'] ?? null, $data['image_url'] ?? null, $data['date_projet'] ?? null,
                 $data['categorie'] ?? null, $data['lieu'] ?? null, $data['dimensions'] ?? null,
+                $data['materiaux'] ?? null, $data['finition'] ?? null, $data['poignees'] ?? null,
+                $data['amenagements'] ?? null, $data['duree_fabrication'] ?? null,
             ],
         );
     }
