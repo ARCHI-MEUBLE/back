@@ -19,8 +19,8 @@ final class FurniturePriceCalculator
     private const OPTIONAL_LINES = ['installation'];
 
     public const DIMENSION_LIMITS = [
-        'width' => ['label' => 'la largeur', 'min' => 300, 'max' => 5000],
-        'height' => ['label' => 'la hauteur', 'min' => 300, 'max' => 2200],
+        'width' => ['label' => 'la largeur', 'min' => 300, 'max' => 6000],
+        'height' => ['label' => 'la hauteur', 'min' => 300, 'max' => 2500],
         'depth' => ['label' => 'la profondeur', 'min' => 200, 'max' => 800],
     ];
 
