@@ -101,8 +101,8 @@ final class FurniturePriceCalculatorTest extends TestCase
     public static function invalidDimensions(): array
     {
         return [
-            'too narrow' => [299, 800, 400], 'too wide' => [5001, 800, 400], 'too low' => [1500, 299, 400],
-            'too high' => [1500, 2201, 400], 'too shallow' => [1500, 800, 199], 'too deep' => [1500, 800, 801],
+            'too narrow' => [299, 800, 400], 'too wide' => [6001, 800, 400], 'too low' => [1500, 299, 400],
+            'too high' => [1500, 2501, 400], 'too shallow' => [1500, 800, 199], 'too deep' => [1500, 800, 801],
         ];
     }
 
@@ -117,7 +117,7 @@ final class FurniturePriceCalculatorTest extends TestCase
     public function testConfiguratorLimitsThemselvesAreAccepted(): void
     {
         self::assertGreaterThan(0, (new FurniturePriceCalculator())->estimate(self::config(300, 300, 200, self::leaf()))['price']);
-        self::assertGreaterThan(0, (new FurniturePriceCalculator())->estimate(self::config(5000, 2200, 800, self::leaf()))['price']);
+        self::assertGreaterThan(0, (new FurniturePriceCalculator())->estimate(self::config(6000, 2500, 800, self::leaf()))['price']);
     }
 
     public function testOverlyDeepZoneTreesAreRejected(): void
