@@ -5,14 +5,19 @@
             "realisations": {
                 "list": {
                     "object": {
+                        "amenagements": "null",
                         "categorie": "string",
                         "created_at": "string",
                         "date_projet": "string",
                         "description": "string",
                         "dimensions": "string",
+                        "duree_fabrication": "null",
+                        "finition": "null",
                         "id": "number",
                         "image_url": "string",
                         "lieu": "string",
+                        "materiaux": "null",
+                        "poignees": "null",
                         "titre": "string"
                     }
                 }
