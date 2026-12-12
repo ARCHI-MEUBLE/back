@@ -86,17 +86,4 @@ final class ConfigurationRequestService
             return null;
         }
     }
-
-    private function estimate(array $configData): ?float
-    {
-        if (!FurniturePricing::canEstimate($configData)) {
-            return null;
-        }
-        try {
-            return (float) $this->pricing->estimate($configData)['price'];
-        } catch (Throwable $e) {
-            error_log('Configuration request: price estimate failed: ' . $e->getMessage());
-            return null;
-        }
-    }
 }
