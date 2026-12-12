@@ -29,7 +29,7 @@ final class AdminAuthService
         $admin = $this->admins->verifyCredentials($email, $password);
         if ($admin === null) {
             $this->rateLimiter->hit($ip, 'admin_login_ip', false, 5, 60);
-            $this->rateLimiter->hit($accountKey, 'admin_login_account', false, 3, 120);
+            $this->rateLimiter->hit($accountKey, 'admin_login_account', false, 3, 60);
             throw new UnauthorizedException('Identifiants invalides');
         }
         $this->rateLimiter->resetAttempts($ip, 'admin_login_ip');
