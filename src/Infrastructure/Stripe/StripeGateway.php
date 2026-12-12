@@ -6,8 +6,11 @@ namespace App\Infrastructure\Stripe;
 
 use App\Config\StripeSettings;
 use App\Domain\Shared\DomainException;
+use App\Domain\Shared\NotFoundException;
+use Stripe\Checkout\Session;
 use Stripe\Customer;
 use Stripe\Event;
+use Stripe\Exception\InvalidRequestException;
 use Stripe\PaymentIntent;
 use Stripe\Stripe;
 use Stripe\Webhook;
@@ -26,6 +29,47 @@ final class StripeGateway
     {
         $this->ensureConfigured();
         return PaymentIntent::create($params);
+    }
+
+    public function succeededIntentsForOrder(int $orderId): array
+    {
+        $this->ensureConfigured();
+        $intents = [];
+        foreach (PaymentIntent::search(['query' => "status:'succeeded' AND metadata['order_id']:'{$orderId}'", 'limit' => 20])->data as $intent) {
+            $intents[] = $intent;
+        }
+        return $intents;
+    }
+
+    public function createCheckoutSession(array $params): Session
+    {
+        $this->ensureConfigured();
+        return Session::create($params);
+    }
+
+    public function retrieveCheckoutSession(string $id): Session
+    {
+        if (preg_match('/^cs_(test|live)_[A-Za-z0-9]+$/', $id) !== 1) {
+            throw new DomainException('Session de paiement invalide');
+        }
+        $this->ensureConfigured();
+        try {
+            return Session::retrieve(['id' => $id, 'expand' => ['payment_intent']]);
+        } catch (InvalidRequestException $e) {
+            throw new NotFoundException('Session de paiement introuvable', $e);
+        }
+    }
+
+    public function paidIntentOf(Session $session): ?PaymentIntent
+    {
+        if ($session->payment_status !== 'paid') {
+            return null;
+        }
+        $intent = $session->payment_intent;
+        if (is_string($intent) && $intent !== '') {
+            $intent = $this->retrievePaymentIntent($intent);
+        }
+        return $intent instanceof PaymentIntent && $intent->status === 'succeeded' ? $intent : null;
     }
 
     public function createCustomer(array $params): Customer

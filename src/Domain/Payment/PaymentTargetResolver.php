@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Domain\Payment;
 
-use App\Db\Connection;
-
 final class PaymentTargetResolver
 {
     public const COLUMNS = [
@@ -14,14 +12,12 @@ final class PaymentTargetResolver
         'balance' => ['balance_stripe_intent_id', 'balance_payment_status'],
     ];
 
-    public function __construct(private readonly Connection $db) {}
-
     public static function validType(mixed $type): ?string
     {
         return is_string($type) && isset(self::COLUMNS[$type]) ? $type : null;
     }
 
-    public function typeFor(array $order, ?string $requestedType, ?int $amountCents): ?string
+    public static function typeFor(array $order, ?string $requestedType): ?string
     {
         if (in_array($order['payment_status'] ?? null, ['paid', 'refunded'], true) || ($order['status'] ?? null) === 'cancelled') {
             return null;
@@ -31,33 +27,10 @@ final class PaymentTargetResolver
             if (($order[self::COLUMNS[$type][1]] ?? null) === 'paid' || ($type === 'balance' && ($order['deposit_payment_status'] ?? null) !== 'paid')) {
                 continue;
             }
-            $due = PaymentAmountPolicy::cents(PaymentAmountPolicy::dueAmount($order, $type));
-            if ($due > 0 && ($amountCents === null || $amountCents === $due)) {
+            if (PaymentAmountPolicy::cents(PaymentAmountPolicy::dueAmount($order, $type)) > 0) {
                 return $type;
             }
         }
         return null;
-    }
-
-    public function findByAmount(int $customerId, int $amountCents): ?array
-    {
-        $orders = $this->db->query(
-            "SELECT * FROM orders WHERE customer_id = ? AND COALESCE(payment_status, 'pending') NOT IN ('paid', 'refunded') AND COALESCE(status, '') <> 'cancelled'
-             ORDER BY created_at DESC, id DESC LIMIT 20",
-            [$customerId],
-        );
-        foreach ($orders as $order) {
-            $type = $this->typeFor($order, null, $amountCents);
-            if ($type !== null) {
-                return [$order, $type];
-            }
-        }
-        return null;
-    }
-
-    public function bind(int $orderId, string $type, string $intentId): void
-    {
-        [$column, $statusColumn] = self::COLUMNS[$type];
-        $this->db->execute("UPDATE orders SET {$column} = ?, {$statusColumn} = 'pending', updated_at = CURRENT_TIMESTAMP WHERE id = ?", [$intentId, $orderId]);
     }
 }

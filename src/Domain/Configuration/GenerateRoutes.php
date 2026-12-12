@@ -18,7 +18,7 @@ final class GenerateRoutes
 {
     private const MIN_DIMENSION_MM = 100;
     private const MAX_DIMENSION_MM = 6000;
-    private const PROMPT_PATTERN = '/^M[1-5]\(\d+,\d+,\d+(,\d+)?\)[A-Za-z0-9\(\),\[\]]+$/';
+    private const PROMPT_PATTERN = '/^M[1-5]\(\d+,\d+,\d+(,\d+)?\)[A-Za-z0-9\(\),\[\]\-]+$/';
 
     public const MAX_PROMPT_LENGTH = 4000;
 

@@ -25,7 +25,7 @@ from lib.geometry_utils import (
 from lib.materials import Texture, load_textures_dict, sectionner_par_texture as _sectionner_par_texture
 # modèle géométrique : Alesage, Face, Zone (voir lib/geometry_model.py)
 import lib.geometry_model as _geometry_model
-from lib.geometry_model import Alesage, Face, Zone
+from lib.geometry_model import Alesage, Face, Zone, SENS_VERTICAL, SENS_HORIZONTAL
 # fabriques de zones de base + parsing de la chaîne (voir lib/module_factories.py)
 from lib.module_factories import M0, M1, M2, M3, M4, M5, retirer_espaces, subsequence
 # pont d'ID frontend <-> backend pour la suppression de panneaux (voir lib/panel_mapping.py)
@@ -37,6 +37,94 @@ import os
 
 def sectionner_par_texture(planches):
     return _sectionner_par_texture(planches, textures_dict)
+
+def etendre_face_avant(zone, decalage_mm):
+    """Avance la face "a" (avant) d'une zone de decalage_mm au-delà de sa position actuelle, sans
+    toucher au reste (fond "f" et côtés g/d/h/b fixes) : sert à faire déborder une niche au-delà
+    de la façade du meuble (voir char=="n"), ce que clip()/envelopper() ne savent pas faire seuls
+    (ils ne font que rogner une zone existante, jamais créer de volume au-delà de ses bornes).
+
+    On ne déplace que les 4 points de la face "a" (translatés le long de normala, dans le sens qui
+    les éloigne de "f" -- mesuré, pas supposé fixe), et on répercute ce changement sur les faces
+    g/d/h/b qui partagent ces mêmes points (topologie en boîte : chaque face latérale a exactement
+    2 sommets communs avec "a"). "f" n'est pas touchée : elle ne bouge pas.
+    """
+    zone2 = deepcopy(zone)
+    face_a = [f for f in zone2.listface if f.label == "a"][0]
+    face_f = [f for f in zone2.listface if f.label == "f"][0]
+    old_a_idx = list(face_a.contour)
+    old_a_pts = zone2.points[old_a_idx]
+    a_proj = float(np.mean(old_a_pts @ zone2.normala))
+    f_proj = float(np.mean(zone2.points[face_f.contour] @ zone2.normala))
+    sens = 1.0 if a_proj > f_proj else -1.0
+    new_pts = old_a_pts + sens * decalage_mm * zone2.normala
+
+    base_n = len(zone2.points)
+    zone2.points = np.vstack([zone2.points, new_pts])
+    idx_map = {old_i: base_n + k for k, old_i in enumerate(old_a_idx)}
+
+    face_a.contour = np.array([idx_map[i] for i in old_a_idx])
+    face_a.equation = plane_equation(zone2.points[face_a.contour[0]], zone2.points[face_a.contour[1]], zone2.points[face_a.contour[2]])
+
+    for f in zone2.listface:
+        if f.label in ("g", "d", "h", "b"):
+            f.contour = np.array([idx_map.get(i, i) for i in f.contour])
+    return zone2
+
+def construire_bord_arrondi(v_outer, v_centre, a_avant, a_fond, h_bas, h_haut, largeur, profondeur_arrondi, normalv, normalh, normala, n_arc=16):
+    """Construit le solide d'un bord avant arrondi plein (voir char=="Z") : un bloc qui court sur
+    toute la hauteur, plein (largeur) à l'avant du meuble, dont le bord extérieur se rapproche
+    ensuite en courbe de la planche latérale qu'il recouvre pour arriver flush avec elle à l'arrière
+    (profondeur_arrondi = la portion de la profondeur, côté arrière, sur laquelle se fait cette
+    courbe ; le reste, côté avant, est un bloc droit plein). Construit en dehors du noyau Zone/Face/
+    clip() (qui ne sait faire que des faces planes) : même principe que le rail de penderie
+    (char=="D"), un maillage trimesh brut ajouté directement à Listplanches, jamais redécoupé ensuite.
+
+    v_outer : position (sur normalv) du bord extérieur du meuble à ce niveau (le côté qu'on arrondit).
+    v_centre : un point quelconque du côté "intérieur" du meuble (sert seulement à déterminer de quel
+    côté se trouve l'intérieur, pour le sens du rayon) -- le milieu du meuble convient.
+    a_avant/a_fond, h_bas/h_haut : étendue réelle de la zone sur la profondeur et la hauteur (mesurées
+    depuis les faces "a"/"f"/"h"/"b" existantes, pas supposées -- voir etendre_face_avant plus haut
+    pour pourquoi ça compte).
+    """
+    sign_v = 1.0 if v_centre > v_outer else -1.0
+    sign_a = 1.0 if a_avant > a_fond else -1.0
+    v_inner = v_outer + sign_v * largeur
+    a_courbe_start = a_fond + sign_a * profondeur_arrondi
+    centre_v, centre_a = v_inner, a_courbe_start
+
+    # Bord intérieur (flush, toute la profondeur) -> bord avant (plein) -> bord extérieur droit
+    # (plein, côté avant) -> courbe (quart d'ellipse, largeur x profondeur_arrondi) qui ramène au
+    # bord intérieur, flush, à l'arrière (referme le contour, pas besoin du dernier point de l'arc).
+    profil = [(v_inner, a_fond), (v_inner, a_avant), (v_outer, a_avant), (v_outer, a_courbe_start)]
+    for k in range(1, n_arc):
+        theta = np.pi + (np.pi / 2) * (k / n_arc)
+        u = largeur * np.cos(theta)
+        w = profondeur_arrondi * np.sin(theta)
+        profil.append((centre_v + sign_v * u, centre_a + sign_a * w))
+
+    def P(v, a, h):
+        return v * normalv + h * normalh + a * normala
+
+    bas = [P(v, a, h_bas) for v, a in profil]
+    haut = [P(v, a, h_haut) for v, a in profil]
+    n = len(profil)
+    points = np.array(bas + haut)
+
+    faces = []
+    for i in range(1, n - 1):
+        faces.append([0, i + 1, i])
+    for i in range(1, n - 1):
+        faces.append([n, n + i, n + i + 1])
+    for i in range(n):
+        j = (i + 1) % n
+        faces.append([i, j, n + j])
+        faces.append([i, n + j, n + i])
+
+    mesh = trimesh.Trimesh(vertices=points, faces=np.array(faces), process=False)
+    if mesh.volume < 0:
+        mesh.invert()
+    return mesh
 
 # %%
 #chargement des textures
@@ -65,6 +153,148 @@ CAISSON_LARGEUR_MAX_MM = 1000
 # Le fond n'est pas posé flush contre l'arrière du meuble : il glisse dans une rainure usinée
 # dans les plaques latérales, en retrait de cette distance (mm) par rapport au bord arrière réel.
 RAINURE_FOND_MM = 20
+
+# Porte coulissante (« Pc ») : 2 vantaux, 3 au-delà de COULISSANTE_3_VANTAUX_MM de largeur d'ouverture, qui glissent
+# sur un petit rail plastique noir à deux voies encastré dans une défonce du dessus et du dessous de l'ouverture.
+# Toujours à l'intérieur du meuble. Mêmes valeurs que le configurateur (front : src/lib/configurator/slidingDoor.ts)
+# et que le prix (back : src/Domain/Pricing/SlidingDoor.php) : les changer aux trois endroits.
+COULISSANTE_3_VANTAUX_MM = 1600
+COULISSANTE_RECOUVREMENT_MM = 30   # chevauchement de deux vantaux voisins
+COULISSANTE_RETRAIT_MM = 10        # recul de la voie avant par rapport au chant avant
+COULISSANTE_ECART_VOIES_MM = 4     # jeu entre les deux voies du rail
+COULISSANTE_PROFONDEUR_MM = 62     # profondeur prise à l'avant : ce qui est derrière recule d'autant
+COULISSANTE_DEFONCE_AVANT_MM = 8   # la défonce commence à 8 mm du chant avant...
+COULISSANTE_DEFONCE_LARGEUR_MM = 46  # ... et couvre les deux voies, 2 mm de marge de chaque côté
+COULISSANTE_DEFONCE_PROFONDEUR_MM = 8
+COULISSANTE_JEU_MM = 3             # jeu du vantail en haut et en bas (le rail dépasse de 2 mm)
+COULISSANTE_RAIL_VISIBLE_MM = 2
+
+
+def etendue(zone, direction):
+    # Minimum et maximum d'une zone le long d'une direction
+    points = zone.points[np.unique(np.hstack([face.contour for face in zone.listface]))]
+    scalaires = points @ direction
+    return np.min(scalaires), np.max(scalaires)
+
+
+def tranche(zone, debut, fin, total, direction="verticale"):
+    # Morceau [debut, fin] (mm depuis le minimum de la zone le long de la direction), sans planche
+    coupes = [c for c in (debut, fin) if 0.01 < c < total - 0.01]
+    if not coupes:
+        return zone
+    morceaux = zone.couper(mode="longueurs", longueurs=np.diff(np.array([0.0] + coupes)), dir=direction)
+    return morceaux[1] if debut > 0.01 else morceaux[0]
+
+
+def vantaux_coulissants(largeur):
+    # (début depuis le bord de l'ouverture, largeur, voie avant ?) de chaque vantail : même largeur pour tous,
+    # chevauchement entre voisins, voies alternées. Disposition symétrique : on peut compter depuis l'un ou l'autre bord.
+    nombre = 2 if largeur <= COULISSANTE_3_VANTAUX_MM else 3
+    largeur_vantail = (largeur + (nombre - 1) * COULISSANTE_RECOUVREMENT_MM) / nombre
+    return [(k * (largeur_vantail - COULISSANTE_RECOUVREMENT_MM), largeur_vantail, k % 2 == 0) for k in range(nombre)]
+
+
+# Défonces à poser sur les planches qui bordent une porte coulissante : (face d'origine de la planche, coins, profondeur).
+# Elles sont rattachées à la fin (voir poser_defonces), quand toutes les planches existent : une étagère n'est découpée
+# qu'en deux temps, et la face partagée avec l'ouverture appartient d'abord au reste de la zone.
+DEFONCES_EN_ATTENTE = []
+
+
+def ajouter_defonce(face_ouverture, bloc, debut_avant):
+    # Défonce du rail dans la planche qui borde l'ouverture (dessus ou dessous). Rien si aucune planche ne la borde.
+    cible = face_ouverture.remonter_facesupport().faceoppose
+    if cible is None:
+        return
+    v_min, v_max = etendue(bloc, bloc.normalv)
+    hauteur = np.mean(bloc.points[face_ouverture.contour] @ bloc.normalh)
+    a_min = debut_avant + COULISSANTE_DEFONCE_AVANT_MM
+    a_max = a_min + COULISSANTE_DEFONCE_LARGEUR_MM
+    coins = np.array([
+        v * bloc.normalv + hauteur * bloc.normalh + a * bloc.normala
+        for v, a in ((v_min, a_min), (v_max, a_min), (v_max, a_max), (v_min, a_max))
+    ])
+    DEFONCES_EN_ATTENTE.append((cible, coins, COULISSANTE_DEFONCE_PROFONDEUR_MM))
+
+
+def poser_defonces(planches):
+    # La face de planche qui descend de la face d'origine reçoit la défonce (même règle que la détection des contacts)
+    for cible, coins, profondeur in DEFONCES_EN_ATTENTE:
+        for planche in planches:
+            for face in planche.listface:
+                if not face.chant and face.remonter_facesupport() is cible:
+                    face.defonces.append({"points": coins, "profondeur": profondeur})
+
+
+def rail_visuel(bloc, en_haut, debut_avant):
+    # Rail noir pour le GLB seulement : les 2 mm qui dépassent de la défonce, sur toute la largeur de l'ouverture
+    v_min, v_max = etendue(bloc, bloc.normalv)
+    h_min, h_max = etendue(bloc, bloc.normalh)
+    h = h_max - COULISSANTE_RAIL_VISIBLE_MM / 2 if en_haut else h_min + COULISSANTE_RAIL_VISIBLE_MM / 2
+    a = debut_avant + COULISSANTE_DEFONCE_AVANT_MM + COULISSANTE_DEFONCE_LARGEUR_MM / 2
+    transformation = np.eye(4)
+    transformation[:3, :3] = np.column_stack((bloc.normalv, bloc.normalh, -bloc.normala))
+    transformation[:3, 3] = (v_min + v_max) / 2 * bloc.normalv + h * bloc.normalh + a * bloc.normala
+    boite = trimesh.creation.box(extents=[v_max - v_min, COULISSANTE_RAIL_VISIBLE_MM, COULISSANTE_DEFONCE_LARGEUR_MM], transform=transformation)
+    boite.visual = trimesh.visual.ColorVisuals(mesh=boite, vertex_colors=[20, 20, 20, 255])
+    rail = Zone(None, None, None, None, None, type="rail_coulissant_visual", mesh=boite)
+    rail.bloc = "rail_coulissant"
+    return rail
+
+
+def porte_coulissante(zone, textures, handle_type):
+    # Vantaux, défonces et rails d'une porte coulissante dans l'ouverture `zone` ; renvoie les éléments créés et la
+    # zone qui reste derrière la porte (étagères et cloisons s'y posent, en retrait de COULISSANTE_PROFONDEUR_MM)
+    blocs, reste = zone.envelopper(label="a", epaisseur=COULISSANTE_PROFONDEUR_MM)
+    bloc = blocs[0]
+    debut_avant, _ = etendue(bloc, bloc.normala)
+    v_min, v_max = etendue(bloc, bloc.normalv)
+    largeur = v_max - v_min
+    epaisseur = textures["porte"].epaisseur
+
+    # Dessus et dessous de l'ouverture repérés par leur position (les étiquettes h/b d'une face issue d'une division
+    # ne disent pas toujours de quel côté elle est)
+    h_min, h_max = etendue(bloc, bloc.normalh)
+    elements = []
+    for face in bloc.listface:
+        if abs(np.dot(face.equation[:3], bloc.normalh)) > 0.99:
+            en_haut = np.mean(bloc.points[face.contour] @ bloc.normalh) > (h_min + h_max) / 2
+            ajouter_defonce(face, bloc, debut_avant)
+            elements.append(rail_visuel(bloc, en_haut, debut_avant))
+
+    vantaux = vantaux_coulissants(largeur)
+    for k, (debut, largeur_vantail, voie_avant) in enumerate(vantaux):
+        # Comptés depuis la gauche comme dans le configurateur (normalv pointe vers la gauche, couper part de la droite)
+        depuis_droite = largeur - debut - largeur_vantail
+        morceau = tranche(bloc, depuis_droite, depuis_droite + largeur_vantail, largeur)
+        recul = COULISSANTE_RETRAIT_MM if voie_avant else COULISSANTE_RETRAIT_MM + epaisseur + COULISSANTE_ECART_VOIES_MM
+        _, morceau = morceau.envelopper(label="a", epaisseur=recul)
+        planches, _ = morceau.envelopper(label="a", epaisseur=epaisseur, texture=textures["porte"], sens=SENS_VERTICAL)
+        vantail = planches[0]
+        _, vantail = vantail.envelopper(label="h", epaisseur=COULISSANTE_JEU_MM)
+        _, vantail = vantail.envelopper(label="b", epaisseur=COULISSANTE_JEU_MM)
+        vantail.bloc = "porte_coulissante"
+        vantail.texture = textures["porte"]
+        vantail.handle_type = handle_type
+        vantail.face_usine = [f for f in vantail.listface if f.label == "f"][0]
+        # Ouvert : le premier vantail (à gauche) glisse vers la droite devant son voisin, jusqu'au bord ou au vantail
+        # suivant de sa voie
+        if k == 0:
+            butee = vantaux[2][0] if len(vantaux) > 2 else largeur
+            vantail.decalage_ouverture = -(butee - largeur_vantail) * bloc.normalv
+        elements.append(vantail)
+    return elements, reste
+
+def poser_plateau(zone, textures):
+    # Plateau de meuble (voir char=="W") : une planche de la matière extérieure posée sur le dessus de `zone`, sur
+    # toute sa largeur et sa profondeur, comme un plan de travail de cuisine. Renvoie la planche et la zone qui reste
+    # dessous : l'enveloppe (E) y pose ensuite les côtés et le dessus du caisson, sous le plateau. Compté dans la
+    # hauteur totale du meuble, comme le socle (même règle que le configurateur, WORKTOP_THICKNESS_M). Laissé sans
+    # bloc : c'est une planche de structure (alésages des côtés qui le portent). Marqué `plateau` pour sa couleur
+    # (clé "worktop" de --colors, sinon celle de la structure).
+    planches, zone = zone.envelopper(label="h", epaisseur=textures["exterieur"].epaisseur, texture=textures["exterieur"])
+    for planche in planches:
+        planche.plateau = True
+    return planches, zone
 
 def process(sequence,zone,textures=textures) : # cette fonction sert à parser un sequence de caractère pour modeliser un meuble
     #l'objet zone est ammenée à évoluer suite aux opération faites dessus cela repésente une zone d'espace 
@@ -125,11 +355,78 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
             # planche) et on applique la suite de la séquence identiquement à chacun des deux.
             if float(seq1) > CAISSON_LARGEUR_MAX_MM:
                 print(f"Largeur {seq1}mm > {CAISSON_LARGEUR_MAX_MM}mm : scission en 2 caissons")
-                zone_gauche, zone_droite = zone.couper(dir="verticale")
                 reste = sequence[i+1:]
+                # Plateau (W) : une seule planche sur toute la largeur, comme un plan de travail, posée avant la
+                # scission ; les deux caissons se construisent dessous (sinon chacun aurait son morceau de plateau)
+                if "W" in reste:
+                    planches,zone=poser_plateau(zone,textures)
+                    Listplanches=Listplanches+planches
+                    reste=reste.replace("W","",1)
+                zone_gauche, zone_droite = zone.couper(dir="verticale")
                 Listplanches = Listplanches + process(reste, zone_gauche, textures)
                 Listplanches = Listplanches + process(reste, zone_droite, textures)
                 return Listplanches
+        elif char=="Z": # Z ajoute un bord avant arrondi plein sur toute la hauteur, compté dans la
+            # largeur totale du meuble (voir construire_bord_arrondi plus haut). "Zg"/"Zd" = gauche
+            # ou droite seulement ; "Z" seul (rétrocompatible) = les deux côtés. Paramètres optionnels
+            # entre parenthèses "(largeur_mm,profondeur_arrondi_mm)" : largeur = de combien il dépasse
+            # la planche latérale ; profondeur_arrondi = sur quelle profondeur, côté arrière, se fait
+            # la courbe (le reste, côté avant, est un bloc droit plein). Sans paramètres : 60/60mm.
+            # Doit venir AVANT "E" dans le prompt : "E" pose les planches latérales derrière le(s)
+            # bord(s) arrondi(s), dans la largeur restante une fois la largeur retirée du (des)
+            # côté(s) concerné(s).
+            print("Z")
+            RAYON_ARRONDI_MM=60.0 # Valeur de départ si aucun paramètre n'est donné
+            i=i+1
+            char_next=sequence[i] if i<len(sequence) else ""
+            if char_next=="g":
+                cotes=["g"]
+                i=i+1
+            elif char_next=="d":
+                cotes=["d"]
+                i=i+1
+            else:
+                cotes=["g","d"]
+
+            char_next=sequence[i] if i<len(sequence) else ""
+            largeur_mm=RAYON_ARRONDI_MM
+            profondeur_arrondi_mm=RAYON_ARRONDI_MM
+            if char_next=="(":
+                seq1,seq2=subsequence(sequence[i:])
+                i=i+len(seq1)+len(seq2)+1
+                largeur_mm=float(seq1)
+                profondeur_arrondi_mm=float(seq2)
+            else:
+                i=i-1
+
+            face_g=[f for f in zone.listface if f.label=="g"][0]
+            face_d=[f for f in zone.listface if f.label=="d"][0]
+            face_a=[f for f in zone.listface if f.label=="a"][0]
+            face_f=[f for f in zone.listface if f.label=="f"][0]
+            face_h=[f for f in zone.listface if f.label=="h"][0]
+            face_b=[f for f in zone.listface if f.label=="b"][0]
+            v_g=float(np.mean(zone.points[face_g.contour]@zone.normalv))
+            v_d=float(np.mean(zone.points[face_d.contour]@zone.normalv))
+            a_avant=float(np.mean(zone.points[face_a.contour]@zone.normala))
+            a_fond=float(np.mean(zone.points[face_f.contour]@zone.normala))
+            h_haut=float(np.mean(zone.points[face_h.contour]@zone.normalh))
+            h_bas=float(np.mean(zone.points[face_b.contour]@zone.normalh))
+            v_centre=(v_g+v_d)/2
+
+            for cote in cotes:
+                v_outer=v_g if cote=="g" else v_d
+                cap=construire_bord_arrondi(v_outer,v_centre,a_avant,a_fond,h_bas,h_haut,largeur_mm,profondeur_arrondi_mm,zone.normalv,zone.normalh,zone.normala)
+                piece=Zone(None,None,None,None,None,type="bord_arrondi",bloc="bord_arrondi",mesh=cap)
+                Listplanches.append(piece)
+                # Les planches qui suivent (E, portes, ...) doivent se poser à l'intérieur du bord
+                # arrondi, pas border l'extérieur du meuble : simple retrait, pas de planche posée.
+                _,zone=zone.envelopper(label=cote,epaisseur=largeur_mm)
+        elif char=="W": # W pose le plateau de meuble (plan de travail) sur le dessus, voir poser_plateau. Après "Z"
+            # (les bords arrondis montent jusqu'en haut, le plateau se pose entre eux) et avant "E" (les côtés et le
+            # dessus du caisson se posent sous le plateau). Exemple : M1(900,500,730)WEbFS2V2(,)
+            print("W")
+            planches,zone=poser_plateau(zone,textures)
+            Listplanches=Listplanches+planches
         elif char=="E" : # E comme enveloppe : créer une enveloppe externe au meuble
             print("E")
             planches,zone=zone.envelopper(label="d",epaisseur=textures["exterieur"].epaisseur,texture=textures["exterieur"])
@@ -359,7 +656,7 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
             char=sequence[i]
             if char=="2" :
                 handle_type, i = check_handle(i)
-                planches,zone=zone.envelopper(label="a",epaisseur=textures["porte"].epaisseur+0.1,texture=textures["porte"])
+                planches,zone=zone.envelopper(label="a",epaisseur=textures["porte"].epaisseur+0.1,texture=textures["porte"],sens=SENS_VERTICAL)
                 planche=planches[0]
                 _,planche=planche.envelopper(label="g",epaisseur=3)
                 _,planche=planche.envelopper(label="d",epaisseur=3)
@@ -387,7 +684,7 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
                 Listplanches.append(planchedroite)
             elif char=="g" or char=="d":
                 handle_type, i = check_handle(i)
-                planches,zone=zone.envelopper(label="a",epaisseur=textures["porte"].epaisseur+0.1,texture=textures["porte"])
+                planches,zone=zone.envelopper(label="a",epaisseur=textures["porte"].epaisseur+0.1,texture=textures["porte"],sens=SENS_VERTICAL)
                 planche=planches[0]
                 _,planche=planche.envelopper(label="g",epaisseur=3)
                 _,planche=planche.envelopper(label="d",epaisseur=3)
@@ -404,7 +701,7 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
                 Listplanches.append(planche)
             elif char=="m": # MIROIR
                 handle_type, i = check_handle(i)
-                planches,zone=zone.envelopper(label="a",epaisseur=textures["porte"].epaisseur+0.1,texture=textures["porte"])
+                planches,zone=zone.envelopper(label="a",epaisseur=textures["porte"].epaisseur+0.1,texture=textures["porte"],sens=SENS_VERTICAL)
                 planche=planches[0]
                 _,planche=planche.envelopper(label="g",epaisseur=3)
                 _,planche=planche.envelopper(label="d",epaisseur=3)
@@ -416,7 +713,7 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
                 planche.face_usine=[face for face in planche.listface if face.label=="f"][0]
                 Listplanches.append(planche)
             elif char=="o": # PUSH TO OPEN
-                planches,zone=zone.envelopper(label="a",epaisseur=textures["porte"].epaisseur+0.1,texture=textures["porte"])
+                planches,zone=zone.envelopper(label="a",epaisseur=textures["porte"].epaisseur+0.1,texture=textures["porte"],sens=SENS_VERTICAL)
                 planche=planches[0]
                 _,planche=planche.envelopper(label="g",epaisseur=3)
                 _,planche=planche.envelopper(label="d",epaisseur=3)
@@ -426,50 +723,17 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
                 planche.bloc="porteg" # On peut utiliser porteg pour le moment
                 planche.face_usine=[face for face in planche.listface if face.label=="f"][0]
                 Listplanches.append(planche)
-            elif char=="c":
-                planches,zone=zone.envelopper(label="a",epaisseur=62,texture=textures["porte"])
-                planche=planches[0]
-                for face in planche.listface :
-                    if face.label=="f" :
-                        hauteurs = np.dot(planche.points[face.contour],planche.normalh)
-                        h= np.max(hauteurs)-np.min(hauteurs)
-                        print(h)
-                
-                
-                planche,coulisse=planche.couper(dir="horizontale",mode="longueurs", longueurs=np.array([h-43]))
-                coulisse.bloc="coulisse"
-                coulisse.texture=textures["interieur"]
-                
-                
-                Listplanches.append(coulisse)
-
-                _,planche=planche.envelopper(label="g",epaisseur=1)
-                _,planche=planche.envelopper(label="d",epaisseur=1)
-                
-                _,planche=planche.envelopper(label="b",epaisseur=7)
-                
-                planche.bloc="porte_coulissante"
-
-                planchedroite,planchegauche=planche.couper(dir="verticale")
-                _,planchedroite=planchedroite.envelopper(label="a",epaisseur=10,texture=textures["porte"])
-                planchedroite,_=planchedroite.envelopper(label="a",epaisseur=19,texture=textures["porte"])
-
-                _,planchegauche=planchegauche.envelopper(label="f",epaisseur=10,texture=textures["porte"])
-                planchegauche,_=planchegauche.envelopper(label="f",epaisseur=19,texture=textures["porte"])
-                planchedroite=planchedroite[0]
-                planchegauche=planchegauche[0]
-                
-                #planchedroite.face_usine=[face for face in planche.listface if face.label=="f"][0]
-                Listplanches.append(planchedroite)
-                Listplanches.append(planchegauche)
-
+            elif char=="c": # PORTE COULISSANTE : vantaux sur rail noir encastré (voir porte_coulissante)
+                handle_type, i = check_handle(i)
+                elements, zone = porte_coulissante(zone, textures, handle_type)
+                Listplanches = Listplanches + elements
 
             else :
 
                 i=i-1
                 char=sequence[i]
                 
-                planches,zone=zone.envelopper(label="a",epaisseur=19.1,texture=textures["porte"])
+                planches,zone=zone.envelopper(label="a",epaisseur=19.1,texture=textures["porte"],sens=SENS_VERTICAL)
                 planche=planches[0]
                 _,planche=planche.envelopper(label="g",epaisseur=3)
                 _,planche=planche.envelopper(label="d",epaisseur=3)
@@ -580,10 +844,31 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
                     for j, seq in enumerate(Lseq)  :
                         i=i+len(seq)+1
                         Listplanches=Listplanches+process(seq,Lmeubles[j],textures)
-        elif char=="S":  # S permet de faire un socle en bas du meuble il faut toujours faire un socle en bas du meuble 
-
+        elif char=="S":  # S permet de faire un socle en bas du meuble il faut toujours faire un socle en bas du meuble
+            # "S" : pieds métal. "S2" : caisson bois, avec une planche de fond en plus. "S2(h)" : caisson bois de h mm de
+            # haut, h étant la hauteur totale du socle, du sol (face extérieure de la planche de ce côté) au dessus de sa
+            # planche de séparation : la zone du socle fait donc h moins ces deux épaisseurs. Le configurateur propose
+            # 80, 100, 120 ou 150 mm (voir lib/configurator/plinth.ts) et écrit toujours "S2(h)". Sans h, la zone du socle
+            # fait 50 mm comme avant le choix de la hauteur : les textes déjà enregistrés donnent les mêmes planches.
             print("S")
-            zones,planches=zone.cloisonner(dir="horizontale",mode="longueurs" , longueurs=np.array([50]) ,epaisseur=textures["interieur"].epaisseur,texture=textures["interieur"])
+            zone_socle_mm=50.0
+            hauteur_socle=None
+            if i+2<len(sequence) and sequence[i+1]=="2" and sequence[i+2]=="(":
+                hauteur_socle=subsequence(sequence[i+2:])[0]
+                zone_socle_mm=float(hauteur_socle)-textures["exterieur"].epaisseur-textures["interieur"].epaisseur
+                print(f"Socle bois de {float(hauteur_socle):g}mm : zone de {zone_socle_mm:g}mm")
+                if zone_socle_mm<=0:
+                    raise ValueError(f"Hauteur de socle {hauteur_socle}mm trop petite : elle doit dépasser {textures['exterieur'].epaisseur+textures['interieur'].epaisseur:g}mm")
+                # cloisonner() en mode longueurs répartit la zone au prorata : la première, de zone_socle_mm exactement, demande
+                # une longueur plus grande d'autant que la planche de séparation prend sur la longueur totale
+                points_zone=zone.points[np.hstack([face.contour for face in zone.listface]).flatten()]
+                scalaires=points_zone@zone.normalh
+                longueur_totale=float(np.max(scalaires)-np.min(scalaires))
+                epaisseur_cloison=textures["interieur"].epaisseur
+                if zone_socle_mm>=longueur_totale-epaisseur_cloison:
+                    raise ValueError(f"Hauteur de socle {hauteur_socle}mm trop grande pour ce meuble")
+                zone_socle_mm=zone_socle_mm*longueur_totale/(longueur_totale-epaisseur_cloison)
+            zones,planches=zone.cloisonner(dir="horizontale",mode="longueurs" , longueurs=np.array([zone_socle_mm]) ,epaisseur=textures["interieur"].epaisseur,texture=textures["interieur"])
             planches[0].bloc="socle"
             Listplanches=Listplanches+planches
             zonebas,zone = zones
@@ -600,6 +885,8 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
                 planche=planches[0]
                 planche.bloc="socle"
                 Listplanches.append(planche)
+                if hauteur_socle is not None :
+                    i=i+len(hauteur_socle)+2 # se place sur la parenthèse fermante de "(h)", la lecture reprend après
             else :
                 i=i-1
                 char=sequence[i]
@@ -624,7 +911,7 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
             planches,zone=zone.envelopper(label="b",epaisseur=3)
             planches,zone=zone.envelopper(label="f",epaisseur=19)
 
-            planches,zone=zone.envelopper(label="a",epaisseur=textures["tiroir"].epaisseur,texture=textures["tiroir"])
+            planches,zone=zone.envelopper(label="a",epaisseur=textures["tiroir"].epaisseur,texture=textures["tiroir"],sens=SENS_HORIZONTAL)
             planche=planches[0]
             planche.bloc=bloc_name
             planche.handle_type = handle_type
@@ -785,6 +1072,43 @@ def process(sequence,zone,textures=textures) : # cette fonction sert à parser u
                 zone.nom=nom
                 i=i+len(nom)
                 char=char=sequence[i]
+        elif char=="n": # n défini une niche : compartiment ouvert (pas de porte/tiroir), ses 4 bords
+            # (g,d,h,b) et son fond sont habillés de plaques colorables, comme le fond du meuble.
+            # Paramètre optionnel "n(decalage_mm)" : décalage signé du bord avant de la niche par
+            # rapport à la position par défaut (au nu de la façade, "affleurante"). Sans paramètre ou
+            # 0 : affleurante, comme avant ce paramètre. Négatif : "encastrée" (le bord avant recule,
+            # le fond ne bouge pas -> les 4 plaques de bord sont plus courtes). Positif : "débordante"
+            # (le bord avant dépasse la façade -> les 4 plaques de bord sont plus longues).
+            print("n")
+            i=i+1
+            char_next=sequence[i] if i<len(sequence) else ""
+            decalage_mm=0.0
+            if char_next=="(":
+                seq1=subsequence(sequence[i:])[0]
+                i=i+len(seq1)
+                decalage_mm=float(seq1)
+            else:
+                i=i-1
+
+            if decalage_mm<0:
+                # Encastrée : simple retrait (pas de planche posée), le fond réel ne bouge pas, seul
+                # le bord avant recule. clip()/envelopper() savent rogner une zone existante.
+                _,zone=zone.envelopper(label="a",epaisseur=-decalage_mm)
+            elif decalage_mm>0:
+                # Débordante : fait avancer la face avant de la zone de decalage_mm au-delà de sa
+                # position actuelle (voir etendre_face_avant plus haut).
+                zone=etendre_face_avant(zone,decalage_mm)
+
+            epaisseur_bord=textures["interieur"].epaisseur
+            for label in ["g","d","h","b"]:
+                planches,zone=zone.envelopper(label=label,epaisseur=epaisseur_bord,texture=textures["interieur"])
+                planche=planches[0]
+                planche.bloc="niche"
+                Listplanches.append(planche)
+            planches,zone=zone.envelopper(label="f",epaisseur=epaisseur_bord,texture=textures["interieur"])
+            planche=planches[0]
+            planche.bloc="niche"
+            Listplanches.append(planche)
         i=i+1
 
 
@@ -894,7 +1218,10 @@ if custom_colors:
         bloc_type = getattr(planche, 'bloc', None)
         zone_type = getattr(planche, 'type', None)
 
-        if bloc_type == "tiroir" or bloc_type == "tiroir_push":
+        if getattr(planche, 'plateau', False):
+            # Plateau de meuble : sa propre couleur, sinon celle de la structure (voir poser_plateau)
+            color_key = "worktop" if custom_colors.get("worktop") else "structure"
+        elif bloc_type == "tiroir" or bloc_type == "tiroir_push":
             color_key = "drawers"
         elif bloc_type in ["porteg", "ported", "portec", "porte_coulissante", "porteg_push"]:
             color_key = "doors"
@@ -924,6 +1251,9 @@ if custom_colors:
                 mesh=planche.mesh,
                 vertex_colors=[20, 20, 20, 255]
             )
+            continue
+        elif bloc_type == "rail_coulissant":
+            # Rail de porte coulissante : toujours noir, déjà coloré à sa création
             continue
         else:
             # Structure (planches du corps du meuble)
@@ -960,6 +1290,10 @@ if not closed_mode:
             shift = -20 * planche.normala
             planche.mesh.vertices += shift
             planche.points += shift
+        elif getattr(planche, "decalage_ouverture", None) is not None:
+            # Porte coulissante : le premier vantail glisse devant son voisin
+            planche.mesh.vertices += planche.decalage_ouverture
+            planche.points += planche.decalage_ouverture
         # On pourrait aussi ajouter l'ouverture des portes ici si souhaité
 
 # Génération des poignées (Désactivé à la demande de l'utilisateur)
@@ -1052,9 +1386,13 @@ if not closed_mode:
             shift = +20 * planche.normala
             planche.mesh.vertices += shift
             planche.points += shift
+        elif getattr(planche, "decalage_ouverture", None) is not None:
+            planche.mesh.vertices -= planche.decalage_ouverture
+            planche.points -= planche.decalage_ouverture
 
 # Filtrer uniquement les vraies planches pour le DXF et la suite
 planches = [p for p in planches if (hasattr(p, 'planche') and p.planche) and getattr(p, 'bloc', None) != "coulisse"]
+poser_defonces(planches)
 
 # Helper function: analyser la structure des zones pour déterminer le nombre de segments
 # Filtrer les panneaux supprimés pour le DXF
@@ -1367,6 +1705,20 @@ for planches_index, planches in enumerate(groupes):
                     radius=radius_mm,
                     dxfattribs={"layer": layer_name},
                 )
+
+            # Défonces (rail de porte coulissante) : contour du rectangle à usiner, une couche par profondeur
+            for defonce in face.defonces:
+                coins = project_points_on_plane(defonce["points"],
+                                                planche.points[planche.face_usine.contour[0]],
+                                                np.cross(planche.sens_fibres, planche.face_usine.equation[:3]),
+                                                planche.sens_fibres)
+                coins[:, 0] = coins[:, 0] - xmin + X
+                coins[:, 1] = coins[:, 1] - ymin + Y
+                layer_name = f"defonce_{defonce['profondeur']}mm"
+                if layer_name not in diameter_layers:
+                    doc.layers.add(layer_name, color=len(diameter_layers) + 2)
+                    diameter_layers[layer_name] = True
+                msp.add_lwpolyline(points=coins[:, :2], close=True, dxfattribs={"layer": layer_name})
 
         X = X + marge + xmax - xmin
         X_max_normales = max(X_max_normales, X)

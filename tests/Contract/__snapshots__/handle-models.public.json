@@ -1,0 +1,49 @@
+{
+    "status": 200,
+    "shape": {
+        "object": {
+            "data": {
+                "list": {
+                    "object": {
+                        "center_distance_mm": {
+                            "union": [
+                                "null",
+                                "number"
+                            ]
+                        },
+                        "finish_hex": "string",
+                        "id": "number",
+                        "image_url": {
+                            "union": [
+                                "null",
+                                "string"
+                            ]
+                        },
+                        "length_mm": {
+                            "union": [
+                                "null",
+                                "number"
+                            ]
+                        },
+                        "name": "string",
+                        "position": "number",
+                        "projection_mm": {
+                            "union": [
+                                "null",
+                                "number"
+                            ]
+                        },
+                        "shape": "string",
+                        "width_mm": {
+                            "union": [
+                                "null",
+                                "number"
+                            ]
+                        }
+                    }
+                }
+            },
+            "success": "bool"
+        }
+    }
+}

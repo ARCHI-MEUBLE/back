@@ -11,9 +11,15 @@ final class QuoteRequestNotificationEmail
         return "Nouvelle demande de devis - {$firstName} {$lastName}";
     }
 
-    public static function html(string $firstName, string $lastName, string $email, string $phone, string $description, int $fileCount, string $dashboardUrl): string
+    public static function html(array $request, int $fileCount, string $dashboardUrl): string
     {
         $year = date('Y');
+        $firstName = (string) $request['first_name'];
+        $lastName = (string) $request['last_name'];
+        $email = (string) $request['email'];
+        $phone = (string) $request['phone'];
+        $description = (string) ($request['description'] ?? '');
+        $addressHtml = QuoteRequestAddressSection::html($request);
         $descriptionHtml = $description !== ''
             ? "<p style='margin: 0 0 8px 0; color: #A8A7A3; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;'>Message</p><p style='margin: 0 0 24px 0; white-space: pre-wrap;'>{$description}</p>"
             : '';
@@ -47,6 +53,7 @@ final class QuoteRequestNotificationEmail
                         <a href='mailto:{$email}' style='color: #1A1917;'>{$email}</a><br>
                         <a href='tel:{$phone}' style='color: #1A1917;'>{$phone}</a>
                     </p>
+                    {$addressHtml}
                     {$descriptionHtml}
                     {$filesHtml}
                     <div style='text-align: center;'>

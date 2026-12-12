@@ -10,7 +10,10 @@
                             "list": {
                                 "object": {
                                     "active": "bool",
+                                    "back_allowed": "bool",
+                                    "back_default": "bool",
                                     "created_at": "string",
+                                    "furniture_price_per_m2": "null",
                                     "hex": "string",
                                     "id": "number",
                                     "image_url": "null",

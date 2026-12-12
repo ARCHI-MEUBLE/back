@@ -29,7 +29,7 @@ final class QuoteRequestService
 
     public function submit(array $form, array $files, string $ip): array
     {
-        $fields = LeadForm::fields($form, ['first_name' => 100, 'last_name' => 100, 'email' => 200, 'phone' => 30], ['description' => 5000]);
+        $fields = LeadForm::fields($form, ['first_name' => 100, 'last_name' => 100, 'email' => 200, 'phone' => 30], ['description' => 5000]) + LeadForm::addresses($form);
         $incoming = $files['files'] ?? null;
         if (!is_array($incoming) || $incoming === [] || !is_array($incoming['name'] ?? null) || $incoming['name'] === []) {
             throw new DomainException("Aucun fichier n'a été envoyé");
@@ -38,13 +38,13 @@ final class QuoteRequestService
             throw new DomainException(sprintf('%d fichiers maximum', self::MAX_FILES));
         }
         $this->throttle->consume($ip, 'quote_request_ip', 5, 60);
-        $quoteId = $this->quotes->create($fields['first_name'], $fields['last_name'], $fields['email'], $fields['phone'], $fields['description']);
+        $quoteId = $this->quotes->create($fields);
         $uploaded = $this->storeFiles($quoteId, $incoming);
         $this->notifications->notifyAllAdmins(
             'new_quote_request',
             sprintf('Demande de devis de %s %s avec %d fichier(s)', $fields['first_name'], $fields['last_name'], count($uploaded)),
         );
-        $this->mail->sendNewQuoteRequestNotification($fields['first_name'], $fields['last_name'], $fields['email'], $fields['phone'], $fields['description'], count($uploaded));
+        $this->mail->sendNewQuoteRequestNotification($fields, count($uploaded));
         return ['quote_request_id' => $quoteId, 'uploaded_files' => $uploaded];
     }
 
