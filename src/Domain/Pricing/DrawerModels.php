@@ -30,9 +30,17 @@ final class DrawerModels
         return $fitting === [] ? max($usableDepthMm, 0.0) : (float) max($fitting);
     }
 
+    /**
+     * Profondeur que le meuble laisse aux parois latérales du caisson : c'est la longueur des glissières du catalogue, pas
+     * celle du tiroir entier. Même calcul que drawerBoxUsableDepthMm côté front (lib/configurator/drawerFacade.ts) : à
+     * garder égal, sinon le prix ne suit plus ce que montre la vue 3D.
+     * Le caisson commence à l'arrière de la façade : en applique, ses parois sont 1 mm derrière le bord avant du meuble
+     * (façade de 20 mm centrée 9 mm devant), il reste donc le fond (24 mm) et le jeu (4 mm), soit 29 mm.
+     * En encastré, la façade recule en plus de 27 mm dans l'ouverture.
+     */
     public static function usableDepthMm(float $furnitureDepthMm, bool $flushMounting): float
     {
-        return $furnitureDepthMm + ($flushMounting ? -27.0 : 0.0) - 19.0;
+        return $furnitureDepthMm + ($flushMounting ? -27.0 : 0.0) - 29.0;
     }
 
     public static function priceDepthMm(string $modelKey, float $resolvedDepthMm): int
