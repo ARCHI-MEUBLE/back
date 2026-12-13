@@ -12,7 +12,7 @@ final class DrawerModelPricingTest extends TestCase
 {
     public function testEachReferenceAndDepthReadsItsOwnGridCell(): void
     {
-        $priceFor = static fn(string $model, array $gridRows): int => self::fronts(self::config(519, self::leaf('drawer', ['drawerModelId' => $model])), $gridRows);
+        $priceFor = static fn(string $model, array $gridRows): int => self::fronts(self::config(529, self::leaf('drawer', ['drawerModelId' => $model])), $gridRows);
 
         $baseM = $priceFor('M', []);
         $baseN = $priceFor('N', []);
@@ -24,9 +24,9 @@ final class DrawerModelPricingTest extends TestCase
 
     public function testUnknownOrMissingModelDefaultsToM(): void
     {
-        $withoutModel = self::fronts(self::config(519, self::leaf('drawer')));
-        $withM = self::fronts(self::config(519, self::leaf('drawer', ['drawerModelId' => 'M'])));
-        $withUnknown = self::fronts(self::config(519, self::leaf('drawer', ['drawerModelId' => 'NOT_A_MODEL'])));
+        $withoutModel = self::fronts(self::config(529, self::leaf('drawer')));
+        $withM = self::fronts(self::config(529, self::leaf('drawer', ['drawerModelId' => 'M'])));
+        $withUnknown = self::fronts(self::config(529, self::leaf('drawer', ['drawerModelId' => 'NOT_A_MODEL'])));
 
         self::assertSame($withM, $withoutModel);
         self::assertSame($withM, $withUnknown);
@@ -34,8 +34,8 @@ final class DrawerModelPricingTest extends TestCase
 
     public function testFurnitureDepthSelectsTheLargestSlideThatFits(): void
     {
-        $at550 = self::fronts(self::config(569, self::leaf('drawer', ['drawerModelId' => 'M'])), [self::grid('drawers', 'm', 'depth_550', 200), self::grid('drawers', 'm', 'depth_500', 300)]);
-        $at549 = self::fronts(self::config(568, self::leaf('drawer', ['drawerModelId' => 'M'])), [self::grid('drawers', 'm', 'depth_550', 200), self::grid('drawers', 'm', 'depth_500', 300)]);
+        $at550 = self::fronts(self::config(579, self::leaf('drawer', ['drawerModelId' => 'M'])), [self::grid('drawers', 'm', 'depth_550', 200), self::grid('drawers', 'm', 'depth_500', 300)]);
+        $at549 = self::fronts(self::config(578, self::leaf('drawer', ['drawerModelId' => 'M'])), [self::grid('drawers', 'm', 'depth_550', 200), self::grid('drawers', 'm', 'depth_500', 300)]);
 
         self::assertSame($at550 + 100, $at549);
     }
@@ -43,8 +43,8 @@ final class DrawerModelPricingTest extends TestCase
     public function testFlushMountingReducesTheUsableDepthFurther(): void
     {
         $grid = [self::grid('drawers', 'm', 'depth_550', 200), self::grid('drawers', 'm', 'depth_500', 300)];
-        $applique = self::fronts(self::config(569, self::leaf('drawer', ['drawerModelId' => 'M']), 'applique'), $grid);
-        $encastre = self::fronts(self::config(569, self::leaf('drawer', ['drawerModelId' => 'M']), 'encastre'), $grid);
+        $applique = self::fronts(self::config(579, self::leaf('drawer', ['drawerModelId' => 'M']), 'applique'), $grid);
+        $encastre = self::fronts(self::config(579, self::leaf('drawer', ['drawerModelId' => 'M']), 'encastre'), $grid);
 
         self::assertSame($applique + 100, $encastre);
     }
@@ -60,8 +60,8 @@ final class DrawerModelPricingTest extends TestCase
 
     public function testUsableDepthMmMatchesTheFrontFormula(): void
     {
-        self::assertSame(500.0, DrawerModels::usableDepthMm(519.0, false));
-        self::assertSame(473.0, DrawerModels::usableDepthMm(519.0, true));
+        self::assertSame(500.0, DrawerModels::usableDepthMm(529.0, false));
+        self::assertSame(473.0, DrawerModels::usableDepthMm(529.0, true));
     }
 
     public function testResolveDepthMmPicksTheLargestFittingSlide(): void

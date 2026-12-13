@@ -17,6 +17,16 @@ final class DrawerModels
 
     public const DEFAULT_KEY = 'M';
 
+    private const BOX_SETBACK_FROM_FRONT_MM = 1.0;
+
+    private const BOX_BACK_PANEL_MM = 24.0;
+
+    private const BOX_SLIDE_CLEARANCE_MM = 4.0;
+
+    private const BOX_DEPTH_LOSS_MM = self::BOX_SETBACK_FROM_FRONT_MM + self::BOX_BACK_PANEL_MM + self::BOX_SLIDE_CLEARANCE_MM;
+
+    private const FLUSH_FACADE_RECESS_MM = 27.0;
+
     public static function normalizeKey(mixed $value): string
     {
         $key = is_string($value) ? strtoupper($value) : '';
@@ -32,7 +42,7 @@ final class DrawerModels
 
     public static function usableDepthMm(float $furnitureDepthMm, bool $flushMounting): float
     {
-        return $furnitureDepthMm + ($flushMounting ? -27.0 : 0.0) - 19.0;
+        return $furnitureDepthMm - ($flushMounting ? self::FLUSH_FACADE_RECESS_MM : 0.0) - self::BOX_DEPTH_LOSS_MM;
     }
 
     public static function priceDepthMm(string $modelKey, float $resolvedDepthMm): int
