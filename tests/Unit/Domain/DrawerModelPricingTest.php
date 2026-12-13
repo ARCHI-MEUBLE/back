@@ -60,7 +60,6 @@ final class DrawerModelPricingTest extends TestCase
 
     public function testUsableDepthMmMatchesTheFrontFormula(): void
     {
-        // Façade (20 mm, 1 mm derrière le bord avant en applique), fond (24 mm) et jeu (4 mm) : 29 mm ; encastré : 27 mm de plus
         self::assertSame(500.0, DrawerModels::usableDepthMm(529.0, false));
         self::assertSame(473.0, DrawerModels::usableDepthMm(529.0, true));
     }
